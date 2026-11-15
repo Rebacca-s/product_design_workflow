@@ -1,0 +1,4 @@
+interface:
+  display_name: "会议纪要助手"
+  short_description: "依据会议原文生成分层纪要、结构化待办与树形 JSON 导图，自动省略空模块"
+  default_prompt: "使用 $meeting-minutes 将会议原文整理为会议纪要、结构化待办 JSON 和思维导图 JSON。"

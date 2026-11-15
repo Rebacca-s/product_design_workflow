@@ -21,6 +21,7 @@ Agent：[实际调用的Agent] | Skill：[实际调用的Skill] | CLI：[实际C
 | 用户输入关键词 | → Agent | → Skill |
 |---|---|---|
 | 页面/字段/按钮/规则/状态/流程/交互/PRD/需求/设计/功能 | Product Agent | product-start |
+| 天枢/智能体/流程应用/技能/工具/连接器/知识库/不知道用什么架构/应用还是技能 | Product Agent | tianshu-doc |
 | 检查/审核/有没有问题/是否完整/逻辑/冲突 | Review Agent | prd-review |
 | 优化方案/评审页面/找漏洞/排查流程 | Review Agent | prd-review(模式B) |
 | 写页面/改前端/改代码/实现/开发/修复页面 | Frontend Agent | frontend-implement |
@@ -82,6 +83,7 @@ Skill                 ← 工作流执行：product-start / prd-review / fronten
 18. **product-start 和 frontend-implement 是两个独立 Skill。** 产品需求设计和前端代码实现必须拆开，不能混在一个 Skill 里。
 19. **每个阶段必须输出阶段状态卡。** 执行任何 Skill 时，每个阶段开始前、阶段切换时、完成后都必须输出阶段状态卡，让用户随时知道当前进展。具体格式见 `rules/阶段状态提示规则.md`。
 20. **每次回复必须透明告知工具调用。** 每次对话中必须告知用户当前使用了哪些插件/Skill/CLI/MCP，并在回复结尾进行汇总。具体格式见 `rules/工具调用透明规则.md`。
+21. **所有流程图统一使用 mermaid 语法绘制。** 无论 PRD、专项文档、原型说明还是评审报告，凡涉及流程图、状态流转图、时序图，一律用 mermaid 代码块输出，不使用其他绘图方式。
 
 ## 四层架构与 Agent 体系
 
@@ -99,7 +101,7 @@ Skill                 ← 工作流执行：product-start / prd-review / fronten
 | Agent | 定义文件 | 职责 | 主要 Skill |
 |-------|----------|------|-----------|
 | Master Agent | `.claude/agents/master-agent.md` | 识别、分类、路由、编排、校验 | — |
-| Product Agent | `.claude/agents/product-agent.md` | 需求信息分类、需求抽象、案例分离、需求澄清、需求分析、PRD 生成、原型说明、变更影响分析 | product-start |
+| Product Agent | `.claude/agents/product-agent.md` | 需求信息分类、需求抽象、案例分离、需求澄清、需求分析、PRD 生成、原型说明、变更影响分析 | product-start / tianshu-doc |
 | Review Agent | `.claude/agents/review-agent.md` | 模式A:PRD评审（18维）、模式B:已有方案评审（5维）、业务逻辑核验、一致性检查 | prd-review |
 | Frontend Agent | `.claude/agents/frontend-agent.md` | 任务识别、页面计划、代码分析、Mock策略、多状态演示、交互闭环、样式继承、原功能保护、需求一致性检查、前端代码实现 | frontend-implement |
 | General Agent | `.claude/agents/general-agent.md` | 通用问答、概念解释 | — |
@@ -110,6 +112,7 @@ Skill                 ← 工作流执行：product-start / prd-review / fronten
 | Skill | 定义文件 | 触发方式 |
 |-------|----------|----------|
 | product-start | `.claude/skills/product-start/SKILL.md` | 自动（产品需求相关） |
+| tianshu-doc | `.claude/skills/tianshu-doc/SKILL.md` | 自动（天枢平台场景设计）/ 显式 `/tianshu-doc` |
 | prd-review | `.claude/skills/prd-review/SKILL.md` | 自动（评审检查相关） |
 | frontend-implement | `.claude/skills/frontend-implement/SKILL.md` | 自动（前端实现相关） |
 
@@ -122,7 +125,7 @@ Master Agent 路由
     ↓
 Product Agent
     ↓
-读取业务上下文
+读取需求来源（inputs/，用户引用时）+ 读取业务上下文
     ↓
 需求理解与信息分类（业务事实/明确需求/运营策略/案例/假设/AI推导/待澄清）
     ↓
@@ -216,9 +219,11 @@ Master Agent 路由 → Review Agent → 判断评审模式
 
 | 目录 | 是否提交 | 作用 |
 |------|----------|------|
+| `inputs/` | 提交 | 初始需求来源区，一个文件可含多个需求，引用时精确到单个需求条目 |
 | `context/products/` | 提交 | 沉淀业务背景、页面地图、角色权限、流程、字段、接口说明 |
 | `local_projects/frontend/` | 不提交 | 放真实前端源码，让 Claude Code 读取和修改代码 |
 
+- `inputs/` 是可提交的初始需求来源区，产品需求类任务优先从这里读取被引用的需求条目（详见 `rules/需求来源读取规则.md`）
 - `context/products/` 是可提交的业务上下文区
 - `local_projects/frontend/` 是不可提交的本地源码区
 - 真实前端项目放在 `local_projects/frontend/` 下，不提交到 product_design_workflow 仓库
@@ -242,6 +247,7 @@ Master Agent 路由 → Review Agent → 判断评审模式
 | 规则文件 | 用途 |
 |----------|------|
 | `rules/任务路由规则.md` | 任务识别、自动触发关键词、路由决策流程 |
+| `rules/需求来源读取规则.md` | 初始需求来源区 `inputs/` 的目录、文件格式、需求条目、引用语法与读取时机 |
 | `rules/Agent与Skill调用规则.md` | Agent 与 Skill 调用规范、路由状态展示格式 |
 | `rules/禁止绕过工作流规则.md` | 全局禁止行为清单（P01-P06, F01-F04, R01-R03, G01-G04） |
 | `rules/需求类型识别规则.md` | 定义 10 种需求类型及识别特征 |
@@ -278,6 +284,7 @@ Master Agent 路由 → Review Agent → 判断评审模式
 | Skill | 用途 | 触发方式 |
 |-------|------|----------|
 | `product-start` | 产品需求设计工作流 | 自动触发（产品需求相关意图） |
+| `tianshu-doc` | 天枢平台场景设计方法论（三层推导 + 澄清 + HTML PRD） | 自动触发（天枢场景设计意图）/ 显式 `/tianshu-doc` |
 | `prd-review` | PRD 评审工作流 | 自动触发（评审检查相关意图） |
 | `frontend-implement` | 前端代码实现工作流 | 自动触发（前端实现相关意图） |
 

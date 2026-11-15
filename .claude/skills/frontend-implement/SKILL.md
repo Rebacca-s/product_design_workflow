@@ -1,3 +1,8 @@
+---
+name: frontend-implement
+description: 前端代码实现工作流。当用户要求写页面、改前端、修改组件、实现页面、根据 PRD 开发、修复页面时使用。不用于产品需求设计（用 product-start）或需求评审（用 prd-review）。
+---
+
 # frontend-implement Skill — 前端代码实现（写页面/改前端/修改组件/实现页面/改代码/根据PRD开发/修复页面 自动触发）
 
 ## 触发条件

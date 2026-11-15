@@ -1,4 +1,10 @@
+---
+description: Agent 与 Skill 调用规范、路由状态展示格式。
+---
+
 # Agent 与 Skill 调用规则
+
+**必须** 按路由结果调用对应 Agent 与 Skill，并展示路由状态与调用汇总。
 
 ## 核心原则
 

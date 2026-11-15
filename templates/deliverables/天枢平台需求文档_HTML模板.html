@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【产品名】 — 天枢平台需求文档</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+/* ===== 主题变量（勿改，保持全平台统一） ===== */
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --border: #e3e6ea;
+  --text: #1f2329;
+  --muted: #6b7280;
+  --accent: #3b5bdb;
+  --accent-soft: #eef1fb;
+  --code-bg: #f7f8fa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* ===== 布局：左侧目录 + 正文 ===== */
+.layout { display: flex; }
+.sidebar {
+  width: 280px; min-width: 280px; height: 100vh;
+  position: sticky; top: 0; overflow-y: auto;
+  background: #fff; border-right: 1px solid var(--border); padding: 24px 20px;
+}
+.sidebar h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; text-transform: uppercase; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list ul { list-style: none; margin: 0; padding-left: 14px; }
+.toc-list li { margin: 2px 0; }
+.toc-list a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 13.5px; }
+.toc-list a:hover { background: var(--accent-soft); color: var(--accent); }
+
+main { flex: 1; max-width: 960px; margin: 0 auto; padding: 40px 40px 80px; }
+
+/* ===== 标题编号 ===== */
+h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
+.subtitle { color: var(--muted); font-size: 14px; margin: -4px 0 8px; }
+h2 { font-size: 21px; margin: 40px 0 14px; padding: 8px 0 8px 12px; border-left: 4px solid var(--accent); }
+h3 { font-size: 17px; margin: 28px 0 10px; }
+h4 { font-size: 15px; margin: 20px 0 8px; }
+p { margin: 10px 0; }
+
+/* ===== 表格 ===== */
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; }
+tr:nth-child(even) td { background: #fafbfc; }
+
+/* ===== 代码与提示词折叠 ===== */
+pre, code { font-family: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+code { font-size: 13px; }
+:not(pre) > code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+
+details.prompt { margin: 16px 0; border: 1px solid var(--accent); border-radius: 10px; background: #fff; overflow: hidden; }
+details.prompt > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--accent); background: var(--accent-soft); user-select: none; }
+details.prompt > summary:hover { background: #e3e9fb; }
+details.prompt pre.prompt-body { margin: 0; border: none; border-radius: 0; border-top: 1px solid var(--border); }
+
+/* ===== mermaid 流程图容器 ===== */
+.mermaid { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 18px 0; text-align: center; overflow-x: auto; }
+
+/* ===== 业务流程画布（必选模块） ===== */
+.canvas-wrap { margin: 18px 0; }
+.canvas-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; }
+.legend { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #4c5d73; background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 5px 12px; margin: 0 6px 6px 0; }
+.chip i { width: 13px; height: 13px; border-radius: 4px; border: 1px solid #00000014; }
+.chip.agent i { background: #e7eefd; border-color: #c7d7f6; } .chip.human i { background: #fdedd6; border-color: #f5d2a4; }
+.chip.tool i { background: #ddf3ed; border-color: #bbe3d6; } .chip.decision i { background: #f0e9fc; border-color: #dccaf7; }
+.chip.model i { background: #e2f3fb; border-color: #bfdfef; } .chip.output i { background: #e0f4e8; border-color: #bee3ce; } .chip.input i { background: #eff3f9; border-color: #d5deeb; }
+.chip.knowledge i { background: #f3eefc; border-color: #d9c9f0; }
+.canvas-controls { display: flex; gap: 6px; align-items: center; }
+.btn { border: 1px solid #dce4ef; background: #fff; color: #2b4362; padding: 6px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.btn:hover { border-color: #8db0ef; color: #2563eb; }
+.zoomstate { min-width: 48px; text-align: center; display: inline-block; font-size: 12px; color: #62748b; }
+.canvas-shell { position: relative; background: #fbfdff; border: 1px solid #d9e4f3; border-radius: 15px; overflow: hidden; height: min(64vh, 620px); }
+.canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; background-image: radial-gradient(#cbd9ec 1px, transparent 1px); background-size: 22px 22px; }
+.canvas.grabbing { cursor: grabbing; }
+.world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.wires { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.elabel { font-size: 12px; fill: #5a6b82; paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; font-weight: 600; }
+.elabel.neg { fill: #b05959; }
+
+.node { position: absolute; width: 200px; min-height: 92px; border-radius: 12px; padding: 13px 14px; box-shadow: 0 8px 26px #20355714; user-select: none; border: 1px solid; }
+.node .num { font-size: 10.5px; letter-spacing: .04em; font-weight: 700; }
+.node .title { display: block; font-size: 14px; line-height: 1.35; margin-top: 5px; font-weight: 700; }
+.node .owner { font-size: 11px; margin-top: 6px; }
+
+.node.agent { background: #e7eefd; border-color: #c7d7f6; }   .node.agent .num, .node.agent .owner { color: #6c86c4; } .node.agent .title { color: #2a4b9c; }
+.node.human { background: #fdedd6; border-color: #f5d2a4; }   .node.human .num, .node.human .owner { color: #c08a52; } .node.human .title { color: #9c5a12; }
+.node.tool { background: #ddf3ed; border-color: #bbe3d6; }    .node.tool .num, .node.tool .owner { color: #5aa891; } .node.tool .title { color: #0f7a65; }
+.node.decision { background: #f0e9fc; border-color: #dccaf7; }.node.decision .num, .node.decision .owner { color: #9a7ad0; } .node.decision .title { color: #6a3fbf; }
+.node.model { background: #e2f3fb; border-color: #bfdfef; }   .node.model .num, .node.model .owner { color: #5e97b5; } .node.model .title { color: #1f668a; }
+.node.output { background: #e0f4e8; border-color: #bee3ce; }  .node.output .num, .node.output .owner { color: #5aa37f; } .node.output .title { color: #167a50; }
+.node.input { background: #eff3f9; border-color: #d5deeb; }   .node.input .num, .node.input .owner { color: #7a8aa0; } .node.input .title { color: #44546b; }
+.node.knowledge { background: #f3eefc; border-color: #d9c9f0; } .node.knowledge .num, .node.knowledge .owner { color: #9a7ad0; } .node.knowledge .title { color: #5f3f96; }
+
+/* ===== 前端原型线框（前端展示需要时必用） ===== */
+.mock { border: 1px solid #d5deeb; border-radius: 12px; background: #fff; max-width: 440px; margin: 16px 0; overflow: hidden; box-shadow: 0 4px 16px #20355710; }
+.mock .mock-bar { background: #f0f3f8; padding: 10px 14px; font-size: 13px; color: #44546b; border-bottom: 1px solid #e3e6ea; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.mock .mock-body { padding: 14px; background: #fbfcfe; }
+.mock .mock-footer { padding: 10px 14px; border-top: 1px solid #e3e6ea; display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.mock .mock-title { font-size: 12px; color: #6b7280; margin-bottom: 4px; display: block; }
+.mock .mock-input { width: 100%; border: 1px solid #d5deeb; border-radius: 6px; padding: 7px 10px; font-size: 13px; color: #1f2329; background: #fff; display: inline-block; }
+.mock .mock-select { border: 1px solid #d5deeb; border-radius: 6px; padding: 7px 10px; font-size: 13px; color: #1f2329; background: #fff; }
+.mock .mock-btn { display: inline-block; padding: 7px 16px; border-radius: 6px; font-size: 13px; border: 1px solid transparent; }
+.mock .mock-btn.primary { background: #3b5bdb; color: #fff; }
+.mock .mock-btn.ghost { background: #fff; color: #3b5bdb; border-color: #d5deeb; }
+.mock .mock-btn.danger { background: #fff; color: #c0392b; border-color: #f0c4bd; }
+.mock .mock-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.mock .mock-field { margin: 10px 0; }
+.mock .mock-bubble { max-width: 82%; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin: 6px 0; }
+.mock .mock-bubble.user { background: #3b5bdb; color: #fff; margin-left: auto; }
+.mock .mock-bubble.ai { background: #eef1fb; color: #1f2329; }
+.mock .mock-upload { border: 1px dashed #d5deeb; border-radius: 8px; padding: 14px; text-align: center; color: #6b7280; font-size: 12px; margin: 8px 0; }
+.mock .mock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mock .mock-cell { border: 1px solid #d5deeb; border-radius: 8px; aspect-ratio: 3/4; background: #f4f7fc; display: flex; align-items: center; justify-content: center; color: #9aa7bb; font-size: 11px; }
+.mock .mock-cell.checked { border-color: #3b5bdb; background: #eef1fb; color: #3b5bdb; }
+
+a { color: var(--accent); }
+hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+blockquote { margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--border); background: #fafbfc; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; min-width: 0; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+  main { padding: 24px 16px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ 左侧目录（编号与正文同步） ============ -->
+  <aside class="sidebar">
+    <h2>目录</h2>
+    <ul class="toc-list">
+      <li><a href="#sec1">1. 需求背景</a>
+        <ul>
+          <li><a href="#sec1-1">1.1 业务痛点</a></li>
+          <li><a href="#sec1-2">1.2 使用场景与用户故事</a></li>
+          <li><a href="#sec1-3">1.3 功能范围</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec2">2. 核心流程</a></li>
+      <li><a href="#sec3">3. 业务流程</a></li>
+      <li><a href="#sec4">4. 验收与测试</a></li>
+    </ul>
+  </aside>
+
+  <!-- ============ 正文 ============ -->
+  <main>
+    <h1>【产品名】</h1>
+    <p class="subtitle">天枢知行平台 · 【智能体应用 / 流程应用 / 技能】需求文档</p>
+
+    <!-- ===== 1. 需求背景 ===== -->
+    <h2 id="sec1">1. 需求背景</h2>
+
+    <h3 id="sec1-1">1.1 业务痛点</h3>
+    <table>
+      <thead><tr><th>痛点</th><th>现状</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>【一句话痛点】</td><td>【当前怎么做】</td><td>【带来什么问题】</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="sec1-2">1.2 使用场景与用户故事</h3>
+    <table>
+      <thead><tr><th>场景</th><th>用户故事</th></tr></thead>
+      <tbody>
+        <tr><td>【场景名】</td><td>作为【角色】，我想【动作】，以便【价值】。</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="sec1-3">1.3 功能范围</h3>
+    <table>
+      <thead><tr><th>项</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>选型</td><td>【智能体应用 / 流程应用 / 技能 / 工具 / 连接器 / 知识库】</td></tr>
+        <tr><td>包含</td><td>【本次做什么】</td></tr>
+        <tr><td>不包含</td><td>【本次不做什么】</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===== 2. 核心流程（简单箭头） ===== -->
+    <h2 id="sec2">2. 核心流程</h2>
+    <div class="mermaid">
+flowchart LR
+    A[用户发起需求] --> B[AI 处理] --> C[产出结果]
+    </div>
+
+    <!-- ===== 3. 业务流程 ===== -->
+    <h2 id="sec3">3. 业务流程</h2>
+
+    <h3>3.1 流程总览</h3>
+    <!-- ===== 必选：可拖拽节点画布。替换 NODES/EDGES 数据；凡有审核/判定，必须有 decision 节点 + 正反两条连线 ===== -->
+    <div class="canvas-wrap">
+      <div class="canvas-toolbar">
+        <div class="legend" id="legend"></div>
+        <div class="canvas-controls">
+          <button class="btn" id="zoomOut">−</button>
+          <span class="zoomstate" id="zoomLabel">100%</span>
+          <button class="btn" id="zoomIn">＋</button>
+          <button class="btn" id="fit">适应屏幕</button>
+          <button class="btn" id="reset">复位</button>
+        </div>
+      </div>
+      <div class="canvas-shell"><div class="canvas" id="canvas"><div class="world" id="world">
+        <svg class="wires" id="wires" viewBox="0 0 1900 560" width="1900" height="560">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9db2d2"/></marker>
+            <marker id="arrowneg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d8a0a0"/></marker>
+          </defs>
+        </svg>
+      </div></div></div>
+    </div>
+
+    <h3>3.2 节点详情</h3>
+    <!-- 每个业务节点复制下面这一段：6 列表格 + 提示词(折叠) + 流程图 + 前端原型(需要时) -->
+
+    <h4>节点 N1 · 海报素材鉴定（大模型节点）</h4>
+    <table>
+      <tbody>
+        <tr><th>目标</th><td>拆解参考图片的视觉要素，供后续文案与视觉方案使用</td></tr>
+        <tr><th>输入</th><td>参考图片、产品类型</td></tr>
+        <tr><th>处理</th><td>识别主体；识别配色；识别构图；识别文案；识别风格；逐项标注确定性</td></tr>
+        <tr><th>输出</th><td>主体、配色、构图、文案、风格</td></tr>
+        <tr><th>异常与回退</th><td>图片无法解析返回重新上传；信息不足时缺项标"待确认"</td></tr>
+        <tr><th>前端展示</th><td>上传参考图，实时显示结构化鉴定结果（见下方前端原型）</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 提示词（大模型/智能体/技能节点必填，系统可用完整结构，默认折叠） -->
+    <details class="prompt">
+      <summary>📌 海报素材鉴定提示词（点击展开 / 收起）</summary>
+      <pre class="prompt-body">【角色】
+你是一名海报素材鉴定师，负责拆解参考图片中的视觉要素。
+
+【目标】
+输出结构化鉴定结果，供后续文案与视觉方案节点使用。
+
+【输入】
+- 参考图片（图片，必填）
+- 产品类型（文本，可选）
+
+【处理步骤】
+1. 识别图片的主体、配色、构图、文案、风格。
+2. 逐项提取，每项标注确定性：确定 / 推测。
+3. 无法判断的项标"待确认"，不编造。
+
+【输出】
+- 主体：…
+- 配色：…
+- 构图：…
+- 文案：…
+- 风格：…
+
+【兜底】
+- 图片无法解析：返回"图片无法识别，请重新上传清晰图片"。
+- 信息不足：只输出已确定项，缺项标"待确认"。
+
+【few-shot 示例】
+输入：红底白字促销海报 → 输出：主体=产品图居中；配色=红/白；构图=上下结构；文案="限时5折"；风格=促销简约</pre>
+    </details>
+
+    <!-- 流程图（凡多步骤处理必填：大模型流程图 / 技能流程图 / 节点流程） -->
+    <div class="mermaid">
+flowchart TD
+    A[输入：参考图片] --> B[识别主体 / 配色 / 构图 / 文案 / 风格]
+    B --> C{各项是否可确定？}
+    C -->|确定| D[输出结构化结果]
+    C -->|不确定| E[该项标为待确认]
+    E --> D
+    </div>
+
+    <!-- 前端原型（前端展示需要时必填，用 .mock 组件渲染实际线框） -->
+    <div class="mock">
+      <div class="mock-bar"><span>海报素材鉴定</span><span>海报设计助手</span></div>
+      <div class="mock-body">
+        <div class="mock-upload">＋ 上传参考图片（点击或拖拽）</div>
+        <span class="mock-title">鉴定结果</span>
+        <span class="mock-input">主体：产品图居中　配色：红/白　构图：上下结构　文案：限时5折　风格：促销简约</span>
+      </div>
+      <div class="mock-footer"><span class="mock-btn ghost">重新上传</span><span class="mock-btn primary">确认结果</span></div>
+    </div>
+
+    <!-- ===== 4. 验收与测试 ===== -->
+    <h2 id="sec4">4. 验收与测试</h2>
+    <table>
+      <thead><tr><th>编号</th><th>验收项</th><th>验收标准</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>【验收项】</td><td>【可验证标准】</td></tr>
+      </tbody>
+    </table>
+    <h3>4.1 异常用例</h3>
+    <table>
+      <thead><tr><th>异常</th><th>预期处理</th></tr></thead>
+      <tbody>
+        <tr><td>【输入为空】</td><td>【返回补充信息】</td></tr>
+      </tbody>
+    </table>
+
+  </main>
+</div>
+
+<script>
+/* ===== 业务流程画布（必选）：替换 NODES/EDGES 数据即可。示例含 条件判断(decision) + 正反连线，示范细致程度 ===== */
+const NS='http://www.w3.org/2000/svg';
+const W=1900,H=560;
+const NODES=[
+  {id:'N01',tag:'用户输入',title:'用户发起需求',owner:'用户',cls:'input',x:30,y:180},
+  {id:'N02',tag:'大模型',title:'需求理解·拆解',owner:'大模型',cls:'model',x:308,y:180},
+  {id:'N03',tag:'判断',title:'信息是否完整？',owner:'流程引擎',cls:'decision',x:586,y:180},
+  {id:'N04',tag:'用户输入',title:'补充信息',owner:'用户',cls:'input',x:586,y:380},
+  {id:'N05',tag:'智能体',title:'执行核心任务',owner:'智能体',cls:'agent',x:864,y:180},
+  {id:'N06',tag:'用户输入',title:'结果人工审核',owner:'用户',cls:'input',x:1142,y:180},
+  {id:'N07',tag:'判断',title:'是否通过？',owner:'流程引擎',cls:'decision',x:1420,y:180},
+  {id:'N08',tag:'输出',title:'最终交付',owner:'主流程',cls:'output',x:1698,y:180}
+];
+const EDGES=[
+  {path:[[230,226],[308,226]]},
+  {path:[[508,226],[586,226]]},
+  {path:[[686,180],[686,120],[964,120],[964,180]],label:'完整',lx:820,ly:112},
+  {path:[[686,272],[686,380]],label:'不完整',lx:700,ly:326,tone:'neg'},
+  {path:[[786,426],[825,426],[825,226],[786,226]],label:'重新判断',lx:838,ly:330},
+  {path:[[1064,226],[1142,226]]},
+  {path:[[1342,226],[1420,226]]},
+  {path:[[1620,226],[1698,226]],label:'通过',lx:1655,ly:212},
+  {path:[[1520,180],[1520,60],[864,60],[864,180]],label:'驳回重做',lx:1150,ly:50,tone:'neg'}
+];
+const LEGEND=[
+  {cls:'agent',label:'智能体'},{cls:'model',label:'大模型'},{cls:'knowledge',label:'知识检索'},
+  {cls:'decision',label:'条件判断'},{cls:'tool',label:'工具'},{cls:'input',label:'用户输入'},{cls:'output',label:'输出'}
+];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(function(){
+  const world=document.getElementById('world'),svg=document.getElementById('wires'),legend=document.getElementById('legend');
+  legend.innerHTML=LEGEND.map(l=>'<span class="chip '+l.cls+'"><i></i>'+l.label+'</span>').join('');
+  world.style.width=W+'px';world.style.height=H+'px';
+  NODES.forEach(n=>{const el=document.createElement('div');el.className='node '+n.cls;el.style.left=n.x+'px';el.style.top=n.y+'px';
+    el.innerHTML='<div class="num">'+n.id+' · '+esc(n.tag)+'</div><div class="title">'+esc(n.title)+'</div><div class="owner">'+esc(n.owner)+'</div>';world.appendChild(el);});
+  EDGES.forEach(e=>{const d=e.path.map((p,i)=>(i===0?'M':'L')+p[0]+' '+p[1]).join(' ');const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d);p.setAttribute('class','edge');p.setAttribute('stroke',e.tone==='neg'?'#d8a0a0':'#9db2d2');
+    p.setAttribute('marker-end',e.tone==='neg'?'url(#arrowneg)':'url(#arrow)');svg.appendChild(p);
+    if(e.label){const t=document.createElementNS(NS,'text');t.setAttribute('class','elabel'+(e.tone==='neg'?' neg':''));t.setAttribute('x',e.lx);t.setAttribute('y',e.ly);t.textContent=e.label;svg.appendChild(t);}});
+  let panX=18,panY=28,zoom=1;const canvas=document.getElementById('canvas'),zoomLabel=document.getElementById('zoomLabel');
+  const update=()=>{world.style.transform='translate('+panX+'px,'+panY+'px) scale('+zoom+')';zoomLabel.textContent=Math.round(zoom*100)+'%'};
+  const fit=()=>{const r=canvas.getBoundingClientRect();zoom=Math.max(.15,Math.min(.9,(r.width-36)/W));panX=18;panY=28;update()};
+  const reset=()=>{zoom=1;panX=18;panY=28;update()};
+  document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(1.8,zoom*1.2);update()};
+  document.getElementById('zoomOut').onclick=()=>{zoom=Math.max(.15,zoom/1.2);update()};
+  document.getElementById('fit').onclick=fit;document.getElementById('reset').onclick=reset;
+  canvas.addEventListener('pointerdown',e=>{let drag=true,lx=e.clientX,ly=e.clientY;canvas.classList.add('grabbing');
+    const mv=ev=>{if(!drag)return;panX+=ev.clientX-lx;panY+=ev.clientY-ly;lx=ev.clientX;ly=ev.clientY;update()};
+    const up=()=>{drag=false;canvas.classList.remove('grabbing');window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up)};
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up)});
+  canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,old=zoom;
+    zoom=Math.max(.15,Math.min(1.8,zoom*(e.deltaY<0?1.1:.9)));panX=px-(px-panX)*(zoom/old);panY=py-(py-panY)*(zoom/old);update()},{passive:false});
+  fit();
+})();
+</script>
+
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+</body>
+</html>

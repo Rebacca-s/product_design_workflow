@@ -1,0 +1,9 @@
+{
+  "real": "inputs/会议纪要原文.md",
+  "empty": "   \n\t",
+  "no-tasks": "Speaker 1 00:00:01：测试已经完成。Speaker 2 00:00:05：收到。",
+  "flash-only": "Speaker 1 00:00:01：以后考虑做商城。Speaker 2 00:00:05：先不定。记一下，旧版兼容尚未解决。",
+  "deadline-owner": "Speaker 1 00:00:01：今天给你一版测试。Speaker 2 00:00:05：我会继续测试。Speaker 1 00:00:10：这个界面重新设计一下。Speaker 2 00:00:14：嗯。",
+  "task-only": "请整理以下会议，不生成 AI 闪记：Speaker 1 00:00:01：我负责提交测试报告，本周五前。",
+  "neither": "请整理以下会议，不生成 AI 闪记：Speaker 1 00:00:01：测试已结束。Speaker 2 00:00:05：收到。"
+}
