@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n -o -E 'function toast\\\\\\([^\\)]*\\\\\\)\\\\{[^}]{0,300}' knowledge-base-prototype.html)",
+      "Bash(python3 -I -)",
+      "Bash(grep -n -o -E \"summary[^,]*#[0-9a-fA-F]{6}|entity[^,]*#[0-9a-fA-F]{6}|concept[^,]*#[0-9a-fA-F]{6}|product[^,]*#[0-9a-fA-F]{6}|'summary'[^]]*color\" knowledge-base-prototype.html)",
+      "Bash(grep -n -o -E \".{0,30}e.kind==='hierarchy'.{0,50}\" knowledge-base-prototype.html)",
+      "Bash(grep -n -o -E '<div class=\"brand\"[^>]*>.{0,200}|<span class=\"brand-mark\"[^>]*>.{0,80}|platform-side' knowledge-base-prototype.html)",
+      "Bash(grep -n -o -E '<div class=\"workspace-header\"[^>]*>.{0,400}' knowledge-base-prototype.html)",
+      "Bash(grep -o -E '.{0,40}\\\\.cfg13-page\\\\{[^}]*\\\\}.{0,80}')",
+      "Bash(grep -o -E \"group==='parse'.{0,600}\")",
+      "Bash(grep -n -o -E \"library-edit-info[^;]{0,120}|library-settings[^;]{0,120}\" knowledge-base-prototype.html)",
+      "Bash(grep -n -o -E \"addEventListener\\\\\\('click'[^;]{0,120}|onclick=|addEventListener\\\\\\(\\\\\"click\\\\\"\" knowledge-base-prototype.html)",
+      "Bash(grep -n -o -E \"libraryStatus[^;]{0,80}|librarySort[^;]{0,80}|library-clear[^;]{0,100}|library-edit-info[^;]{0,80}\" knowledge-base-prototype.html)",
+      "Bash(grep -n -o -E \"function confirmModal\\\\\\([^\\)]*\\\\\\)\\\\{[^}]{0,200}\" knowledge-base-prototype.html)",
+      "Bash(grep -o -E \"library-clear'.{0,160}\")"
+    ]
+  }
+}

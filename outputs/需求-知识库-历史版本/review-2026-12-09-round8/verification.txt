@@ -1,0 +1,12 @@
+PASS structure/syntax knowledge-base-prototype-v46.html
+PASS structure/syntax knowledge-base-requirements-v46.html
+PASS metadata-only name review, separate upload confirmation, post-upload cached similarity, and 100% confirmation without version/index duplication
+PASS low similarity follows confirmed name-update choice and automatically continues; parse invoked exactly once
+PASS batch name/content detection, preserved explicit rename and isolated records only after similarity confirmation
+PASS batch update resolves to created resource ID; identical batch content does not generate a redundant version
+PASS skipped files excluded from parsing, similarity and writes
+PASS parse failure blocks writes; retry reuses successful parse cache and only rereads failed file
+PASS connector-managed records cannot be locally updated and are never default-skipped
+PASS original upload form restored with list below picker; repeated selections append without losing rename/skip/removal decisions; no pre-upload parse
+PASS actual upload action displays progress then similarity review, pauses writes/indexes until confirmation and reuses parsed content
+Browser visual verification unavailable; controlled parser/storage and DOM adapters used.

@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const p='outputs/需求-知识库/',s=fs.readFileSync(p+'knowledge-base-prototype-v46.html','utf8');
+const code=s.slice(s.indexOf("function kb43ConnectorModal(connectorId=''){"),s.indexOf('function kb43CreateConnectorModal(){'));
+let output='';const c={id:'c1',kb:'k1',status:'connected',mode:'daily',tags:[],missingIds:['deleted']};
+const ctx={UI:{},S:{currentKb:'k1',connectors:[c],docs:[]},kb43EnsureState(){},kb43SelectedConnector:()=>c,E:x=>String(x??''),kb43ConnectorStatus:()=> '已连接',kb43GetChecked:()=>new Set(),kb43RemoteItems:()=>[{id:'yes',name:'可读文件',path:'/visible',modified:'2026-12-07'},{id:'no',name:'秘密文件',path:'/secret',modified:'2026-12-07',blocked:true},{id:'deleted',name:'已删除文件',path:'/deleted',modified:'2026-12-07'}],canEdit:()=>true,doc16Options:()=>'',doc13Options:()=>'',kb43RecordsHtml:()=>'',btn:(label)=>label,openModal:(title,body)=>{output=body},kb45InstallTabs(){}};
+vm.createContext(ctx);vm.runInContext(code+"\nkb43ConnectorModal();",ctx);
+assert(output.includes('可读文件'));assert(!output.includes('秘密文件'));assert(!output.includes('/secret'));assert(!output.includes('已删除文件'));assert(output.includes('可导入资料 <span>1</span>'));assert(!output.includes('data-action="kb43-new"'));assert(!output.includes('data-action="kb43-pause"'));assert(output.includes('id="kb43Mode" disabled'));
+assert(s.includes('.doc16-col-actions{width:82px}'));assert(s.includes('className=\'kb47-graph-layout\''));assert(s.includes('kb47SyncTree();'));
+const r=fs.readFileSync(p+'knowledge-base-requirements-v46.html','utf8');assert(r.includes('id="review47"'));assert(!r.includes('已有连接或新建授权配置'));assert(r.includes('待讨论方案'));
+console.log('PASS: connector rendering filters inaccessible/deleted items and count; central-only configuration; paired requirements and script syntax.');

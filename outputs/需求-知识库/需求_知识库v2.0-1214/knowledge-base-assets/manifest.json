@@ -1,0 +1,131 @@
+{
+  "version": 2,
+  "entries": {
+    "knowledge-base-prototype-v46.html": {
+      "htmlBytes": 1235,
+      "resources": [
+        {
+          "path": "knowledge-base-assets/prototype/styles.css",
+          "bytes": 316273,
+          "sha256": "2d025244c98740506a2bbf3f1af3b2d24df7f6b35307abc750f6bd18ee0bbde4"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/graph.js",
+          "bytes": 31506,
+          "sha256": "a0c7f5e8b4e7c0053206dc6f557a5b8d467357821a361a5d0d9da11a93c6e96d"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/data/lesson-document.js",
+          "bytes": 1037494,
+          "sha256": "1682310c65f6aa6de678e234220d705c0aefdd5e19ec892cd3b7acea5968fcdf"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/data/pdf-page-images.js",
+          "bytes": 879505,
+          "sha256": "f675db82b4e95876a1d1d7be9cd0ab59adf915b2ed4d2ad7d260bd00eba42bd7"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/data/contract-documents.js",
+          "bytes": 275122,
+          "sha256": "633a4dd7956781acf26b3d85cfa352aa409b3f9dd39e117667473fb6efa25b58"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/app.js",
+          "bytes": 1251253,
+          "sha256": "0ee383eb35bc85e4142550b9f3e3e9724a7da5a195a044ebb0048cbc868ddf56"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/builtin-metadata.js",
+          "bytes": 9639,
+          "sha256": "70cad6090360cdb5e45bf029e87776256477994416b3ae23ab81130693d627cb"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/app-factory.js",
+          "bytes": 43490,
+          "sha256": "efcffa04828b3609df54afa9b29d19cafc826c9215c856b3ae6825d2bc71d800"
+        },
+        {
+          "path": "knowledge-base-assets/prototype/app-factory.css",
+          "bytes": 16796,
+          "sha256": "197b6aeaaae91c7ece83c0cef69fe8ddcb978410572bf83b05e9b4ed6889b629"
+        }
+      ]
+    },
+    "knowledge-base-requirements-v46.html": {
+      "htmlBytes": 53458,
+      "resources": [
+        {
+          "path": "knowledge-base-assets/requirements/styles.css",
+          "bytes": 17522,
+          "sha256": "5d60cad520d4a4b1add2d65a154986b36eea236581caafc065ae792173b6cbe6"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F01.js",
+          "bytes": 8181,
+          "sha256": "07ca5eeb45244f5eae4882845aa05587fe9d052201809d2e6f0caa1d1aedcdaf"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F02.js",
+          "bytes": 6872,
+          "sha256": "5df3e397857bd162078376d0c655c0c8667d12c44d10b2762d05aca24d050bed"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F03.js",
+          "bytes": 7961,
+          "sha256": "6cab36c877ca292cc82f58b7833f9f21b6eb9c5f62f85894434e7e4706b123d6"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F04.js",
+          "bytes": 5214,
+          "sha256": "0e5a25ee40ef3a4a2b58fe00e52af4f0eaad4b49239773f47f6803009d765da4"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F05.js",
+          "bytes": 10444,
+          "sha256": "54f0c18f1c24dbc754ea560d77185e3a234e5639131808267fb9a48e418ed5dc"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F06.js",
+          "bytes": 8075,
+          "sha256": "9245acbadc8d4ee0b85f28d0fc0a7c52e5b8083e8af1fd4dc0c52ecfc7ab272d"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F07.js",
+          "bytes": 8862,
+          "sha256": "5747fbb41369bb182f177cc915fc6a9361f36b352758d7480836a1a936921250"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F08.js",
+          "bytes": 5761,
+          "sha256": "83d873f33d69978acac3f3bac6d94fcab3690e2138403762dd20cd551e3cc6b5"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F09.js",
+          "bytes": 9238,
+          "sha256": "42e40c8603abfbe4b0e7d4fb2650424be32c2d37902d566f3121bd1988445725"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F10.js",
+          "bytes": 7829,
+          "sha256": "c6c76e146f19994d0ef080b9b8f4c67e7d75325c4c814e486b9ec2704c264391"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F11.js",
+          "bytes": 9392,
+          "sha256": "efb73f66e857d2740bfd73f0925b9262ec52d44376cf5ef4e14d34f082032c99"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/flows/F12.js",
+          "bytes": 5450,
+          "sha256": "8097b7b64556d9574137334227f9c2357da0308f0bd876c4882b1dacb5f112cf"
+        },
+        {
+          "path": "knowledge-base-assets/requirements/app.js",
+          "bytes": 4231,
+          "sha256": "6582de557c024d50dfe4ec77c6c72d11174a30452bcf8bbcc1b7bd8a63dc41f1"
+        }
+      ]
+    }
+  },
+  "scope": "SSOT demo edition: unified KB model (no KB type), real local upload with duplicate-name detection only, searchable connector dropdown (manual/hourly/daily, no connected/paused status), Application Factory with 3 submenus & Multi-KB joint retrieval, readonly system metadata, 12 unified E2E flowcharts (F01-F12)."
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌内容策划与生成助手 — 总业务流程图</title>
+<style>
+:root {
+  --bg: #f5f6f8; --border: #e3e6ea;
+  --text: #1f2329; --muted: #6b7280; --accent: #3b5bdb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--text); background: var(--bg); line-height: 1.75; font-size: 15px;
+}
+main { max-width: 1280px; margin: 0 auto; padding: 32px 22px 70px; }
+h1 { font-size: 24px; line-height: 1.3; margin: 0 0 4px; padding-bottom: 14px; border-bottom: 2px solid var(--border); }
+.subtitle { color: var(--muted); font-size: 14px; margin: -2px 0 16px; }
+
+/* ===== 画布 ===== */
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; }
+.legend { display: flex; gap: 9px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #4c5d73; background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 5px 12px; }
+.chip i { width: 13px; height: 13px; border-radius: 4px; border: 1px solid #00000014; }
+.chip.agent i { background: #e7eefd; border-color: #c7d7f6; }
+.chip.human i { background: #fdedd6; border-color: #f5d2a4; }
+.chip.tool i { background: #ddf3ed; border-color: #bbe3d6; }
+.chip.decision i, .chip.term i { background: #f0e9fc; border-color: #dccaf7; border-radius: 50%; }
+.chip.output i { background: #e0f4e8; border-color: #bee3ce; }
+.chip.input i { background: #eff3f9; border-color: #d5deeb; }
+.chip.kb i { background: #fbe9f0; border-color: #f2cbdb; }
+.controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.btn { border: 1px solid #dce4ef; background: #fff; color: #2b4362; padding: 6px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.btn:hover { border-color: #8db0ef; color: #2563eb; }
+.zoomstate { min-width: 48px; text-align: center; display: inline-block; font-size: 12px; color: #62748b; }
+.canvas-shell { position: relative; background: #fbfdff; border: 1px solid #d9e4f3; border-radius: 15px; overflow: hidden; height: auto; aspect-ratio: 1740 / 1680; }
+/* 全屏查看：画布用满宽度 */
+body.focus-mode main { max-width: none; padding: 24px 28px 60px; }
+body.focus-mode #fullscreen { border-color: #8db0ef; color: #2563eb; background: #eef3fe; }
+.canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; background-image: radial-gradient(#cbd9ec 1px, transparent 1px); background-size: 22px 22px; }
+.canvas.grabbing { cursor: grabbing; }
+.world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.wires { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.elabel { font-size: 12px; fill: #5a6b82; paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; font-weight: 600; }
+.elabel.neg { fill: #b05959; }
+.node { position: absolute; width: 280px; height: 230px; display: flex; flex-direction: column; border-radius: 12px; padding: 11px 13px; box-shadow: 0 8px 26px #20355714; user-select: none; border: 1px solid; overflow: hidden; }
+.node .num { font-size: 10.5px; letter-spacing: .04em; font-weight: 700; }
+.node .title { display: block; font-size: 13.5px; line-height: 1.25; margin-top: 3px; font-weight: 700; }
+.node .meta { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.node .meta .m { font-size: 11px; line-height: 1.35; color: #46566c; display: flex; gap: 4px; align-items: flex-start; }
+.node .meta .k { display: inline-block; flex: 0 0 auto; font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; background: #ffffffb8; color: #5a6b82; }
+.node .owner { margin-top: auto; font-size: 10.5px; padding-top: 5px; border-top: 1px dashed #ffffffb0; }
+.node.agent { background: #e7eefd; border-color: #c7d7f6; } .node.agent .num, .node.agent .owner { color: #6c86c4; } .node.agent .title { color: #2a4b9c; }
+.node.human { background: #fdedd6; border-color: #f5d2a4; } .node.human .num, .node.human .owner { color: #c08a52; } .node.human .title { color: #9c5a12; }
+.node.tool { background: #ddf3ed; border-color: #bbe3d6; } .node.tool .num, .node.tool .owner { color: #5aa891; } .node.tool .title { color: #0f7a65; }
+.node.kb { background: #fbe9f0; border-color: #f2cbdb; } .node.kb .num, .node.kb .owner { color: #c07a97; } .node.kb .title { color: #a03a63; }
+.node.decision { background: transparent; border: 0; box-shadow: none; padding: 0; display: block; }
+.node.decision .dshape { position: absolute; inset: 0; width: 280px; height: 230px; }
+.node.decision .dtext { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 156px; text-align: center; }
+.node.decision .dtext .num { font-size: 10px; color: #9a7ad0; letter-spacing: .03em; font-weight: 700; }
+.node.decision .dtext .title { font-size: 12.5px; font-weight: 700; color: #6a3fbf; line-height: 1.25; margin: 2px 0 3px; }
+.node.decision .dtext .m { font-size: 10.5px; line-height: 1.35; color: #6a5f86; }
+.node.decision .dtext .m .k { font-weight: 700; color: #9a7ad0; margin-right: 3px; }
+.terminal { position: absolute; }
+.terminal .tcircle { width: 56px; height: 56px; border-radius: 50%; background: #eef2f8; border: 1.5px solid #cfdae8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #4a5a70; }
+.node.output { background: #e0f4e8; border-color: #bee3ce; } .node.output .num, .node.output .owner { color: #5aa37f; } .node.output .title { color: #167a50; }
+.node.input { background: #eff3f9; border-color: #d5deeb; } .node.input .num, .node.input .owner { color: #7a8aa0; } .node.input .title { color: #44546b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>品牌内容策划与生成助手 · 总业务流程图</h1>
+  <p class="subtitle">22 个业务节点完整结构 · 滚轮缩放 · 拖动平移</p>
+  <div class="toolbar">
+    <div class="legend" id="legend"></div>
+    <div class="controls">
+      <button class="btn" id="zoomOut">−</button>
+      <span class="zoomstate" id="zoomLabel">100%</span>
+      <button class="btn" id="zoomIn">＋</button>
+      <button class="btn" id="fit">适应屏幕</button>
+      <button class="btn" id="reset">复位</button>
+      <button class="btn" id="fullscreen">全屏</button>
+    </div>
+  </div>
+  <div class="canvas-shell">
+    <div class="canvas" id="canvas">
+      <div class="world" id="world">
+        <svg class="wires" id="wires" viewBox="0 0 1740 1680" width="1740" height="1680">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9db2d2"/></marker>
+            <marker id="arrowneg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d8a0a0"/></marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ===== 可拖拽画布 · 品牌内容策划与生成助手（22 节点） ===== */
+const NS='http://www.w3.org/2000/svg';
+const W=1740,H=1680;
+const CARD_W=280,CARD_H=230,PAD_X=40,PAD_Y=90,GAP_X=60,GAP_Y=90;
+const NODES=[
+  {id:'N01',tag:'用户输入',title:'发起需求与提交附件',owner:'用户 · 流程起点',cls:'input',
+   inp:'主题/目标（必填）、参考图、案例图、品牌资料',
+   doo:'校验主题非空；汇总附件并按类型标注；生成初始需求单',
+   out:'初始需求单、附件清单、提交时间',
+   fe:'不单独展开（入口表单承接）'},
+  {id:'N02',tag:'智能体',title:'图文主编·总控分流',owner:'图文主编',cls:'agent',
+   inp:'初始需求、附件（参考图/案例/品牌资料）',
+   doo:'识别任务为公众号推文；判断有无参考图；品牌资料转知识来源；生成任务ID',
+   out:'任务ID、需求摘要、是否有参考图、启用链路'},
+  {id:'N03',tag:'智能体',title:'素材鉴定师·读图拆解',owner:'素材鉴定技能（有图时）',cls:'agent',
+   inp:'参考图/案例图 1–5 张',
+   doo:'识别主体、场景、构图、色值、风格、可用文字、品牌露出',
+   out:'逐图读图结果、可复用元素、风险提示',
+   fe:'只读展示：逐图拆解卡、色板、风险标签'},
+  {id:'N04',tag:'智能体',title:'需求访谈师·信息缺口',owner:'需求访谈',cls:'agent',
+   inp:'需求摘要、读图结果（如有）',
+   doo:'核对9项发布参数；只对缺口出题；生成问答卡',
+   out:'问答卡（字段/题型/选项/必填/默认值）',
+   fe:'无独立页面：问答卡直接渲染到 N05 表单'},
+  {id:'N05',tag:'用户输入',title:'需求补全与发布参数确认',owner:'用户 · 操作①',cls:'input',
+   inp:'问答卡配置、缺口清单',
+   doo:'填写口吻、素材、人群、字数、配图、结尾、发布时间；补传素材',
+   out:'完整需求单',
+   fe:'用户操作：填表、上传、提交'},
+  {id:'N06',tag:'知识检索',title:'知识检索·品牌资料与历史文章',owner:'品牌内容库',cls:'kb',
+   inp:'完整需求单、品牌资料、禁用词、历史文章',
+   doo:'检索品牌调性、禁用词、历史爆文结构、可复用语料',
+   out:'品牌规范摘要、禁用词、历史文章要点',
+   fe:'只读展示：命中列表、禁用词标签'},
+  {id:'N07',tag:'素材库',title:'品牌素材库检索（图片资产）',owner:'品牌图片资产库',cls:'kb',
+   inp:'完整需求单、品牌素材库（logo/活动图/动图表情）',
+   doo:'按主题与场景检索；校验尺寸格式与使用规范；给推荐位置',
+   out:'可用素材清单（编号/类型/尺寸/格式/用途）、推荐位置',
+   fe:'只读展示：素材缩略图、规格标签、推荐位置'},
+  {id:'N08',tag:'智能体',title:'内容研究师·公众号研究',owner:'内容研究技能',cls:'agent',
+   inp:'完整需求单、检索结果、素材清单',
+   doo:'研究公众号规范、读者痛点、爆文结构、视觉方向',
+   out:'研究汇报（规范/洞察/打法/配图与素材建议）',
+   fe:'只读展示：研究结论卡、来源标签'},
+  {id:'N09',tag:'智能体',title:'选题策划师',owner:'选题策划技能',cls:'agent',
+   inp:'研究汇报、需求单、检索结果、素材清单',
+   doo:'出3个不同角度标题；提炼核心与看点；给大纲与图文构成建议',
+   out:'主推标题+2备选、核心、看点、大纲、图文建议',
+   fe:'只读展示：标题卡、大纲树'},
+  {id:'N10',tag:'用户输入',title:'大纲与出图规划确认',owner:'用户 · 操作②',cls:'input',
+   inp:'标题备选、大纲、图文构成建议、可用素材',
+   doo:'在表单确认标题与大纲；填写出图张数、比例、位置；0张则跳过视觉方案与提示词',
+   out:'已确认大纲、出图规划（张数/比例/位置）',
+   fe:'用户操作：确认标题、填张数与比例、提交'},
+  {id:'N11',tag:'智能体',title:'文章撰稿人',owner:'长文撰写技能',cls:'agent',
+   inp:'已确认大纲、标题、研究结论、素材清单、口吻、字数',
+   doo:'按大纲写公众号正文；插入图位与表情位；生成钩子/摘要/CTA',
+   out:'文章正文（含图位/表情位）、钩子、摘要、CTA',
+   fe:'只读展示：文稿预览、图位标记、字数'},
+  {id:'N12',tag:'智能体',title:'视觉方案师',owner:'视觉方案技能',cls:'agent',
+   inp:'出图规划、正文与图位、读图结果、可用素材',
+   doo:'逐图定用途/比例/主体/构图/色调/风格；标 logo 与表情位置',
+   out:'逐图视觉方案（含品牌素材使用位置）',
+   fe:'只读展示：逐图方案卡、色板、素材标注'},
+  {id:'N13',tag:'智能体',title:'提示词工程师',owner:'提示词工程技能',cls:'agent',
+   inp:'逐图视觉方案、配图标题与画面文字',
+   doo:'生成提示词；画面文字原样写入；logo/表情标后期叠加',
+   out:'逐图提示词（正向/负向/比例/尺寸/叠加项）',
+   fe:'只读展示：方案→提示词对照、叠加项'},
+  {id:'N14',tag:'智能体',title:'质检复核官',owner:'内容质检技能',cls:'agent',
+   inp:'文章、图位、提示词（如有）、公众号规范与禁用词',
+   doo:'查红线、事实、图位、字数、提示词一致；分阻断/提示',
+   out:'质检报告（结论/问题/定位/严重级别）',
+   fe:'只读展示：质检清单与定位'},
+  {id:'N15',tag:'条件分支',title:'是否通过？',owner:'流程引擎',cls:'model',dia:1,
+   inp:'质检报告（阻断 / 提示项）'},
+  {id:'N16',tag:'用户输入',title:'确认生图',owner:'用户 · 操作③',cls:'input',
+   inp:'逐图提示词、张数与比例、素材叠加项、质检提示项',
+   doo:'整批展示提示词与张数；确认后生图；0张直接通过',
+   out:'确认结果（开始生图 / 停留）',
+   fe:'用户操作：确认生图（唯一按钮）'},
+  {id:'N17',tag:'工具/迭代',title:'生成执行·批量生图',owner:'生图工具',cls:'tool',
+   inp:'逐图提示词、张数与比例、生成范围（全部/单图）',
+   doo:'按范围生图并叠加 logo；失败重试1次；无提示词直接通过',
+   out:'成品图列表（序号/标题/类型/提示词/数量/状态）、失败清单、实际生成图号',
+   fe:'只读展示：进度 n/N、逐图状态（自动流转）'},
+  {id:'N18',tag:'用户输入',title:'生图结果与人工挑选',owner:'用户 · 操作④',cls:'input',
+   inp:'成品图列表、提示项、文稿图位',
+   doo:'看成品图；单图改提示词重生；删除单行；确认进入预览',
+   out:'选定成品图与提示词、重生与删除记录',
+   fe:'用户操作：看大图、改提示词重生、删除、确认'},
+  {id:'N19',tag:'输出',title:'手机推文预览与导出',owner:'用户 · 操作⑤',cls:'output',
+   inp:'文稿（含图位 / 表情位）、成品图、排版主题、提示项',
+   doo:'手机推文预览；切排版主题；复制 / 打包下载 / 发布预览',
+   out:'选定主题、复制内容、下载包、发布预览请求',
+   fe:'用户操作：看预览、换主题、复制、下载、发布预览'},
+  {id:'N20',tag:'工具',title:'公众号发布授权',owner:'公众号连接器',cls:'tool',
+   inp:'发布预览请求、公众号账号',
+   doo:'OAuth 授权；校验草稿箱与素材权限；一次授权长期复用',
+   out:'授权凭证、账号、有效期',
+   fe:'扫码授权（由发布预览触发）'},
+  {id:'N21',tag:'工具',title:'唤起公众号编辑器',owner:'公众号草稿能力',cls:'tool',
+   inp:'授权凭证、文稿、成品图、品牌素材、排版主题、发布时间',
+   doo:'按主题排版；按图位/表情位替换；创建草稿；写入定时参数；唤起编辑器',
+   out:'草稿ID、编辑器链接、跳转状态、定时设置结果',
+   fe:'自动跳转；失败时给草稿链接'},
+  {id:'N22',tag:'人工确认',title:'确认发布',owner:'用户 · 操作⑥',cls:'human',
+   inp:'草稿链接、发布方式、公众号发布状态',
+   doo:'用户确认发布；读取公众号状态自动回填；仅已发布写历史库',
+   out:'发布状态、发布时间、定时信息、回填记录',
+   fe:'只读展示状态；操作：确认发布'}
+];
+/* 每行节点数：5 / 5 / 4 / 4 / 4 */
+const ROW_COUNTS=[5,5,4,4,4];
+(function layout(){
+  let i=0;
+  ROW_COUNTS.forEach((cnt,r)=>{
+    for(let c=0;c<cnt;c++){const n=NODES[i++];n.row=r;n.col=c;}
+  });
+  NODES.forEach(n=>{
+    n.x=PAD_X+n.col*(CARD_W+GAP_X);
+    n.y=PAD_Y+n.row*(CARD_H+GAP_Y);
+  });
+})();
+/* 起止符（圆圈，非天枢原生节点） */
+const TERMS=[
+  {label:'开始',x:180,y:30},
+  {label:'结束',x:1540,y:1485}
+];
+const EDGES=[
+  /* 开始 → N02 */
+  {path:[[180,58],[180,90]]},
+  /* 第 1 行：N01 → N05 */
+  {path:[[320,205],[380,205]]},
+  {path:[[660,205],[720,205]],label:'有图',lx:678,ly:193},
+  {path:[[1000,205],[1060,205]]},
+  {path:[[1340,205],[1400,205]]},
+  /* 无图：N02 → N04（跳过素材鉴定） */
+  {path:[[520,90],[520,45],[1200,45],[1200,90]],label:'无图（跳过素材鉴定）',lx:700,ly:36},
+  /* 第 1 行末折返：N05 → N06 */
+  {path:[[1540,320],[1540,365],[180,365],[180,410]]},
+  /* 第 2 行：N06 → N10 */
+  {path:[[320,525],[380,525]]},
+  {path:[[660,525],[720,525]]},
+  {path:[[1000,525],[1060,525]]},
+  {path:[[1340,525],[1400,525]]},
+  /* 大纲不满意：N10 → N09 重出 */
+  {path:[[1540,410],[1540,385],[1200,385],[1200,410]],label:'重出大纲',lx:1258,ly:377},
+  /* 第 2 行末折返：N10 → N11 */
+  {path:[[1540,640],[1540,694],[180,694],[180,730]]},
+  /* 第 3 行：N11 → N14 */
+  {path:[[320,845],[380,845]],label:'张数 ≥ 1',lx:326,ly:833},
+  {path:[[660,845],[720,845]]},
+  {path:[[1000,845],[1060,845]]},
+  /* 0 张：N11 → N14（跳过视觉方案与提示词） */
+  {path:[[140,730],[140,664],[1200,664],[1200,730]],label:'0 张（跳过视觉方案与提示词）',lx:400,ly:654},
+  /* 第 3 行末折返：N14 → N15 */
+  {path:[[1200,960],[1200,982],[180,982],[180,1050]]},
+  /* 第 4 行：N15 → N18 */
+  {path:[[320,1165],[380,1165]],label:'是',lx:334,ly:1153},
+  {path:[[660,1165],[720,1165]]},
+  {path:[[1000,1165],[1060,1165]]},
+  /* 质检不通过：N15 → N11 */
+  {path:[[40,1165],[15,1165],[15,845],[40,845]],label:'不通过 · 回 N11 修正',lx:26,ly:1010,tone:'neg'},
+  /* 单图重生：N18 → N17 */
+  {path:[[1200,1050],[1200,1025],[860,1025],[860,1050]],label:'改提示词 · 重新生成',lx:900,ly:1017},
+  /* 复制 / 打包下载：N19 → 结束（不创建草稿，绕过授权与编辑器） */
+  {path:[[180,1600],[180,1640],[1540,1640],[1540,1513]],label:'复制 / 打包下载（不创建草稿）',lx:820,ly:1630},
+  /* 第 4 行末折返：N18 → N19 */
+  {path:[[1200,1280],[1200,1320],[180,1320],[180,1370]]},
+  /* 第 5 行：N19 → N20 → N21 → N22 → 结束 */
+  {path:[[320,1485],[380,1485]],label:'发布预览',lx:326,ly:1473},
+  {path:[[660,1485],[720,1485]]},
+  {path:[[1000,1485],[1060,1485]]},
+  {path:[[1340,1485],[1512,1485]]}
+];
+const LEGEND=[
+  {cls:'agent',label:'智能体'},
+  {cls:'input',label:'用户输入'},{cls:'human',label:'人工确认'},
+  {cls:'kb',label:'知识检索 / 素材库'},
+  {cls:'tool',label:'工具 / 连接器'},{cls:'output',label:'输出'},
+  {cls:'decision',label:'判断（条件分支）'},{cls:'term',label:'开始/结束'}
+];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function build(){
+  const world=$('world'),svg=$('wires');
+  world.style.width=W+'px';world.style.height=H+'px';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  $('legend').innerHTML=LEGEND.map(l=>`<span class="chip ${l.cls}"><i></i>${l.label}</span>`).join('');
+  NODES.forEach(n=>{
+    const el=document.createElement('div');
+    el.style.left=n.x+'px';el.style.top=n.y+'px';
+    if(n.dia){
+      el.className='node decision';
+      el.innerHTML=`<svg class="dshape" viewBox="0 0 280 230" preserveAspectRatio="none">`
+        +`<polygon points="140,4 276,115 140,226 4,115" fill="#f0e9fc" stroke="#dccaf7" stroke-width="2"/></svg>`
+        +`<div class="dtext">`
+        +`<div class="num">${n.id} · ${esc(n.tag)}</div>`
+        +`<div class="title">${esc(n.title)}</div>`
+        +`<div class="m"><span class="k">输入</span>${esc(n.inp)}</div>`
+        +`</div>`;
+    }else{
+      el.className='node '+n.cls;
+      el.innerHTML=`<div class="num">${n.id} · ${esc(n.tag)}</div>`
+        +`<div class="title">${esc(n.title)}</div>`
+        +`<div class="meta">`
+        +`<div class="m"><span class="k">输入</span>${esc(n.inp)}</div>`
+        +`<div class="m"><span class="k">处理</span>${esc(n.doo)}</div>`
+        +`<div class="m"><span class="k">输出</span>${esc(n.out)}</div>`
+        +(n.fe?`<div class="m"><span class="k">前端</span>${esc(n.fe)}</div>`:'')
+        +`</div>`
+        +`<div class="owner">${esc(n.owner)}</div>`;
+    }
+    world.appendChild(el);
+  });
+  TERMS.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='terminal';
+    el.style.left=(t.x-28)+'px';el.style.top=(t.y-28)+'px';
+    el.innerHTML=`<div class="tcircle">${esc(t.label)}</div>`;
+    world.appendChild(el);
+  });
+  EDGES.forEach(e=>{
+    const d=e.path.map((p,i)=>(i===0?'M':'L')+p[0]+' '+p[1]).join(' ');
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d);
+    p.setAttribute('class','edge');
+    p.setAttribute('stroke',e.tone==='neg'?'#d8a0a0':'#9db2d2');
+    p.setAttribute('marker-end',e.tone==='neg'?'url(#arrowneg)':'url(#arrow)');
+    svg.appendChild(p);
+    if(e.label){
+      const t=document.createElementNS(NS,'text');
+      t.setAttribute('class','elabel'+(e.tone==='neg'?' neg':''));
+      t.setAttribute('x',e.lx);t.setAttribute('y',e.ly);
+      t.textContent=e.label;
+      svg.appendChild(t);
+    }
+  });
+}
+let panX=18,panY=28,zoom=1;
+function updateTransform(){world.style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;$('zoomLabel').textContent=Math.round(zoom*100)+'%'}
+function fit(){const rect=$('canvas').getBoundingClientRect();zoom=Math.max(.15,Math.min(.9,Math.min((rect.width-36)/W,(rect.height-36)/H)));panX=18;panY=18;updateTransform()}
+function reset(){zoom=1;panX=18;panY=28;updateTransform()}
+$('zoomIn').onclick=()=>{zoom=Math.min(1.8,zoom*1.2);updateTransform()};
+$('zoomOut').onclick=()=>{zoom=Math.max(.15,zoom/1.2);updateTransform()};
+$('reset').onclick=reset;$('fit').onclick=fit;
+/* 全屏：画布用满宽度；Esc 退出 */
+function toggleFocus(){
+  const on=document.body.classList.toggle('focus-mode');
+  $('fullscreen').textContent=on?'退出全屏':'全屏';
+  setTimeout(fit,60);
+}
+$('fullscreen').onclick=toggleFocus;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))toggleFocus()});
+let drag=false,lastX=0,lastY=0;const canvas=$('canvas');
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.classList.add('grabbing');canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;panX+=e.clientX-lastX;panY+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;updateTransform()});
+function endDrag(){drag=false;canvas.classList.remove('grabbing')}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('wheel',e=>{e.preventDefault();const rect=canvas.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top,old=zoom;zoom=Math.max(.15,Math.min(1.8,zoom*(e.deltaY<0?1.1:.9)));panX=px-(px-panX)*(zoom/old);panY=py-(py-panY)*(zoom/old);updateTransform()},{passive:false});
+build();fit();
+</script>
+</body>
+</html>

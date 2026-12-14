@@ -1,0 +1,8 @@
+2026-12-08
+Uniform capsule switches for configuration enable controls; bounded numeric slider/exact input pairs with live value synchronization; filters placed inside Basic Retrieval, no General section. Selection checkboxes retain original role.
+
+Real persisted demo record refreshed to four slices, with three abnormal slices containing short/long/semantic types. Old record backed up, long text scrolls within slice, manual demo boundaries survive index rebuilding. Demo retains its completed default-policy report until explicit edit/recheck; real documents unchanged.
+
+Passed check.cjs: script compilation, shared retrieval scope and prior policy checks, capsule components, slider bounds and two-way input updates, actual cached-demo replacement and real inspection results.
+Browser preview attempted through CUA: host unavailable, so real visual rendering not verified.
+Before HTML backups retained.

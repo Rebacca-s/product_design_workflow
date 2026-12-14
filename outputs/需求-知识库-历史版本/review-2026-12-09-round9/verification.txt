@@ -1,0 +1,7 @@
+PASS syntax and structural balance: knowledge-base-prototype-v46.html
+PASS syntax and structural balance: knowledge-base-requirements-v46.html
+PASS PDF/DOCX end-to-end success without a real parser: 95/98/100 review, no early writes/indexes, and identical content keeps its version
+PASS fixed three row/batch options; restricted update stays visible, disabled with a reason; explicit rename survives similarity review and preserves managed source
+PASS expanded upload height, fixed footer, compact row spacing and a single scrolling content area
+
+Browser rendering not verified; flow exercised with controlled DOM/storage and timing adapters.

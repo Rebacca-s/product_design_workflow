@@ -1,0 +1,10 @@
+2026-12-08
+Scope: simplify local file/folder duplicate review and confirmation in paired v46 HTML.
+
+Passed:
+- check.cjs: inline script compilation; persistent dialog DOM reused with zero openModal calls during review/confirmation; identical five fields plus remove in both states; exactly three action options (protected update disabled); direct percent format; filenames and matching names only; no batch/selection/statistics/icons/editable renaming; automatic unique name on add; read-only actions after confirmation; immediate task-only deletion; return/removal state persistence; no database mutation until final import; identical-content no-op; no result popup; explicit multiple-match target; connector restriction.
+- Existing round5 checks: detection toggle and dimensions, scroll/focus in eight configuration groups, list actions and display safeguards.
+- Both HTML files retain structural balance relative to backups; requirements IDs/anchors valid; F14 XML nodes/edges and endpoints valid.
+
+Not verified in this pass: real-browser visual/end-to-end rendering. Existing browser host unavailable.
+Rollback: before.html files in this directory.

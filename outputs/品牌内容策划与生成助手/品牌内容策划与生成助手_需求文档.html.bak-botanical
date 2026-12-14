@@ -7,14 +7,14 @@
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
 :root {
-  --bg: #f5f6f8; --card: #ffffff; --border: #e3e6ea;
-  --text: #1f2329; --muted: #6b7280; --accent: #3b5bdb;
-  --accent-soft: #eef1fb; --code-bg: #f7f8fa;
+  --bg: #f5f3ed; --card: #ffffff; --border: #e1e4d5;
+  --text: #2b3329; --muted: #6c7565; --accent: #4a7c59;
+  --accent-soft: #eaf2e7; --code-bg: #f1f0e6;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: "DejaVu Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   color: var(--text); background: var(--bg); line-height: 1.75; font-size: 15px;
 }
 .layout { display: flex; }
@@ -29,9 +29,10 @@ body {
 .toc-list li { margin: 2px 0; }
 .toc-list a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 13.5px; }
 .toc-list a:hover { background: var(--accent-soft); color: var(--accent); }
-.toc-list ul ul a { font-size: 12.5px; padding: 4px 8px; color: #46566c; }
+.toc-list ul ul a { font-size: 12.5px; padding: 4px 8px; color: #4b5c44; }
 .toc-list ul ul ul { padding-left: 10px; }
 main { flex: 1; max-width: 1120px; margin: 0 auto; padding: 40px 22px 80px; }
+h1, h2, h3, h4 { font-family: "DejaVu Serif", "Songti SC", "STSong", "SimSun", serif; font-weight: 700; }
 h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
 .subtitle { color: var(--muted); font-size: 14px; margin: -4px 0 8px; }
 h2 { font-size: 21px; margin: 40px 0 14px; padding: 8px 0 8px 12px; border-left: 4px solid var(--accent); }
@@ -41,122 +42,122 @@ p { margin: 10px 0; }
 table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
 th { background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; }
-tr:nth-child(even) td { background: #fafbfc; }
+tr:nth-child(even) td { background: #faf8ef; }
 pre, code { font-family: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace; }
 pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
 :not(pre) > code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
 details.prompt { margin: 16px 0; border: 1px solid var(--accent); border-radius: 10px; background: #fff; overflow: hidden; }
 details.prompt > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--accent); background: var(--accent-soft); user-select: none; }
-details.prompt > summary:hover { background: #e3e9fb; }
+details.prompt > summary:hover { background: #dcebda; }
 details.prompt pre.prompt-body { margin: 0; border: none; border-radius: 0; border-top: 1px solid var(--border); }
 .mermaid { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 18px 0; text-align: center; overflow-x: auto; }
 a { color: var(--accent); }
 hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
-blockquote { margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--border); background: #fafbfc; color: var(--muted); }
+blockquote { margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--border); background: #faf8ef; color: var(--muted); }
 
 /* 节点类型标签 */
 .tag { display: inline-block; font-size: 12px; border-radius: 4px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; font-weight: 600; }
-.tag.agent { background: #e7eefd; color: #2a4b9c; }
-.tag.tool { background: #ddf3ed; color: #0f7a65; }
-.tag.human { background: #fdedd6; color: #9c5a12; }
-.tag.input { background: #eff3f9; color: #44546b; }
-.tag.output { background: #e0f4e8; color: #167a50; }
-.tag.decision { background: #f0e9fc; color: #6a3fbf; }
-.tag.kb { background: #fbe9f0; color: #a03a63; }
+.tag.agent { background: #e6f0e3; color: #2e5c3a; }
+.tag.tool { background: #e2efe0; color: #277a52; }
+.tag.human { background: #fcefd0; color: #8a5410; }
+.tag.input { background: #f0f1e6; color: #475840; }
+.tag.output { background: #e4f0dd; color: #2f7a45; }
+.tag.decision { background: #f9e8e1; color: #a8422a; }
+.tag.kb { background: #f7e6e4; color: #a84550; }
 
 /* 前端原型线框 */
-.mock { border: 1px solid #d5deeb; border-radius: 12px; background: #fff; max-width: 440px; margin: 16px 0; overflow: hidden; box-shadow: 0 4px 16px #20355710; }
-.mock .mock-bar { background: #f0f3f8; padding: 10px 14px; font-size: 13px; color: #44546b; border-bottom: 1px solid #e3e6ea; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
-.mock .mock-body { padding: 14px; background: #fbfcfe; }
-.mock .mock-footer { padding: 10px 14px; border-top: 1px solid #e3e6ea; display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
-.mock .mock-title { font-size: 12px; color: #6b7280; margin-bottom: 4px; display: block; }
-.mock .mock-input { border: 1px solid #d5deeb; border-radius: 6px; padding: 7px 10px; font-size: 13px; color: #1f2329; background: #fff; display: inline-block; }
+.mock { border: 1px solid #d8dfc8; border-radius: 12px; background: #fff; max-width: 440px; margin: 16px 0; overflow: hidden; box-shadow: 0 4px 16px #2c3a1e10; }
+.mock .mock-bar { background: #f1f3e7; padding: 10px 14px; font-size: 13px; color: #475840; border-bottom: 1px solid #e1e4d5; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.mock .mock-body { padding: 14px; background: #fbf9f0; }
+.mock .mock-footer { padding: 10px 14px; border-top: 1px solid #e1e4d5; display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.mock .mock-title { font-size: 12px; color: #6c7565; margin-bottom: 4px; display: block; }
+.mock .mock-input { border: 1px solid #d8dfc8; border-radius: 6px; padding: 7px 10px; font-size: 13px; color: #2b3329; background: #fff; display: inline-block; }
 .mock .mock-btn { display: inline-block; padding: 7px 16px; border-radius: 6px; font-size: 13px; border: 1px solid transparent; }
-.mock .mock-btn.primary { background: #3b5bdb; color: #fff; }
-.mock .mock-btn.ghost { background: #fff; color: #3b5bdb; border-color: #d5deeb; }
+.mock .mock-btn.primary { background: #4a7c59; color: #fff; }
+.mock .mock-btn.ghost { background: #fff; color: #4a7c59; border-color: #d8dfc8; }
 .mock .mock-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .mock .mock-field { margin: 10px 0; }
-.mock .mock-upload { border: 1px dashed #d5deeb; border-radius: 8px; padding: 14px; text-align: center; color: #6b7280; font-size: 12px; margin: 8px 0; }
+.mock .mock-upload { border: 1px dashed #d8dfc8; border-radius: 8px; padding: 14px; text-align: center; color: #6c7565; font-size: 12px; margin: 8px 0; }
 .mock .mock-list { display: flex; flex-direction: column; gap: 8px; }
-.mock .mock-item { display: flex; gap: 10px; border: 1px solid #e0e7f1; border-radius: 8px; padding: 8px; background: #fff; }
-.mock .mock-thumb { width: 54px; height: 72px; border-radius: 6px; background: linear-gradient(135deg, #dfe8f7, #eef2fb); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #7d8ba3; flex: 0 0 auto; }
-.mock .mock-item-body { flex: 1; min-width: 0; font-size: 12px; color: #46566c; line-height: 1.55; }
-.mock .mock-item-body b { color: #1f2329; font-weight: 600; }
+.mock .mock-item { display: flex; gap: 10px; border: 1px solid #dde4d0; border-radius: 8px; padding: 8px; background: #fff; }
+.mock .mock-thumb { width: 54px; height: 72px; border-radius: 6px; background: linear-gradient(135deg, #e3edd9, #eef3e4); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #7d8ba3; flex: 0 0 auto; }
+.mock .mock-item-body { flex: 1; min-width: 0; font-size: 12px; color: #4b5c44; line-height: 1.55; }
+.mock .mock-item-body b { color: #2b3329; font-weight: 600; }
 .mock .mock-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.mock .mock-mini { font-size: 11px; padding: 3px 8px; border-radius: 5px; border: 1px solid #d5deeb; background: #fff; color: #3b5bdb; }
-.mock .mock-mini.plain { color: #5a6b82; }
-.mock .mock-mini.warn { color: #b05959; border-color: #f0c4bd; }
-.mock .mock-kv { display: grid; grid-template-columns: 72px 1fr; gap: 4px 8px; font-size: 12px; color: #46566c; line-height: 1.5; }
-.mock .mock-kv b { color: #7c8aa0; font-weight: 500; }
-.mock .mock-note { font-size: 11px; color: #8b98ad; margin-top: 8px; }
+.mock .mock-mini { font-size: 11px; padding: 3px 8px; border-radius: 5px; border: 1px solid #d8dfc8; background: #fff; color: #4a7c59; }
+.mock .mock-mini.plain { color: #5d6d51; }
+.mock .mock-mini.warn { color: #b7472a; border-color: #eec4b4; }
+.mock .mock-kv { display: grid; grid-template-columns: 72px 1fr; gap: 4px 8px; font-size: 12px; color: #4b5c44; line-height: 1.5; }
+.mock .mock-kv b { color: #76866c; font-weight: 500; }
+.mock .mock-note { font-size: 11px; color: #808d73; margin-top: 8px; }
 /* 手机推文预览 */
-.mock .mock-phone { width: 236px; border: 1px solid #cfd9e8; border-radius: 22px; background: #fff; padding: 8px; margin: 10px auto; box-shadow: 0 8px 20px #20355714; }
-.mock .mock-phone .ph-notch { width: 64px; height: 5px; border-radius: 100px; background: #dbe3ee; margin: 2px auto 8px; }
-.mock .mock-phone .ph-screen { border-radius: 14px; border: 1px solid #e6ecf5; padding: 10px; background: #fff; }
-.mock .mock-phone .ph-title { font-size: 13px; font-weight: 700; color: #1f2329; line-height: 1.35; margin-bottom: 2px; }
-.mock .mock-phone .ph-meta { font-size: 9px; color: #9aa7bb; margin-bottom: 8px; }
-.mock .mock-phone .ph-cover { height: 92px; border-radius: 6px; background: linear-gradient(135deg,#dfe8f7,#eef2fb); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #7d8ba3; margin-bottom: 8px; }
-.mock .mock-phone .ph-line { height: 5px; border-radius: 100px; background: #edf1f7; margin: 5px 0; }
+.mock .mock-phone { width: 236px; border: 1px solid #d2dbc1; border-radius: 22px; background: #fff; padding: 8px; margin: 10px auto; box-shadow: 0 8px 20px #2c3a1e14; }
+.mock .mock-phone .ph-notch { width: 64px; height: 5px; border-radius: 100px; background: #dce2cb; margin: 2px auto 8px; }
+.mock .mock-phone .ph-screen { border-radius: 14px; border: 1px solid #e4ead7; padding: 10px; background: #fff; }
+.mock .mock-phone .ph-title { font-size: 13px; font-weight: 700; color: #2b3329; line-height: 1.35; margin-bottom: 2px; }
+.mock .mock-phone .ph-meta { font-size: 9px; color: #8d9a7d; margin-bottom: 8px; }
+.mock .mock-phone .ph-cover { height: 92px; border-radius: 6px; background: linear-gradient(135deg,#e3edd9,#eef3e4); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #7d8ba3; margin-bottom: 8px; }
+.mock .mock-phone .ph-line { height: 5px; border-radius: 100px; background: #edf0e3; margin: 5px 0; }
 .mock .mock-phone .ph-line.short { width: 62%; }
-.mock .mock-phone .ph-sec { font-size: 11px; font-weight: 700; color: #3b5bdb; border-left: 3px solid #3b5bdb; padding-left: 5px; margin: 8px 0 4px; }
+.mock .mock-phone .ph-sec { font-size: 11px; font-weight: 700; color: #4a7c59; border-left: 3px solid #4a7c59; padding-left: 5px; margin: 8px 0 4px; }
 .mock .theme-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
-.mock .theme { font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid #d5deeb; background: #fff; color: #5a6b82; }
-.mock .theme.on { border-color: #3b5bdb; color: #3b5bdb; background: #eef3fe; }
+.mock .theme { font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid #d8dfc8; background: #fff; color: #5d6d51; }
+.mock .theme.on { border-color: #4a7c59; color: #4a7c59; background: #eaf2e7; }
 
 /* 画布 */
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; }
 .legend { display: flex; gap: 9px; flex-wrap: wrap; }
-.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #4c5d73; background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 5px 12px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #4b5d42; background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 5px 12px; }
 .chip i { width: 13px; height: 13px; border-radius: 4px; border: 1px solid #00000014; }
-.chip.agent i { background: #e7eefd; border-color: #c7d7f6; }
-.chip.human i { background: #fdedd6; border-color: #f5d2a4; }
-.chip.tool i { background: #ddf3ed; border-color: #bbe3d6; }
-.chip.decision i, .chip.term i { background: #f0e9fc; border-color: #dccaf7; border-radius: 50%; }
-.chip.output i { background: #e0f4e8; border-color: #bee3ce; }
-.chip.input i { background: #eff3f9; border-color: #d5deeb; }
-.chip.kb i { background: #fbe9f0; border-color: #f2cbdb; }
+.chip.agent i { background: #e6f0e3; border-color: #c1d9bd; }
+.chip.human i { background: #fcefd0; border-color: #f0d29a; }
+.chip.tool i { background: #e2efe0; border-color: #c2ddc0; }
+.chip.decision i, .chip.term i { background: #f9e8e1; border-color: #edc4b8; border-radius: 50%; }
+.chip.output i { background: #e4f0dd; border-color: #c5dfb9; }
+.chip.input i { background: #f0f1e6; border-color: #d8dfc8; }
+.chip.kb i { background: #f7e6e4; border-color: #edc3c0; }
 .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.btn { border: 1px solid #dce4ef; background: #fff; color: #2b4362; padding: 6px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; }
-.btn:hover { border-color: #8db0ef; color: #2563eb; }
-.zoomstate { min-width: 48px; text-align: center; display: inline-block; font-size: 12px; color: #62748b; }
-.canvas-shell { position: relative; background: #fbfdff; border: 1px solid #d9e4f3; border-radius: 15px; overflow: hidden; height: auto; aspect-ratio: 1740 / 1680; }
+.btn { border: 1px solid #dae1ce; background: #fff; color: #2f4a33; padding: 6px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.btn:hover { border-color: #86ab7f; color: #3d7048; }
+.zoomstate { min-width: 48px; text-align: center; display: inline-block; font-size: 12px; color: #607155; }
+.canvas-shell { position: relative; background: #faf9f0; border: 1px solid #dbe3cc; border-radius: 15px; overflow: hidden; height: auto; aspect-ratio: 1740 / 1680; }
 /* 全屏查看：只做一件事——把左侧导航栏收起来，画布用满宽度 */
 body.focus-mode .sidebar { display: none; }
 body.focus-mode main { max-width: none; padding: 24px 28px 60px; }
-body.focus-mode #fullscreen { border-color: #8db0ef; color: #2563eb; background: #eef3fe; }
-.canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; background-image: radial-gradient(#cbd9ec 1px, transparent 1px); background-size: 22px 22px; }
+body.focus-mode #fullscreen { border-color: #86ab7f; color: #3d7048; background: #eaf2e7; }
+.canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; background-image: radial-gradient(#d0dabe 1px, transparent 1px); background-size: 22px 22px; }
 .canvas.grabbing { cursor: grabbing; }
 .world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .wires { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.elabel { font-size: 12px; fill: #5a6b82; paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; font-weight: 600; }
-.elabel.neg { fill: #b05959; }
-.node { position: absolute; width: 280px; height: 230px; display: flex; flex-direction: column; border-radius: 12px; padding: 11px 13px; box-shadow: 0 8px 26px #20355714; user-select: none; border: 1px solid; overflow: hidden; }
+.elabel { font-size: 12px; fill: #5d6d51; paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; font-weight: 600; }
+.elabel.neg { fill: #b7472a; }
+.node { position: absolute; width: 280px; height: 230px; display: flex; flex-direction: column; border-radius: 12px; padding: 11px 13px; box-shadow: 0 8px 26px #2c3a1e14; user-select: none; border: 1px solid; overflow: hidden; }
 .node .num { font-size: 10.5px; letter-spacing: .04em; font-weight: 700; }
 .node .title { display: block; font-size: 13.5px; line-height: 1.25; margin-top: 3px; font-weight: 700; }
 .node .meta { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-.node .meta .m { font-size: 11px; line-height: 1.35; color: #46566c; display: flex; gap: 4px; align-items: flex-start; }
-.node .meta .k { display: inline-block; flex: 0 0 auto; font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; background: #ffffffb8; color: #5a6b82; }
+.node .meta .m { font-size: 11px; line-height: 1.35; color: #4b5c44; display: flex; gap: 4px; align-items: flex-start; }
+.node .meta .k { display: inline-block; flex: 0 0 auto; font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; background: #ffffffb8; color: #5d6d51; }
 .node .owner { margin-top: auto; font-size: 10.5px; padding-top: 5px; border-top: 1px dashed #ffffffb0; }
-.node.agent { background: #e7eefd; border-color: #c7d7f6; } .node.agent .num, .node.agent .owner { color: #6c86c4; } .node.agent .title { color: #2a4b9c; }
-.node.human { background: #fdedd6; border-color: #f5d2a4; } .node.human .num, .node.human .owner { color: #c08a52; } .node.human .title { color: #9c5a12; }
-.node.tool { background: #ddf3ed; border-color: #bbe3d6; } .node.tool .num, .node.tool .owner { color: #5aa891; } .node.tool .title { color: #0f7a65; }
-.node.kb { background: #fbe9f0; border-color: #f2cbdb; } .node.kb .num, .node.kb .owner { color: #c07a97; } .node.kb .title { color: #a03a63; }
+.node.agent { background: #e6f0e3; border-color: #c1d9bd; } .node.agent .num, .node.agent .owner { color: #5d8f68; } .node.agent .title { color: #2e5c3a; }
+.node.human { background: #fcefd0; border-color: #f0d29a; } .node.human .num, .node.human .owner { color: #b3802f; } .node.human .title { color: #8a5410; }
+.node.tool { background: #e2efe0; border-color: #c2ddc0; } .node.tool .num, .node.tool .owner { color: #63a37b; } .node.tool .title { color: #277a52; }
+.node.kb { background: #f7e6e4; border-color: #edc3c0; } .node.kb .num, .node.kb .owner { color: #c47c82; } .node.kb .title { color: #a84550; }
 .node.decision { background: transparent; border: 0; box-shadow: none; padding: 0; display: block; }
 .node.decision .dshape { position: absolute; inset: 0; width: 280px; height: 230px; }
 .node.decision .dtext { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 156px; text-align: center; }
-.node.decision .dtext .num { font-size: 10px; color: #9a7ad0; letter-spacing: .03em; font-weight: 700; }
-.node.decision .dtext .title { font-size: 12.5px; font-weight: 700; color: #6a3fbf; line-height: 1.25; margin: 2px 0 3px; }
-.node.decision .dtext .m { font-size: 10.5px; line-height: 1.35; color: #6a5f86; }
-.node.decision .dtext .m .k { font-weight: 700; color: #9a7ad0; margin-right: 3px; }
+.node.decision .dtext .num { font-size: 10px; color: #c4826a; letter-spacing: .03em; font-weight: 700; }
+.node.decision .dtext .title { font-size: 12.5px; font-weight: 700; color: #a8422a; line-height: 1.25; margin: 2px 0 3px; }
+.node.decision .dtext .m { font-size: 10.5px; line-height: 1.35; color: #7a5648; }
+.node.decision .dtext .m .k { font-weight: 700; color: #c4826a; margin-right: 3px; }
 .node.jumpable { cursor: pointer; }
-.node.jumpable:hover { box-shadow: 0 10px 30px #20355733; }
-.node.focus { outline: 3px solid #3b5bdb; outline-offset: 3px; }
-h4.flash { background: #eef1fb; border-radius: 6px; box-shadow: 0 0 0 6px #eef1fb; }
+.node.jumpable:hover { box-shadow: 0 10px 30px #2c3a1e33; }
+.node.focus { outline: 3px solid #4a7c59; outline-offset: 3px; }
+h4.flash { background: #eaf2e7; border-radius: 6px; box-shadow: 0 0 0 6px #eaf2e7; }
 .terminal { position: absolute; }
-.terminal .tcircle { width: 56px; height: 56px; border-radius: 50%; background: #eef2f8; border: 1.5px solid #cfdae8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #4a5a70; }
-.node.output { background: #e0f4e8; border-color: #bee3ce; } .node.output .num, .node.output .owner { color: #5aa37f; } .node.output .title { color: #167a50; }
-.node.input { background: #eff3f9; border-color: #d5deeb; } .node.input .num, .node.input .owner { color: #7a8aa0; } .node.input .title { color: #44546b; }
+.terminal .tcircle { width: 56px; height: 56px; border-radius: 50%; background: #edf1e4; border: 1.5px solid #d0d9bf; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #4b5c41; }
+.node.output { background: #e4f0dd; border-color: #c5dfb9; } .node.output .num, .node.output .owner { color: #63a06f; } .node.output .title { color: #2f7a45; }
+.node.input { background: #f0f1e6; border-color: #d8dfc8; } .node.input .num, .node.input .owner { color: #74856a; } .node.input .title { color: #475840; }
 @media (max-width: 860px) {
   .layout { flex-direction: column; }
   .sidebar { width: 100%; min-width: 0; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
@@ -194,7 +195,7 @@ h4.flash { background: #eef1fb; border-radius: 6px; box-shadow: 0 0 0 6px #eef1f
               <li><a href="#node-n07">N07 品牌素材库检索</a></li>
               <li><a href="#node-n08">N08 内容研究师</a></li>
               <li><a href="#node-n09">N09 选题策划师</a></li>
-              <li><a href="#node-n10">N10 出图规划确认</a></li>
+              <li><a href="#node-n10">N10 确认出图张数</a></li>
               <li><a href="#node-n11">N11 文章撰稿人</a></li>
               <li><a href="#node-n12">N12 视觉方案师</a></li>
               <li><a href="#node-n13">N13 提示词工程师</a></li>
@@ -204,9 +205,6 @@ h4.flash { background: #eef1fb; border-radius: 6px; box-shadow: 0 0 0 6px #eef1f
               <li><a href="#node-n17">N17 生成执行</a></li>
               <li><a href="#node-n18">N18 生图结果与挑选</a></li>
               <li><a href="#node-n19">N19 推文预览与导出</a></li>
-              <li><a href="#node-n20">N20 发布授权</a></li>
-              <li><a href="#node-n21">N21 唤起编辑器</a></li>
-              <li><a href="#node-n22">N22 确认发布</a></li>
             </ul>
           </li>
         </ul>
@@ -217,7 +215,7 @@ h4.flash { background: #eef1fb; border-radius: 6px; box-shadow: 0 0 0 6px #eef1f
 
   <main>
     <h1>品牌内容策划与生成助手</h1>
-    <p class="subtitle">天枢知行平台 · 流程应用（22 个业务节点 / 5 个用户输入节点 / 9 个智能体应用 / 1 个判断节点 / 1 个人工确认 / 1 个品牌素材库 / 仅公众号）</p>
+    <p class="subtitle">天枢知行平台 · 流程应用（19 个业务节点 / 5 个用户输入节点 / 9 个智能体应用 / 1 个判断节点 / 2 个知识检索（含品牌素材库） / 1 个工具 / 1 个输出 / 仅公众号）</p>
 
     <!-- ===== 1. 需求背景 ===== -->
     <h2 id="sec1">1. 需求背景</h2>
@@ -245,12 +243,12 @@ h4.flash { background: #eef1fb; border-radius: 6px; box-shadow: 0 0 0 6px #eef1f
     <table>
       <thead><tr><th>项</th><th>内容</th></tr></thead>
       <tbody>
-        <tr><td>选型</td><td>流程应用（主形态）+ 9 个智能体应用 + 知识检索 + 品牌素材库 + 工具 + 连接器；<strong>只服务公众号</strong></td></tr>
-        <tr><td>包含</td><td>需求发起与附件提交、需求分诊、素材鉴定、需求访谈与补全、知识检索、品牌素材库检索、内容研究、选题策划、大纲与出图规划确认、文章撰写、视觉方案、提示词生成、质检复核、确认生图、批量生图、生图结果与人工挑选、手机推文预览与导出（排版主题、复制到公众号编辑器、打包下载）、公众号授权、唤起编辑器创建草稿、定时参数写入、确认发布与状态回填</td></tr>
-        <tr><td>不包含</td><td>生图工具与图像理解工具本身开发、素材库内容建设与授权审核、公众号账号开通、<strong>公众号群发权限申请与自动发布</strong></td></tr>
+        <tr><td>选型</td><td>流程应用（主形态）+ 9 个智能体应用 + 知识检索 + 品牌素材库 + 工具；<strong>只服务公众号</strong></td></tr>
+        <tr><td>包含</td><td>需求发起与附件提交、需求分诊、素材鉴定、需求访谈与补全、知识检索、品牌素材库检索、内容研究、选题策划、确认出图张数、文章撰写与分发文案（朋友圈 / 私发）、视觉方案、提示词生成、质检复核、确认生图、批量生图、生图结果与人工挑选、手机推文预览与导出（排版主题、复制到公众号编辑器、打包下载）</td></tr>
+        <tr><td>不包含</td><td>生图工具与图像理解工具本身开发、素材库内容建设与授权审核、公众号账号开通、<strong>公众号授权、草稿创建与发布（含定时与群发）</strong></td></tr>
       </tbody>
     </table>
-    <blockquote>选型理由：步骤固定、有 6 处必须用户操作、最后要落到公众号草稿并回填发布状态 → 流程应用。需要理解与判断的步骤交给智能体节点；生图、检索、草稿创建是原子动作 → 工具 / 知识检索节点；账号授权 → 连接器，由工具节点调用。全流程只有 1 个判断点（N15 是否通过），只按规则分流，不需要模型推理。最后一步发布由用户在公众号内完成，本流程不申请群发权限、不调用发布接口。</blockquote>
+    <blockquote>选型理由：步骤固定、有 5 处必须用户操作、最后要产出可直接复制与下载的成品 → 流程应用。需要理解与判断的步骤交给智能体节点；生图与检索是原子动作 → 工具 / 知识检索节点。全流程只有 1 个判断点（N15 是否通过），只按规则分流，不需要模型推理。本流程不连接公众号后台，所有发布动作由用户自行完成。</blockquote>
 
     <!-- ===== 2. 核心流程 ===== -->
     <h2 id="sec2">2. 核心流程</h2>
@@ -261,10 +259,8 @@ flowchart LR
     G -- 0 张 --> J
     J --> K{是否通过}
     K -- 否 --> G
-    K -- 是 --> L[确认生图] --> M[批量生图] --> N[结果预览与挑选]
-    N --> N2[推文预览与导出]
-    N2 --> O[公众号授权] --> P[唤起编辑器] --> R[确认发布] --> Q([结束])
-    N2 -. 复制 / 打包下载 .-> Q
+    K -- 是 --> L[确认生图] --> M[批量生图] --> N[生图结果与挑选]
+    N --> N2[推文预览与导出] --> Q([结束])
     </div>
 
     <!-- ===== 3. 业务流程 ===== -->
@@ -294,7 +290,7 @@ flowchart LR
         </div>
       </div>
     </div>
-    <blockquote><strong>流程起点是 N01 用户输入：</strong>用户在助手入口填写主题 / 目标、上传参考图 / 案例图 / 品牌资料并提交后，才进入 N02 分诊；未提交不流转。<strong>中途必须用户操作才能推进的有 6 处：</strong>N05 填需求表 → N10 确认出图张数 → N16 确认生图 → N18 挑成品图 → N19 复制到编辑器 / 打包下载 / 点「发布预览」→ N22 确认发布。N20 扫码授权只由「发布预览」触发，附属于第 5 次操作。复制或打包下载后直接结束，不创建草稿。立即发布由用户在公众号编辑器内点发布，定时发布用公众号自身的定时发布能力；本流程不申请群发权限、不调用发布接口，只在 N22 读取公众号状态自动回填。其余 16 个节点不设业务确认（N20 只做扫码授权）。<br>五条支路：<strong>无参考图跳过素材鉴定</strong>、<strong>0 张图跳过视觉方案与提示词</strong>（N10 填 0 张，N11 完成后直接进 N14 质检）、<strong>质检阻断回 N11</strong>（红色）、<strong>单图改提示词重生</strong>、<strong>复制 / 打包下载后直接结束</strong>（不创建草稿，也不走授权与编辑器）。<br><strong>看详情：</strong>点击画布上任意节点卡，直接跳到 3.4 对应节点详情并高亮；节点卡不承载约束与校验文案，约束统一写在节点详情里。</blockquote>
+    <blockquote><strong>流程起点是 N01 用户输入：</strong>用户在助手入口填写主题 / 目标、上传参考图 / 案例图 / 品牌资料并提交后，才进入 N02 分诊；未提交不流转。<strong>中途必须用户操作才能推进的有 5 处：</strong>N05 填需求表 → N10 确认出图张数 → N16 确认生图 → N18 挑成品图 → N19 复制到公众号编辑器 / 打包下载。<strong>本流程不连接公众号后台</strong>：复制与下载都在本流程内完成，不创建草稿、不授权、不发布。其余 14 个节点不设业务确认。<br>四条支路：<strong>无参考图跳过素材鉴定</strong>、<strong>0 张图跳过视觉方案与提示词</strong>（N10 填 0 张，N11 完成后直接进 N14 质检）、<strong>质检阻断回 N11</strong>（红色）、<strong>单图改提示词重生</strong>。<br><strong>看详情：</strong>点击画布上任意节点卡，直接跳到 3.4 对应节点详情并高亮；节点卡不承载约束与校验文案，约束统一写在节点详情里。</blockquote>
 
     <h3 id="sec3-2">3.2 智能体应用与技能配置</h3>
     <table>
@@ -305,7 +301,7 @@ flowchart LR
         <tr><td>需求访谈师</td><td>N04</td><td>—（仅提示词）</td><td>找信息缺口，生成问答卡</td></tr>
         <tr><td>内容研究师</td><td>N08</td><td>内容研究技能</td><td>公众号规范、读者洞察、爆文逻辑</td></tr>
         <tr><td>选题策划师</td><td>N09</td><td>选题策划技能</td><td>标题备选、选题核心、大纲</td></tr>
-        <tr><td>文章撰稿人</td><td>N11</td><td>长文撰写技能</td><td>按大纲写带图位与表情位的成稿</td></tr>
+        <tr><td>文章撰稿人</td><td>N11</td><td>长文撰写技能</td><td>按大纲写带图位与表情位的成稿，并产出朋友圈 / 私发两段分发文案</td></tr>
         <tr><td>视觉方案师</td><td>N12</td><td>视觉方案技能</td><td>逐图规划画面、标记品牌素材位置</td></tr>
         <tr><td>提示词工程师</td><td>N13</td><td>提示词工程技能</td><td>方案转生图提示词</td></tr>
         <tr><td>质检复核官</td><td>N14</td><td>内容质检技能</td><td>红线、事实、图位、一致性</td></tr>
@@ -321,13 +317,13 @@ flowchart LR
         <tr><td>N02 图文主编·总控分流</td><td>智能体</td><td>接收初始需求，任务识别与链路决策</td></tr>
         <tr><td>N03 素材鉴定师</td><td>智能体</td><td>有参考图时执行，承载素材鉴定技能</td></tr>
         <tr><td>N04 需求访谈师</td><td>智能体</td><td>生成问答卡，直接渲染到 N05</td></tr>
-        <tr><td>N05 需求补全与发布参数确认</td><td>用户输入</td><td>全流程唯一的填表节点</td></tr>
+        <tr><td>N05 需求补全与参数确认</td><td>用户输入</td><td>全流程唯一的填表节点</td></tr>
         <tr><td>N06 知识检索</td><td>知识检索</td><td>品牌资料、禁用词、历史文章</td></tr>
         <tr><td>N07 品牌素材库检索</td><td>知识检索（素材库）</td><td>logo、活动主视觉、动图表情</td></tr>
         <tr><td>N08 内容研究师</td><td>智能体</td><td>公众号规范研究与打法</td></tr>
         <tr><td>N09 选题策划师</td><td>智能体</td><td>标题备选与大纲</td></tr>
-        <tr><td>N10 大纲与出图规划确认</td><td>用户输入</td><td>用户填标题确认、大纲确认与出图张数</td></tr>
-        <tr><td>N11 文章撰稿人</td><td>智能体</td><td>生成带图位与表情位的成稿</td></tr>
+        <tr><td>N10 确认出图张数</td><td>用户输入</td><td>只确认出图张数；标题与大纲采用 N09 首推、页面只读</td></tr>
+        <tr><td>N11 文章撰稿人</td><td>智能体</td><td>生成带图位与表情位的成稿，并产出朋友圈 / 私发分发文案</td></tr>
         <tr><td>N12 视觉方案师</td><td>智能体</td><td>逐图视觉方案，标品牌素材位置</td></tr>
         <tr><td>N13 提示词工程师</td><td>智能体</td><td>生成生图提示词</td></tr>
         <tr><td>N14 质检复核官</td><td>智能体</td><td>质检文章与提示词</td></tr>
@@ -335,13 +331,10 @@ flowchart LR
         <tr><td>N16 确认生图</td><td>用户输入</td><td>用户看提示词列表后确认</td></tr>
         <tr><td>N17 生成执行</td><td>迭代 + 工具</td><td>按张生图，失败重试一次</td></tr>
         <tr><td>N18 生图结果与人工挑选</td><td>用户输入</td><td>看生图后的图列表，单图改提示词重生、删除单行</td></tr>
-        <tr><td>N19 手机推文预览与导出</td><td>输出</td><td>手机推文预览、排版主题、复制到编辑器、打包下载，输出含下载包</td></tr>
-        <tr><td>N20 公众号发布授权</td><td>工具（调用连接器）</td><td>OAuth 授权公众号账号，一次授权按账号长期复用</td></tr>
-        <tr><td>N21 唤起公众号编辑器</td><td>工具</td><td>创建图文草稿、写入定时参数、跳转推文创作界面</td></tr>
-        <tr><td>N22 确认发布</td><td>人工确认</td><td>用户在公众号发布或设好定时后回来确认，状态自动回填</td></tr>
+        <tr><td>N19 手机推文预览与导出</td><td>输出</td><td>手机推文预览、排版主题、分发文案、复制到编辑器、打包下载，输出含下载包</td></tr>
       </tbody>
     </table>
-    <blockquote>「开始 / 结束」为流程图起止符，不是天枢原生节点。连接器不是独立流程节点，由「工具」节点调用。<strong>全流程只保留 1 个判断节点（N15 是否通过）</strong>，只做规则分流，不需要模型推理；是否需要配图不再单设节点，出图张数由 N10 直接给出，0 张时用 N11 → N14 的连线标注跳过视觉方案与提示词。平台以哪种节点承载条件分支（11 类节点无独立分支节点）待编辑器验证。</blockquote>
+    <blockquote>「开始 / 结束」为流程图起止符，不是天枢原生节点。<strong>全流程只保留 1 个判断节点（N15 是否通过）</strong>，只做规则分流，不需要模型推理；是否需要配图不再单设节点，出图张数由 N10 直接给出，0 张时用 N11 → N14 的连线标注跳过视觉方案与提示词。平台以哪种节点承载条件分支（11 类节点无独立分支节点）待编辑器验证。</blockquote>
 
     <h3 id="sec3-4">3.4 节点详情</h3>
 
@@ -442,24 +435,24 @@ flowchart LR
 6. 配图意向（有图 / 纯文字，仅作默认值，最终张数在 N10 定）
 7. 图片构成（封面 / 正文 / 结尾）
 8. 结尾模块（祝福 / 活动引导 / 关注引导）
-9. 发布时间（立即 / 定时）
+9. 计划发布时间（近期 / 节日节点 / 指定日期；仅用于时效判断，本流程不代发）
 【输出】questions[]：field、label、type、options、required、default
 【兜底】无法判断时输出 9 项全量问答卡。
 【示例】需求只说"写篇推文" → 9 项全为必填，题型按枚举给出默认选项。</pre>
     </details>
 
     <!-- N05 -->
-    <h4 id="node-n05">N05 · 需求补全与发布参数确认<span class="tag input">用户输入</span><span class="tag human">用户操作 1</span></h4>
+    <h4 id="node-n05">N05 · 需求补全与参数确认<span class="tag input">用户输入</span><span class="tag human">用户操作 1</span></h4>
     <table><tbody>
-      <tr><th>目标</th><td>让用户补齐发布参数，形成完整需求单</td></tr>
+      <tr><th>目标</th><td>让用户补齐需求参数，形成完整需求单</td></tr>
       <tr><th>输入</th><td>问答卡配置、缺口清单、N03 的读图结果（只读附在页顶）</td></tr>
       <tr><th>处理</th><td>用户填写 9 项参数；补传素材；可存为任务草稿、下次从任务列表继续；提交后形成完整需求单。本节点的配图意向只作默认值，<strong>最终张数以 N10 出图规划为准</strong></td></tr>
-      <tr><th>输出</th><td>完整需求单：口吻、素材类型与使用方式、人群、字数、是否配图、图片构成、结尾模块、发布时间、补充素材</td></tr>
+      <tr><th>输出</th><td>完整需求单：口吻、素材类型与使用方式、人群、字数、是否配图、图片构成、结尾模块、计划发布时间、补充素材</td></tr>
       <tr><th>异常与回退</th><td>必填未填 → 提交置灰并标红；字数与配图数冲突（如 1200 字要 8 张图）→ 提示不建议并允许继续</td></tr>
       <tr><th>前端展示</th><td><strong>展示</strong>：问答卡表单、必填标记、已识别的读图摘要<br><strong>操作</strong>：填写、上传、存草稿、提交（<strong>第 1 次用户操作</strong>）</td></tr>
     </tbody></table>
     <div class="mock">
-      <div class="mock-bar">补充需求与发布参数 <span style="color:#9aa7bb;font-weight:400">4/9 已填</span></div>
+      <div class="mock-bar">补充需求与参数 <span style="color:#8d9a7d;font-weight:400">4/9 已填</span></div>
       <div class="mock-body">
         <div class="mock-field"><span class="mock-title">作者身份与口吻 *</span><span class="mock-mini">品牌方</span> <span class="mock-mini plain">店长</span> <span class="mock-mini plain">员工个人</span></div>
         <div class="mock-field"><span class="mock-title">重点素材类型 *</span><span class="mock-mini">产品上新</span> <span class="mock-mini plain">干货复盘</span> <span class="mock-mini plain">深度分析</span></div>
@@ -512,8 +505,8 @@ flowchart LR
     <table><tbody>
       <tr><th>目标</th><td>给出公众号规范、读者洞察与内容打法</td></tr>
       <tr><th>输入</th><td>完整需求单、知识检索结果、品牌素材清单</td></tr>
-      <tr><th>处理</th><td>研究公众号规则与读者痛点、拆解爆文结构、判断视觉方向与品牌素材用法；标注引用来源</td></tr>
-      <tr><th>输出</th><td>研究汇报：公众号规范、人群洞察、内容打法、风格建议、配图与素材建议、引用来源</td></tr>
+      <tr><th>处理</th><td>研究公众号规则与读者痛点、拆解爆文结构、判断视觉方向与品牌素材用法；按计划发布时间判断节日 / 热点 / 季节性时效；标注引用来源</td></tr>
+      <tr><th>输出</th><td>研究汇报：公众号规范、人群洞察、内容打法、时效与热点判断、风格建议、配图与素材建议、引用来源</td></tr>
       <tr><th>异常与回退</th><td>检索为空 → 只用公众号通用规范并标注「无品牌资料」；素材为空 → 不推荐品牌资产</td></tr>
       <tr><th>前端展示</th><td><strong>展示</strong>：研究结论卡、来源标签、素材建议<br><strong>操作</strong>：无（只读，自动进入下一节点）</td></tr>
     </tbody></table>
@@ -550,7 +543,7 @@ flowchart LR
       <tr><th>处理</th><td>生成 3 个不同角度的标题；提炼选题核心与关键看点；给出分级大纲与图文构成建议</td></tr>
       <tr><th>输出</th><td>主推标题（推荐）+ 2 个备选、选题核心、关键看点、文章大纲（一级 / 二级）、图文构成建议</td></tr>
       <tr><th>异常与回退</th><td>信息不足 → 给保守方向并标注假设；三个标题角度重复 → 自动重出</td></tr>
-      <tr><th>前端展示</th><td><strong>展示</strong>：标题备选卡、大纲树、看点标签<br><strong>操作</strong>：无（只读；标题与大纲在 N10 一并确认）</td></tr>
+      <tr><th>前端展示</th><td><strong>展示</strong>：标题备选卡、大纲树、看点标签<br><strong>操作</strong>：无（只读；标题与大纲直接采用首推，N10 只确认张数）</td></tr>
     </tbody></table>
     <details class="prompt">
       <summary>📌 选题策划提示词（点击展开 / 收起）</summary>
@@ -569,29 +562,28 @@ flowchart LR
     </details>
 
     <!-- N10 -->
-    <h4 id="node-n10">N10 · 大纲与出图规划确认<span class="tag input">用户输入</span><span class="tag human">用户操作 2</span></h4>
+    <h4 id="node-n10">N10 · 确认出图张数<span class="tag input">用户输入</span><span class="tag human">用户操作 2</span></h4>
     <table><tbody>
-      <tr><th>目标</th><td>让用户确认标题、大纲与出图张数</td></tr>
-      <tr><th>输入</th><td>标题备选、文章大纲、图文构成建议、可用品牌素材</td></tr>
-      <tr><th>处理</th><td>展示标题、大纲与出图规划（张数 / 比例 / 位置）；用户在表单中填写张数与比例并提交；张数可设为 0（纯文字）</td></tr>
-      <tr><th>输出</th><td>已确认标题、大纲、出图规划（张数 / 比例 / 位置）</td></tr>
-      <tr><th>异常与回退</th><td>张数设为 0 → 后续跳过视觉方案与提示词，直接质检；标题或大纲不满意 → 退回 N09 重出（本页不提供逐字编辑）</td></tr>
-      <tr><th>前端展示</th><td><strong>展示</strong>：标题、大纲、出图规划表（序号 / 用途 / 比例 / 位置）、可用品牌素材<br><strong>操作</strong>：调整张数与比例、确认继续（<strong>第 2 次用户操作</strong>）</td></tr>
+      <tr><th>目标</th><td>只让用户确认出图张数，作为后续生成的唯一数量依据</td></tr>
+      <tr><th>输入</th><td>标题与大纲（N09 首推，只读）、出图规划（张数 / 比例 / 位置）、可用品牌素材</td></tr>
+      <tr><th>处理</th><td>只读展示标题、大纲与出图规划（张数 / 比例 / 位置）；用户只调整并确认出图张数（0–9，0 为纯文字）；提交即推进。标题与大纲直接采用 N09 首推，本节点不提供标题 / 大纲的编辑与退回</td></tr>
+      <tr><th>输出</th><td>确认张数、出图规划（张数 / 比例 / 位置）、采用标题、采用大纲</td></tr>
+      <tr><th>异常与回退</th><td>张数超出 0–9 → 输入拦截并提示；张数设为 0 → 后续跳过视觉方案与提示词，直接质检；本节点只有一个输入项，不设回上游的支路</td></tr>
+      <tr><th>前端展示</th><td><strong>展示</strong>：标题、大纲、出图规划表（只读）、张数输入<br><strong>操作</strong>：确认张数（<strong>第 2 次用户操作</strong>）</td></tr>
     </tbody></table>
-    <blockquote><strong>约束与校验：</strong>本节点是<strong>用户输入节点</strong>（不是人工确认）：用户在表单里填张数、比例与位置并提交，提交即推进。张数范围 0–9，比例只有 3:4 / 1:1 / 16:9 三档；不支持逐字改标题与大纲（不满意整页退回 N09）。确认后的出图规划是 N12 视觉方案、N13 提示词、N17 生图的唯一张数依据，下游不得自行增减。<strong>张数 = 0 时：N12 / N13 不执行，撰稿完成后直接进 N14 质检</strong>，由连线单独标注，不另设判断节点。</blockquote>
+    <blockquote><strong>约束与校验：</strong>本节点是<strong>用户输入节点</strong>，但只有张数一个输入项：用户填张数并提交，提交即推进。张数范围 0–9；比例与位置取 N09 规划值，页面只读；标题与大纲不做编辑、不设退回。确认后的出图规划是 N12 视觉方案、N13 提示词、N17 生图的唯一张数依据，下游不得自行增减。<strong>张数 = 0 时：N12 / N13 不执行，撰稿完成后直接进 N14 质检</strong>，由连线单独标注，不另设判断节点。</blockquote>
     <div class="mock">
-      <div class="mock-bar">确认大纲与出图规划 <span style="color:#9aa7bb;font-weight:400">共 4 张 · 3:4</span></div>
+      <div class="mock-bar">确认出图张数 <span style="color:#8d9a7d;font-weight:400">共 4 张 · 3:4</span></div>
       <div class="mock-body">
         <div class="mock-kv">
-          <b>主推标题</b><span>三年了，我们把折扣做到了这个数</span>
-          <b>图 1</b><span>封面 · 3:4 · 门店外景 + 周年主视觉（含 logo）</span>
-          <b>图 2</b><span>正文 · 1:1 · 活动清单</span>
-          <b>图 3</b><span>正文 · 3:4 · 到店路线</span>
-          <b>图 4</b><span>结尾 · 1:1 · 福利二维码</span>
+          <b>主推标题</b><span>三年了，我们把折扣做到了这个数（只读）</span>
+          <b>大纲</b><span>开头悬念 / 活动清单 / 到店路线 / 结尾福利（只读）</span>
+          <b>图 1</b><span>封面 · 3:4 · 门店外景 + 周年主视觉（只读）</span>
+          <b>图 2</b><span>正文 · 1:1 · 活动清单（只读）</span>
         </div>
-        <div class="mock-row"><span class="mock-mini plain">张数 4 → 3</span><span class="mock-mini plain">比例 3:4 → 1:1</span><span class="mock-mini plain">改为 0 张（纯文字）</span></div>
+        <div class="mock-field"><span class="mock-title">出图张数（0–9）</span><span class="mock-mini">4</span> <span class="mock-mini plain">3</span> <span class="mock-mini plain">0（纯文字）</span></div>
       </div>
-      <div class="mock-footer"><span class="mock-btn ghost">退回重出大纲</span><span class="mock-btn primary">确认并开始撰稿</span></div>
+      <div class="mock-footer"><span class="mock-btn primary">确认并开始撰稿</span></div>
     </div>
 
     <!-- N11 -->
@@ -599,8 +591,8 @@ flowchart LR
     <table><tbody>
       <tr><th>目标</th><td>按已确认大纲写出可直接发布的公众号成稿</td></tr>
       <tr><th>输入</th><td>已确认大纲、主推标题、研究汇报、知识检索结果、品牌素材清单、作者口吻、字数要求、出图规划</td></tr>
-      <tr><th>处理</th><td>按大纲分节写正文；在规划位置插入图位标记 [图1]…；按素材清单插入表情占位 [表情1]；生成封面钩子、摘要、CTA；未确认的价格时间标「待核对」</td></tr>
-      <tr><th>输出</th><td>文章正文（含图位与表情位）、封面钩子、摘要、CTA、字数统计、待核对项</td></tr>
+      <tr><th>处理</th><td>按大纲分节写正文；在规划位置插入图位标记 [图1]…；按素材清单插入表情占位 [表情1]；生成封面钩子、摘要、CTA；另写两段分发文案（朋友圈 1 对多、私发 1 对 1）；未确认的价格时间标「待核对」</td></tr>
+      <tr><th>输出</th><td>文章正文（含图位与表情位）、封面钩子、摘要、CTA、字数统计、待核对项、分发文案（朋友圈 / 私发）</td></tr>
       <tr><th>异常与回退</th><td>资料不足 → 写通用表述并列入待核对，不编造；字数偏离 ±15% → 自动扩写或精简一次</td></tr>
       <tr><th>前端展示</th><td><strong>展示</strong>：公众号文稿预览、图位与表情位标记、字数、待核对标记<br><strong>操作</strong>：无（只读，自动进入下一节点）</td></tr>
     </tbody></table>
@@ -613,6 +605,7 @@ flowchart LR
     E -- 是 --> F[输出成稿]
     E -- 否 --> G[扩写或精简一次]
     G --> F
+    F --> H[写分发文案：朋友圈 / 私发]
     </div>
     <details class="prompt">
       <summary>📌 文章撰写提示词（点击展开 / 收起）</summary>
@@ -626,9 +619,10 @@ flowchart LR
 4. 生成封面钩子（≤20字）、摘要（≤80字）、结尾 CTA
 5. 按作者口吻与字数要求调整语气与篇幅
 6. 价格、时间、名额等未确认信息标注「待核对」，不得编造
-【输出】article（含图位与表情位）、cover_hook、summary、cta、word_count、pending_facts[]
-【兜底】资料不足时使用通用表述并写入 pending_facts，不编造具体数字。
-【示例】1200 字门店周年庆推文，图位 4 处、表情位 3 处 → 输出带 [图1]–[图4]、[表情1]–[表情3] 标记的 Markdown。</pre>
+7. 另写两段分发文案：朋友圈（1 对多，80–120 字，公开口吻，首句钩子 + 2–3 句看点 + 一句行动引导，可带 1–2 个 emoji）；私发（1 对 1，60–100 字，称呼用占位符 {称呼}，一句为什么发给你 + 一句核心利益点 + 一句轻 CTA，口语化、不群发感）
+【输出】article（含图位与表情位）、cover_hook、summary、cta、word_count、pending_facts[]、distribution{moments_text, dm_text}
+【兜底】资料不足时使用通用表述并写入 pending_facts，不编造具体数字；分发文案不新增正文之外的事实，价格与活动力度与正文一致。
+【示例】1200 字门店周年庆推文，图位 4 处、表情位 3 处 → 输出带 [图1]–[图4]、[表情1]–[表情3] 标记的 Markdown，并附朋友圈文案与 {称呼} 开头的私发话术。</pre>
     </details>
 
     <!-- N12 -->
@@ -692,8 +686,8 @@ flowchart LR
     <h4 id="node-n14">N14 · 质检复核官<span class="tag agent">智能体</span></h4>
     <table><tbody>
       <tr><th>目标</th><td>判断文章与配图方案能否进入生图</td></tr>
-      <tr><th>输入</th><td>文章正文、图位与表情位、逐图提示词（如有）、公众号规范与禁用词</td></tr>
-      <tr><th>处理</th><td>检查公众号红线、事实一致性、图位编号连续性、标题观感、字数偏差、提示词与方案一致性；<strong>文案 / 事实 / 图位问题记为「阻断」，提示词类问题记为「提示」</strong></td></tr>
+      <tr><th>输入</th><td>文章正文、图位与表情位、逐图提示词（如有）、分发文案、公众号规范与禁用词</td></tr>
+      <tr><th>处理</th><td>检查公众号红线、事实一致性、图位编号连续性、标题观感、字数偏差、提示词与方案一致性、分发文案与正文是否一致（价格 / 时间 / 活动力度）；<strong>文案 / 事实 / 图位问题记为「阻断」，提示词与分发文案措辞问题记为「提示」</strong></td></tr>
       <tr><th>输出</th><td>质检报告：结论（通过 / 不通过）、问题列表（类型 / 位置 / 原文 / 建议）、严重级别（阻断 / 提示）</td></tr>
       <tr><th>异常与回退</th><td>无法判断 → 标 needs_human=true，不直接判通过；无配图时只检查文案项；提示项不阻断流程，带入 N18 供改提示词时参考</td></tr>
       <tr><th>前端展示</th><td><strong>展示</strong>：质检清单、问题定位到段落 / 图号<br><strong>操作</strong>：无（只读报告，自动进入判断）</td></tr>
@@ -712,13 +706,14 @@ flowchart LR
       <summary>📌 内容质检提示词（点击展开 / 收起）</summary>
       <pre class="prompt-body">【角色】你是内容质检复核官。
 【目标】判断这篇内容能否进入生图，并定位到具体位置。
-【输入】文章正文、图位与表情位、逐图提示词（可能为空）、公众号规范与禁用词清单。
+【输入】文章正文、图位与表情位、逐图提示词（可能为空）、分发文案（朋友圈 / 私发）、公众号规范与禁用词清单。
 【处理步骤】
 1. 红线检查：诱导分享、绝对化用语、违规营销 → 严重级别=阻断
 2. 事实检查：价格、时间、名额、地址是否与需求单一致 → 阻断
 3. 结构检查：图位编号是否连续、与出图规划一致 → 阻断
 4. 文字检查：标题长度、字数偏差是否超 ±15% → 提示
 5. 一致性检查：提示词与视觉方案是否对应（无配图则跳过）→ 提示
+6. 分发文案检查：与正文的价格 / 时间 / 活动力度是否一致 → 不一致=阻断；语气与字数不符 → 提示
 【输出】result（通过 / 不通过）、issues[]（type、location、original、suggestion、severity=阻断/提示）、needs_human
 【兜底】无法判断时 needs_human=true，不直接判通过；仅「提示」项不影响 result=通过。
 【示例】正文写「5 折」但需求单为「6 折」→ issues=[{type:"事实",location:"[图2] 前一段",original:"5折",suggestion:"改为6折",severity:"阻断"}]。</pre>
@@ -748,22 +743,22 @@ flowchart LR
     </tbody></table>
     <blockquote><strong>约束与校验：</strong>只展示与确认，不提供逐图编辑（改提示词在 N18）；张数 0 时不展示本页直接通过；确认只放行 N17，不修改提示词内容；未确认时流程停在本节点，不超时自动放行。</blockquote>
     <div class="mock">
-      <div class="mock-bar">出图方案列表 · 确认生图 <span style="color:#9aa7bb;font-weight:400">4 张 · 3:4</span></div>
+      <div class="mock-bar">出图方案列表 · 确认生图 <span style="color:#8d9a7d;font-weight:400">4 张 · 3:4</span></div>
       <div class="mock-body">
         <div class="mock-list">
           <div class="mock-item">
             <div class="mock-thumb">01</div>
             <div class="mock-item-body"><b>周年庆主视觉</b> <span class="mock-mini plain">类型 封面</span>
-              <div style="color:#6b7280">前置图：参考图1、模特图1</div>
-              <div style="color:#6b7280">提示词：门店外景，气球拱门，暖橙灯光，写实摄影…</div>
+              <div style="color:#6c7565">前置图：参考图1、模特图1</div>
+              <div style="color:#6c7565">提示词：门店外景，气球拱门，暖橙灯光，写实摄影…</div>
               <div class="mock-acts"><span class="mock-mini plain">数量 1</span><span class="mock-mini plain">状态 待生成</span><span class="mock-mini warn">删除</span></div>
             </div>
           </div>
           <div class="mock-item">
             <div class="mock-thumb">02</div>
             <div class="mock-item-body"><b>活动清单</b> <span class="mock-mini plain">类型 正文</span>
-              <div style="color:#6b7280">前置图：纯生成</div>
-              <div style="color:#6b7280">提示词：活动清单排版，红金配色，中文标题「周年庆」…</div>
+              <div style="color:#6c7565">前置图：纯生成</div>
+              <div style="color:#6c7565">提示词：活动清单排版，红金配色，中文标题「周年庆」…</div>
               <div class="mock-acts"><span class="mock-mini plain">数量 1</span><span class="mock-mini plain">状态 待生成</span><span class="mock-mini warn">删除</span></div>
             </div>
           </div>
@@ -799,20 +794,20 @@ flowchart LR
     </tbody></table>
     <blockquote><strong>约束与校验：</strong>单次最多 9 张；单张超时 60 秒判失败；每张最多自动重试 1 次；logo 只按 post_process 指定位置叠加，不改画面主体；提示词为空（0 张）时不调用生图工具；并发上限由工具节点配置，超限排队不报错。</blockquote>
     <div class="mock">
-      <div class="mock-bar">出图方案列表 · 批量生图 <span style="color:#9aa7bb;font-weight:400">3/4 · 自动流转</span></div>
+      <div class="mock-bar">出图方案列表 · 批量生图 <span style="color:#8d9a7d;font-weight:400">3/4 · 自动流转</span></div>
       <div class="mock-body">
         <div class="mock-list">
           <div class="mock-item">
             <div class="mock-thumb">01</div>
             <div class="mock-item-body"><b>周年庆主视觉</b> <span class="mock-mini plain">类型 封面</span>
-              <div style="color:#6b7280">前置图：参考图1、模特图1</div>
+              <div style="color:#6c7565">前置图：参考图1、模特图1</div>
               <div class="mock-acts"><span class="mock-mini plain">数量 1</span><span class="mock-mini plain">状态 已生成 · 12s</span><span class="mock-mini plain">已叠加 logo</span></div>
             </div>
           </div>
           <div class="mock-item">
             <div class="mock-thumb">02</div>
             <div class="mock-item-body"><b>活动清单</b> <span class="mock-mini plain">类型 正文</span>
-              <div style="color:#6b7280">前置图：纯生成</div>
+              <div style="color:#6c7565">前置图：纯生成</div>
               <div class="mock-acts"><span class="mock-mini plain">数量 1</span><span class="mock-mini plain">状态 生成中…</span><span class="mock-mini plain">超过 60s 自动判失败</span></div>
             </div>
           </div>
@@ -838,22 +833,22 @@ flowchart LR
     </tbody></table>
     <blockquote><strong>约束与校验：</strong>本节点只管图，不管正文与排版：不改正文（正文要改回 N11，重走质检）；不在这里做手机预览、切主题、复制与下载（都在 N19）。单图重生只跑该图，其余图与已选结果不变；重生成不重新质检，列表标「未复检」，该标记只提示、不阻断后续预览与导出；删除后序号重排、正文图位同步更新；最多 9 张，与 N17 一致。</blockquote>
     <div class="mock">
-      <div class="mock-bar">生图结果与挑选 <span style="color:#9aa7bb;font-weight:400">成品图列表 · 4 张</span></div>
+      <div class="mock-bar">生图结果与挑选 <span style="color:#8d9a7d;font-weight:400">成品图列表 · 4 张</span></div>
       <div class="mock-body">
         <div class="mock-list">
           <div class="mock-item">
             <div class="mock-thumb">01</div>
             <div class="mock-item-body"><b>周年庆主视觉</b> <span class="mock-mini plain">类型 封面</span>
-              <div style="color:#6b7280">前置图：参考图1、模特图1</div>
-              <div style="color:#6b7280">提示词：门店外景，气球拱门，暖橙灯光…</div>
+              <div style="color:#6c7565">前置图：参考图1、模特图1</div>
+              <div style="color:#6c7565">提示词：门店外景，气球拱门，暖橙灯光…</div>
               <div class="mock-acts"><span class="mock-mini plain">数量 1</span><span class="mock-mini plain">状态 已生成</span><span class="mock-mini">看大图</span><span class="mock-mini">改提示词</span><span class="mock-mini warn">删除</span></div>
             </div>
           </div>
           <div class="mock-item">
             <div class="mock-thumb">02</div>
             <div class="mock-item-body"><b>活动清单</b> <span class="mock-mini plain">类型 正文</span> <span class="mock-mini warn">提示项：画面缺主标题文字</span>
-              <div style="color:#6b7280">前置图：纯生成</div>
-              <div style="color:#6b7280">提示词：活动清单排版，红金配色…</div>
+              <div style="color:#6c7565">前置图：纯生成</div>
+              <div style="color:#6c7565">提示词：活动清单排版，红金配色…</div>
               <div class="mock-acts"><span class="mock-mini plain">数量 1</span><span class="mock-mini plain">状态 未复检</span><span class="mock-mini">看大图</span><span class="mock-mini">改提示词</span><span class="mock-mini warn">删除</span></div>
             </div>
           </div>
@@ -866,17 +861,18 @@ flowchart LR
     <!-- N19 -->
     <h4 id="node-n19">N19 · 手机推文预览与导出<span class="tag output">输出</span><span class="tag human">用户操作 5</span></h4>
     <table><tbody>
-      <tr><th>目标</th><td>以手机推文效果看最终成品，调排版主题，并选择复制、下载或发布预览</td></tr>
-      <tr><th>输入</th><td>文章正文（含 [图N] / [表情N] 标记）、选定成品图与提示词、排版主题选项、N15 的提示项清单</td></tr>
-      <tr><th>处理</th><td>按公众号正文宽度渲染<strong>手机推文预览</strong>（标题 / 封面 / 正文 / 图位 / 表情位）；用户可切换<strong>排版主题</strong>并即时看效果；提供<strong>三个出口：复制到公众号编辑器、打包下载、发布预览（进入 N20）</strong></td></tr>
-      <tr><th>输出</th><td>选定排版主题、复制内容、下载包、发布预览请求</td></tr>
-      <tr><th>异常与回退</th><td>未选主题 → 默认「品牌简约」；复制失败或粘贴后样式丢失 → 提示改用打包下载；打包下载失败 → 保留单件下载；三个出口都不点 → 停留本节点；提示项不阻断复制 / 下载 / 发布预览</td></tr>
-      <tr><th>前端展示</th><td><strong>展示</strong>：手机推文预览（可切主题）、排版主题选择、提示项角标<br><strong>操作</strong>：换排版主题、<strong>复制到公众号编辑器</strong>、<strong>打包下载</strong>、发布预览（<strong>第 5 次用户操作</strong>）</td></tr>
+      <tr><th>目标</th><td>以手机推文效果看最终成品，调排版主题，并选择复制或下载</td></tr>
+      <tr><th>输入</th><td>文章正文（含 [图N] / [表情N] 标记）、选定成品图与提示词、排版主题选项、分发文案（朋友圈 / 私发）、N15 的提示项清单</td></tr>
+      <tr><th>处理</th><td>按公众号正文宽度渲染<strong>手机推文预览</strong>（标题 / 封面 / 正文 / 图位 / 表情位）；用户可切换<strong>排版主题</strong>并即时看效果；展示<strong>分发文案</strong>（朋友圈 1 对多 / 私发 1 对 1）并支持复制；提供<strong>两个出口：复制到公众号编辑器、打包下载</strong></td></tr>
+      <tr><th>输出</th><td>选定排版主题、复制内容、下载包（含分发文案）、分发文案复制记录</td></tr>
+      <tr><th>异常与回退</th><td>未选主题 → 默认「品牌简约」；复制失败或粘贴后样式丢失 → 提示改用打包下载；打包下载失败 → 保留单件下载；分发文案缺失 → 以正文标题与摘要兜底生成；两个出口都不点 → 停留本节点；提示项不阻断复制 / 下载</td></tr>
+      <tr><th>前端展示</th><td><strong>展示</strong>：手机推文预览（可切主题）、排版主题选择、分发文案卡（朋友圈 / 私发两个 tab）、提示项角标<br><strong>操作</strong>：换排版主题、复制分发文案、<strong>复制到公众号编辑器</strong>、<strong>打包下载</strong>（<strong>第 5 次用户操作</strong>）</td></tr>
     </tbody></table>
-    <blockquote><strong>结果预览四件套：</strong><br>① <strong>手机推文预览</strong>：按公众号正文宽度（375px）模拟手机屏，含标题、封面、正文段落、[图N] 图位、[表情N] 表情位；预览效果就是复制出去的效果。<br>② <strong>排版主题</strong>：内置 4 套（品牌简约 / 图文卡片 / 节日红金 / 极简黑白），只改字号、行距、标题装饰、分割线与图片圆角，不改正文内容；默认「品牌简约」，色值取品牌 VI；选定主题随复制、下载、授权一并下传。<br>③ <strong>复制到公众号编辑器</strong>：复制标题 + 正文 + 排版样式为富文本；已完成 N20 授权时图片替换为公众号素材链接，可直接带图粘贴；<strong>未授权时图片为占位块</strong>，需在公众号后台手动上传。<br>④ <strong>打包下载</strong>：ZIP 含 正文.html（带排版）、正文.md、图片（按序号命名）、提示词包、素材清单；不依赖授权。<br><strong>出口规则：</strong>复制或打包下载后任务直接结束，状态记「已复制 / 已下载（未创建草稿）」；只有「发布预览」才进入 N20 授权与 N21 编辑器。</blockquote>
-    <blockquote><strong>约束与校验：</strong>本节点是流程唯一的"交付物 + 下载包"出口，不改正文；排版主题只影响样式，不影响质检结论；复制与下载都不创建公众号草稿、不触发授权、不回填发布状态；需要换图时从任务步骤回退到 N18，属回退操作，不单设流程支路。</blockquote>
+    <blockquote><strong>结果预览四件套：</strong><br>① <strong>手机推文预览</strong>：按公众号正文宽度（375px）模拟手机屏，含标题、封面、正文段落、[图N] 图位、[表情N] 表情位；预览效果就是复制出去的效果。<br>② <strong>排版主题</strong>：内置 4 套（品牌简约 / 图文卡片 / 节日红金 / 极简黑白），只改字号、行距、标题装饰、分割线与图片圆角，不改正文内容；默认「品牌简约」，色值取品牌 VI；选定主题随复制、下载一并下传。<br>③ <strong>复制到公众号编辑器</strong>：复制标题 + 正文 + 排版样式为富文本；<strong>图片以占位块复制</strong>，需在公众号后台手动上传（本流程不连接公众号、不上传素材）。<br>④ <strong>打包下载</strong>：ZIP 含 正文.html（带排版）、正文.md、分发文案.md、图片（按序号命名）、提示词包、素材清单。<br><strong>出口规则：</strong>复制或打包下载后任务直接结束，状态记「已复制 / 已下载」；本节点是流程终点，不连接公众号后台。</blockquote>
+    <blockquote><strong>分发文案（同一份成品，两种场合各一段）：</strong><br>① <strong>朋友圈（1 对多）</strong>：80–120 字，首句钩子 + 2–3 句看点/利益点 + 一句行动引导；可带 1–2 个 emoji；公开口吻（「我们」「到店」），不用「您」「亲爱的」等私聊称呼；不照抄标题原文，不新增事实。<br>② <strong>私发（1 对 1）</strong>：60–100 字，称呼用占位符 {称呼} 由用户替换；一句「为什么发给你」+ 一句核心利益点 + 一句轻 CTA（回复「1」/ 到店报名字）；口语化，不群发感。<br>③ 两段文案与正文标题、价格、时间一致；未确认信息沿用「待核对」，不承诺活动力度。<br>④ 展示位置：预览页「分发文案」卡两个 tab 可切换、可复制；打包下载时随 ZIP 导出 分发文案.md。</blockquote>
+    <blockquote><strong>约束与校验：</strong>本节点是流程唯一的成品出口，也是流程终点；不改正文、不改图（改正文回 N11，换图回 N18）；排版主题只影响样式，不影响质检结论；复制与下载都在本流程内完成，不连接公众号、不创建草稿、不发布；需要换图时从任务步骤回退到 N18，属回退操作，不单设流程支路。</blockquote>
     <div class="mock">
-      <div class="mock-bar">手机推文预览与导出 <span style="color:#9aa7bb;font-weight:400">主题：品牌简约</span></div>
+      <div class="mock-bar">手机推文预览与导出 <span style="color:#8d9a7d;font-weight:400">主题：品牌简约</span></div>
       <div class="mock-body">
         <span class="mock-title">手机推文预览</span>
         <div class="mock-phone">
@@ -902,71 +898,17 @@ flowchart LR
           <div class="theme-row"><span class="theme on">品牌简约</span><span class="theme">图文卡片</span><span class="theme">节日红金</span><span class="theme">极简黑白</span></div>
           <div class="mock-note">只改字号、行距、标题装饰、分割线与图片圆角，不改正文；切换后预览即时生效</div>
         </div>
-        <div class="mock-note">复制与下载后任务直接结束，不创建草稿；需要草稿与发布时点「发布预览」</div>
-      </div>
-      <div class="mock-footer"><span class="mock-btn ghost">打包下载</span><span class="mock-btn ghost">复制到公众号编辑器</span><span class="mock-btn primary">发布预览</span></div>
-    </div>
-
-    <!-- N20 -->
-    <h4 id="node-n20">N20 · 公众号发布授权<span class="tag tool">工具</span></h4>
-    <table><tbody>
-      <tr><th>目标</th><td>拿到创建草稿与上传素材所需的授权凭证</td></tr>
-      <tr><th>输入</th><td>N19 的发布预览请求、公众号账号</td></tr>
-      <tr><th>处理</th><td>调用公众号连接器走 OAuth 授权；校验草稿箱读写与素材上传权限；由「发布预览」触发，不单独出现；<strong>授权一次后按账号长期复用</strong>，后续节点与新任务直接读取有效凭证</td></tr>
-      <tr><th>输出</th><td>授权凭证、账号名称、授权状态与有效期</td></tr>
-      <tr><th>异常与回退</th><td>授权失败 / 凭证过期 → 停留本节点，不进入编辑器；账号无草稿权限 → 提示切换账号；已有有效授权 → 直接复用，不重复扫码</td></tr>
-      <tr><th>前端展示</th><td><strong>展示</strong>：授权状态、账号头像与名称、有效期<br><strong>操作</strong>：扫码授权、切换账号（附属于第 5 次操作）</td></tr>
-    </tbody></table>
-    <blockquote><strong>约束与校验：</strong>本流程只做公众号，因此授权只有一个节点；若后续增加其他渠道，再按渠道拆成独立授权节点。只申请草稿箱读写与素材上传权限，<strong>不申请群发权限</strong>；<strong>授权凭证按账号长期保存，一次授权后新开任务或后续用到授权的节点直接复用，不再扫码；仅在凭证过期或切换账号时重新授权</strong>。</blockquote>
-    <div class="mock">
-      <div class="mock-bar">公众号授权 <span style="color:#9aa7bb;font-weight:400">未授权</span></div>
-      <div class="mock-body">
-        <div class="mock-kv">
-          <b>授权对象</b><span>品牌订阅号（示例）</span>
-          <b>所需权限</b><span>草稿箱读写、素材上传</span>
-          <b>当前状态</b><span style="color:#b05959">未授权</span>
+        <div class="mock-field">
+          <span class="mock-title">分发文案</span>
+          <div class="mock-row"><span class="mock-mini">朋友圈（1 对多）</span><span class="mock-mini plain">私发（1 对 1）</span><span class="mock-mini plain">复制</span></div>
+          <div class="mock-kv">
+            <b>朋友圈</b><span>三年了，这波折扣我们真做到了…（80–120 字，可复制）</span>
+            <b>私发</b><span>{称呼}，这次活动给你留了名额…（60–100 字，可复制）</span>
+          </div>
         </div>
-        <div class="mock-upload">扫码授权公众号</div>
-        <div class="mock-note">授权一次即可长期复用：新任务与后续节点不再重复扫码，仅在过期或换账号时重新授权</div>
+        <div class="mock-note">复制或打包下载后流程结束；发布由用户在公众号后台自行完成，本流程不连接公众号</div>
       </div>
-      <div class="mock-footer"><span class="mock-btn ghost">切换账号</span><span class="mock-btn primary">已授权，继续</span></div>
-    </div>
-
-    <!-- N21 -->
-    <h4 id="node-n21">N21 · 唤起公众号编辑器<span class="tag tool">工具</span></h4>
-    <table><tbody>
-      <tr><th>目标</th><td>把内容送进公众号，创建草稿并停在可编辑、可发布的推文界面</td></tr>
-      <tr><th>输入</th><td>授权凭证、文章正文、成品图、品牌素材（logo / 动图表情）、选定排版主题、发布时间（取自 N05 需求单：立即 / 定时 + 具体时间）</td></tr>
-      <tr><th>处理</th><td>按选定排版主题生成正文样式；按 [图N] 把成品图插入正文对应位置，按 [表情N] 替换为素材库动图表情；调用公众号接口创建图文草稿（正文、封面、摘要）；上传图片与动图到公众号素材管理（微信侧，与品牌素材库不是同一处）；<strong>发布时间为定时时，把定时时间写入草稿并调用公众号自身的定时发布能力</strong>；返回草稿链接并唤起推文创作界面</td></tr>
-      <tr><th>输出</th><td>草稿 ID、编辑器链接、跳转状态、定时设置结果（定时时间与是否生效）</td></tr>
-      <tr><th>异常与回退</th><td>图片上传失败 → 草稿保留文字并标出缺图位置；草稿创建失败 → 提供素材包下载，用户手动粘贴；编辑器未唤起 → 给出草稿链接；<strong>定时时间早于当前 10 分钟或为空 → 拒绝设置定时并提示改期，草稿仍保留</strong>；定时设置失败 → 保留草稿，可改立即发布</td></tr>
-      <tr><th>前端展示</th><td><strong>展示</strong>：跳转状态、草稿链接、缺图提示、定时设置结果<br><strong>操作</strong>：自动打开编辑器（失败时给「打开编辑器」链接）</td></tr>
-    </tbody></table>
-    <blockquote><strong>约束与校验：</strong>只操作公众号侧草稿与素材，不改品牌素材库；正文与图片按稿原样写入，不二次改写文案。<strong>本流程不申请群发权限，不调用公众号发布接口，不自动发布</strong>：立即发布由用户在公众号编辑器内自己点发布；定时发布用<strong>公众号自身的定时发布</strong>（不是本流程另做定时调度），本节点只把定时时间写进草稿并读取设置结果，不轮询等待。发布状态统一在 N22 自动回填。</blockquote>
-
-    <!-- N22 -->
-    <h4 id="node-n22">N22 · 确认发布<span class="tag human">人工确认</span><span class="tag human">用户操作 6</span></h4>
-    <table><tbody>
-      <tr><th>目标</th><td>用户确认已在公众号完成发布或设好定时，流程回填真实发布状态</td></tr>
-      <tr><th>输入</th><td>草稿链接、发布方式（立即 / 定时）、公众号发布状态</td></tr>
-      <tr><th>处理</th><td>用户在公众号点发布或设好定时后回到本流程点「确认发布」；系统读取公众号状态并<strong>自动回填</strong>：立即发布 → 已发布；定时 → 定时待发布（到点后回查更新）；未操作 → 草稿已创建；读取失败 → 待回填；<strong>不要求用户手填状态</strong>；仅「已发布」写入历史文章库</td></tr>
-      <tr><th>输出</th><td>发布状态、发布时间、定时设置信息（如有）、回填记录</td></tr>
-      <tr><th>异常与回退</th><td>未点「确认发布」 → 停留本节点；在公众号尚未发布就点确认 → 回填「草稿已创建」并提示尚未发布，可保留草稿结束；状态读取失败 → 标「待回填」并稍后重试，不阻断；定时到期未发布 → 标「定时失败」并保留草稿；在 N19 直接复制 / 下载后结束的任务不进入本节点</td></tr>
-      <tr><th>前端展示</th><td><strong>展示</strong>：公众号侧发布状态、草稿链接、发布方式与时间<br><strong>操作</strong>：确认发布（<strong>第 6 次用户操作</strong>），不提供手填状态</td></tr>
-    </tbody></table>
-    <blockquote><strong>约束与校验：</strong>本节点是流程终点，只读公众号状态并回填，不改草稿内容；状态以公众号为准，用户不可手填；已发布才写历史文章库，草稿与定时待发布只保留任务记录；本流程不申请群发权限、不代替用户发布。</blockquote>
-    <div class="mock">
-      <div class="mock-bar">确认发布 <span style="color:#9aa7bb;font-weight:400">状态自动回填</span></div>
-      <div class="mock-body">
-        <div class="mock-kv">
-          <b>草稿</b><span>草稿链接 · 已创建</span>
-          <b>发布方式</b><span>定时 · 2026-11-18 10:00</span>
-          <b>发布状态</b><span>定时待发布（自动回填）</span>
-          <b>到点后</b><span>自动回查并更新为已发布</span>
-        </div>
-        <div class="mock-note">在公众号点发布或设好定时后回来确认；状态由系统读取回填，无需手动填写</div>
-      </div>
-      <div class="mock-footer"><span class="mock-btn primary">确认发布</span></div>
+      <div class="mock-footer"><span class="mock-btn ghost">打包下载</span><span class="mock-btn primary">复制到公众号编辑器</span></div>
     </div>
 
     <!-- ===== 4. 验收与测试 ===== -->
@@ -976,12 +918,12 @@ flowchart LR
       <tbody>
         <tr><td>1</td><td>需求发起与分诊</td><td>主题未填不能提交；提交后才进入分诊；有参考图时启用素材鉴定，无图时跳过，任务 ID 唯一</td></tr>
         <tr><td>2</td><td>素材鉴定</td><td>有参考图时输出结构化读图结果（主体 / 色值 / 构图 / 风格 / 可用文字 / 风险）</td></tr>
-        <tr><td>3</td><td>需求补全</td><td>9 项发布参数可收集，必填校验生效；不收集发布平台参数</td></tr>
+        <tr><td>3</td><td>需求补全</td><td>9 项需求参数可收集，必填校验生效；计划发布时间只做时效判断、不触发代发</td></tr>
         <tr><td>4</td><td>知识检索</td><td>检索结果作为内容研究输入；命中为空时标注「无品牌资料」且流程继续</td></tr>
         <tr><td>5</td><td>素材库检索</td><td>可返回 logo、活动主视觉、动图表情；带规格与使用规范；无素材时不阻断</td></tr>
-        <tr><td>6</td><td>内容研究</td><td>输出公众号规范、人群痛点、爆文结构、配图与素材建议，带引用来源</td></tr>
+        <tr><td>6</td><td>内容研究</td><td>输出公众号规范、人群痛点、爆文结构、时效判断、配图与素材建议，带引用来源</td></tr>
         <tr><td>7</td><td>选题与大纲</td><td>3 个标题角度不重复，大纲两级结构完整</td></tr>
-        <tr><td>8</td><td>出图规划</td><td>张数 / 比例 / 位置可见，张数可设为 0；页面只有调张数与确认两类操作</td></tr>
+        <tr><td>8</td><td>确认出图张数</td><td>标题与大纲只读、直接采用 N09 首推；页面只有张数输入与确认，无其他输入项；张数 0–9，设 0 后跳过视觉方案与提示词；比例与位置取规划值、页面不可改</td></tr>
         <tr><td>9</td><td>文章撰写</td><td>图位标记与出图规划一致；表情位取自素材清单；未确认项标「待核对」</td></tr>
         <tr><td>10</td><td>配图分流</td><td>张数为 0 时跳过视觉方案与提示词，直接进入质检；判断节点不调用模型</td></tr>
         <tr><td>11</td><td>视觉方案与提示词</td><td>逐图方案与提示词一一对应；logo 与表情标记为后期叠加、不写进提示词</td></tr>
@@ -990,16 +932,13 @@ flowchart LR
         <tr><td>14</td><td>确认生图</td><td>用户点击「确认生图」后才进入 N17；未点击不流转</td></tr>
         <tr><td>15</td><td>批量生图</td><td>按张生成、进度可见；单张失败自动重试 1 次并给重试入口</td></tr>
         <tr><td>16</td><td>图列表与单图重生</td><td>N18 只展示生图后的成品图列表（含成品图与状态），可看大图；单图改提示词后只重生成该图，其余不变；不在 N18 做排版、复制与下载</td></tr>
-        <tr><td>17</td><td>发布预览</td><td>在 N19 点「发布预览」才进入 N20 授权；授权成功才唤起编辑器；复制 / 打包下载不触发授权</td></tr>
-        <tr><td>18</td><td>草稿创建</td><td>草稿含正文、图片、封面与摘要；图片上传失败时标出缺图位置；发布时间为定时时写入定时时间并调用公众号自身定时发布，早于当前 10 分钟的定时被拒绝</td></tr>
-        <tr><td>19</td><td>确认发布</td><td>N22 点「确认发布」后自动读取公众号状态回填（已发布 / 定时待发布 / 定时失败 / 草稿已创建），不要求用户手填；仅已发布写入历史文章库</td></tr>
-        <tr><td>20</td><td>用户操作收敛</td><td>N01 为流程起点用户输入；中途 6 处业务操作（N05 / N10 / N16 / N18 / N19 / N22）：N05 / N10 / N16 / N18 为用户输入节点，N19 为输出节点上的用户操作，N22 为人工确认节点；其余 16 个节点不设业务确认，仅 N20 需扫码授权（一次授权长期复用）；全流程仅 1 个判断节点（N15）</td></tr>
-        <tr><td>21</td><td>节点卡定位</td><td>点击流程总览任意节点卡，跳到 3.4 对应节点详情并高亮；拖动画布不误触跳转</td></tr>
-        <tr><td>22</td><td>定时发布</td><td>定时发布使用公众号自身的定时发布，本流程只写入定时参数；定时时间早于当前 10 分钟或为空时拒绝设置；发布状态自动回填，无需用户手动填写</td></tr>
-        <tr><td>23</td><td>出图方案列表字段</td><td>N16 / N17 / N18 为同一份列表：N16 是出图方案（提示词）列表、只做整批确认，N18 是生图后的成品图列表、可逐行重新生成；字段固定为 序号 / 标题（含前置图）/ 类型 / 生图提示词 / 数量 / 状态 / 生成或重新生成 / 删除，与《海报与图片设计师》一致</td></tr>
-        <tr><td>24</td><td>全屏查看</td><td>点「全屏」收起左侧导航栏、画布变宽，按钮变「退出全屏」；Esc 可退出</td></tr>
-        <tr><td>25</td><td>结果预览四件套</td><td>N19 提供：① 手机推文预览按 375px 宽度渲染标题 / 封面 / 正文 / 图位 / 表情位；② 排版主题 4 套可切换，切换后预览即时生效，且只改样式不改正文；③ 复制到公众号编辑器可粘贴富文本，已授权时图片带素材链接、未授权时为占位块；④ 打包下载含 正文.html / 正文.md / 图片 / 提示词包 / 素材清单；复制或下载后直接结束，状态记「已复制 / 已下载（未创建草稿）」，不创建草稿、不走授权与编辑器</td></tr>
-        <tr><td>26</td><td>节点职责拆分</td><td>N18 只挑图（成品图列表 + 单图重生 + 删除），N19 只做预览与导出（手机预览 + 主题 + 复制 / 下载 / 发布预览）；两者输入输出不混用</td></tr>
+        <tr><td>17</td><td>用户操作收敛</td><td>N01 为流程起点用户输入；中途 5 处业务操作（N05 / N10 / N16 / N18 / N19）：N05 / N10 / N16 / N18 为用户输入节点，N19 为输出节点上的用户操作；其余 14 个节点不设业务确认；全流程仅 1 个判断节点（N15）</td></tr>
+        <tr><td>18</td><td>节点卡定位</td><td>点击流程总览任意节点卡，跳到 3.4 对应节点详情并高亮；拖动画布不误触跳转</td></tr>
+        <tr><td>19</td><td>出图方案列表字段</td><td>N16 / N17 / N18 为同一份列表：N16 是出图方案（提示词）列表、只做整批确认，N18 是生图后的成品图列表、可逐行重新生成；字段固定为 序号 / 标题（含前置图）/ 类型 / 生图提示词 / 数量 / 状态 / 生成或重新生成 / 删除，与《海报与图片设计师》一致</td></tr>
+        <tr><td>20</td><td>全屏查看</td><td>点「全屏」收起左侧导航栏、画布变宽，按钮变「退出全屏」；Esc 可退出</td></tr>
+        <tr><td>21</td><td>结果预览四件套</td><td>N19 提供：① 手机推文预览按 375px 宽度渲染标题 / 封面 / 正文 / 图位 / 表情位；② 排版主题 4 套可切换，切换后预览即时生效，且只改样式不改正文；③ 复制到公众号编辑器可粘贴富文本，图片为占位块、需在公众号后台手动上传；④ 打包下载含 正文.html / 正文.md / 分发文案.md / 图片 / 提示词包 / 素材清单；复制或下载后流程结束，状态记「已复制 / 已下载」，不连接公众号、不创建草稿</td></tr>
+        <tr><td>22</td><td>节点职责拆分</td><td>N18 只挑图（成品图列表 + 单图重生 + 删除），N19 只做预览与导出（手机预览 + 主题 + 分发文案 + 复制 / 下载）；两者输入输出不混用</td></tr>
+        <tr><td>23</td><td>分发文案</td><td>N11 在成稿同时产出两段：朋友圈（1 对多，80–120 字，公开口吻，不照抄标题）与私发（1 对 1，60–100 字，{称呼} 占位、口语化）；价格 / 时间与正文一致；N19 两个 tab 可复制，ZIP 内含 分发文案.md</td></tr>
       </tbody>
     </table>
 
@@ -1012,34 +951,27 @@ flowchart LR
         <tr><td>知识库未命中</td><td>输出空结果并标注，按公众号通用规范继续</td></tr>
         <tr><td>素材库无可用素材</td><td>输出空并标注，按纯生成处理，不叠加品牌资产</td></tr>
         <tr><td>素材已过期 / 超授权范围</td><td>不返回该素材，日志记录原因</td></tr>
-        <tr><td>用户选择纯文字（0 张图）</td><td>跳过视觉方案与提示词，直接质检；N16 无图可确认、N17 无生图任务，均自动通过；N18 无图列表直接进入 N19，在 N19 仍可手机推文预览、切排版主题、复制、下载、发布预览</td></tr>
+        <tr><td>用户选择纯文字（0 张图）</td><td>跳过视觉方案与提示词，直接质检；N16 无图可确认、N17 无生图任务，均自动通过；N18 无图列表直接进入 N19，在 N19 仍可手机推文预览、切排版主题、复制、下载</td></tr>
         <tr><td>质检有阻断项</td><td>回 N11 修正文案 / 图位，修复后重新质检</td></tr>
-        <tr><td>质检只有提示项</td><td>放行，提示项在 N18 图列表高亮，可改提示词重生；进入 N19 后可复制 / 下载 / 发布预览</td></tr>
+        <tr><td>质检只有提示项</td><td>放行，提示项在 N18 图列表高亮，可改提示词重生；进入 N19 后可复制 / 下载</td></tr>
         <tr><td>生图失败</td><td>单张自动重试 1 次；仍失败标「生成失败」，在 N18 重新生成，不阻断其他图</td></tr>
         <tr><td>单图重生失败</td><td>保留该图上一版结果并标提示，不阻断其他图与后续预览</td></tr>
         <tr><td>未选排版主题</td><td>默认「品牌简约」；切换主题只影响样式，不影响正文与质检结论</td></tr>
-        <tr><td>未授权直接复制到公众号编辑器</td><td>图片以占位块复制，需在公众号后台手动上传；已授权时图片自动替换为公众号素材链接</td></tr>
+        <tr><td>复制到公众号编辑器时图片无法带图</td><td>图片以占位块复制，用户在公众号后台手动上传；本流程不连接公众号、不上传素材，属预期行为</td></tr>
         <tr><td>复制到公众号编辑器失败</td><td>提示浏览器剪贴板受限，引导改用「打包下载」；已生成内容不受影响，可重试</td></tr>
         <tr><td>复制后粘贴样式丢失</td><td>提示微信编辑器兼容限制，引导改用「打包下载」后手动上传</td></tr>
         <tr><td>打包下载失败</td><td>保留正文 / 图片 / 提示词包的单件下载</td></tr>
-        <tr><td>公众号授权失败 / 过期</td><td>停留 N20，可重新扫码；未授权不进入编辑器；已有有效授权时直接复用，新任务也不重复扫码</td></tr>
-        <tr><td>切换公众号账号</td><td>需对新账号重新扫码授权，原账号凭证保留，切回时可继续复用</td></tr>
-        <tr><td>草稿图片上传失败</td><td>草稿保留文字并标出缺图位置，可手动补图</td></tr>
-        <tr><td>定时时间早于当前 10 分钟或为空</td><td>拒绝设置定时并提示改期，草稿仍保留，可改为立即发布</td></tr>
-        <tr><td>定时发布失败</td><td>公众号侧定时失败 → N22 自动回填「定时失败」并保留草稿，可手动发布或重新定时</td></tr>
-        <tr><td>定时任务未到点但用户已手动发布</td><td>公众号侧取消该定时，N22 回填「已发布」，避免重复群发</td></tr>
-        <tr><td>发布状态读取失败</td><td>N22 标「待回填」并稍后重试，不阻断；状态由系统读取，不要求用户手填</td></tr>
-        <tr><td>用户未在公众号发布</td><td>立即发布未点 → 状态记「草稿已创建」；定时未到点 → 记「定时待发布」，到点后自动回查更新；两种情况内容都不入历史文章库</td></tr>
+        <tr><td>分发文案未生成或与正文不一致</td><td>用正文标题与摘要兜底生成；价格 / 时间以正文与需求单为准，不承诺未确认的活动力度</td></tr>
       </tbody>
     </table>
 
-    <blockquote>待确认事项：① 唯一判断节点（N15 是否通过）与「0 张跳过 N12 / N13」的连线条件在编辑器中的承载方式，11 类节点无独立分支节点；② 公众号连接器的授权有效期与按账号长期复用的凭证存储方式；③ 草稿创建后能否稳定唤起公众号推文创作界面；④ 品牌素材库的建库方式（平台知识库能否检索图片资产并展示缩略图）、授权审核与维护责任方；⑤ 发布状态自动回填的触发方式（公众号事件推送或定时回查）与回填延迟；⑥ 公众号自身定时发布的状态可读取范围与失败判定口径；⑦ 微信公众号编辑器对剪贴板富文本的兼容范围（哪些样式会被丢弃、图片能否外链）；⑧ 排版主题由设计侧维护主题包，还是前端内置 4 套固定样式。</blockquote>
+    <blockquote>待确认事项：① 唯一判断节点（N15 是否通过）与「0 张跳过 N12 / N13」的连线条件在编辑器中的承载方式，11 类节点无独立分支节点；② 品牌素材库的建库方式（平台知识库能否检索图片资产并展示缩略图）、授权审核与维护责任方；③ 微信公众号编辑器对剪贴板富文本的兼容范围（哪些样式会被丢弃、图片能否外链）；④ 排版主题由设计侧维护主题包，还是前端内置 4 套固定样式。</blockquote>
 
   </main>
 </div>
 
 <script>
-/* ===== 可拖拽画布 · 品牌内容策划与生成助手（22 节点） ===== */
+/* ===== 可拖拽画布 · 品牌内容策划与生成助手（19 节点） ===== */
 const NS='http://www.w3.org/2000/svg';
 const W=1740,H=1680;
 const CARD_W=280,CARD_H=230,PAD_X=40,PAD_Y=90,GAP_X=60,GAP_Y=90;
@@ -1060,12 +992,12 @@ const NODES=[
    fe:'只读展示：逐图拆解卡、色板、风险标签'},
   {id:'N04',tag:'智能体',title:'需求访谈师·信息缺口',owner:'需求访谈',cls:'agent',
    inp:'需求摘要、读图结果（如有）',
-   doo:'核对9项发布参数；只对缺口出题；生成问答卡',
+   doo:'核对9项需求参数；只对缺口出题；生成问答卡',
    out:'问答卡（字段/题型/选项/必填/默认值）',
    fe:'无独立页面：问答卡直接渲染到 N05 表单'},
-  {id:'N05',tag:'用户输入',title:'需求补全与发布参数确认',owner:'用户 · 操作①',cls:'input',
+  {id:'N05',tag:'用户输入',title:'需求补全与参数确认',owner:'用户 · 操作①',cls:'input',
    inp:'问答卡配置、缺口清单',
-   doo:'填写口吻、素材、人群、字数、配图、结尾、发布时间；补传素材',
+   doo:'填写口吻、素材、人群、字数、配图、结尾、计划发布时间；补传素材',
    out:'完整需求单',
    fe:'用户操作：填表、上传、提交'},
   {id:'N06',tag:'知识检索',title:'知识检索·品牌资料与历史文章',owner:'品牌内容库',cls:'kb',
@@ -1088,15 +1020,15 @@ const NODES=[
    doo:'出3个不同角度标题；提炼核心与看点；给大纲与图文构成建议',
    out:'主推标题+2备选、核心、看点、大纲、图文建议',
    fe:'只读展示：标题卡、大纲树'},
-  {id:'N10',tag:'用户输入',title:'大纲与出图规划确认',owner:'用户 · 操作②',cls:'input',
-   inp:'标题备选、大纲、图文构成建议、可用素材',
-   doo:'在表单确认标题与大纲；填写出图张数、比例、位置；0张则跳过视觉方案与提示词',
-   out:'已确认大纲、出图规划（张数/比例/位置）',
-   fe:'用户操作：确认标题、填张数与比例、提交'},
+  {id:'N10',tag:'用户输入',title:'确认出图张数',owner:'用户 · 操作②',cls:'input',
+   inp:'标题与大纲（只读）、出图规划（张数/比例/位置）',
+   doo:'只调并确认出图张数（0–9）；标题与大纲直接采用 N09 首推',
+   out:'确认张数、出图规划（张数/比例/位置）',
+   fe:'用户操作：确认张数（唯一输入项）'},
   {id:'N11',tag:'智能体',title:'文章撰稿人',owner:'长文撰写技能',cls:'agent',
    inp:'已确认大纲、标题、研究结论、素材清单、口吻、字数',
-   doo:'按大纲写公众号正文；插入图位与表情位；生成钩子/摘要/CTA',
-   out:'文章正文（含图位/表情位）、钩子、摘要、CTA',
+   doo:'按大纲写公众号正文；插入图位与表情位；生成钩子/摘要/CTA；写朋友圈 / 私发分发文案',
+   out:'文章正文（含图位/表情位）、钩子、摘要、CTA、分发文案（朋友圈/私发）',
    fe:'只读展示：文稿预览、图位标记、字数'},
   {id:'N12',tag:'智能体',title:'视觉方案师',owner:'视觉方案技能',cls:'agent',
    inp:'出图规划、正文与图位、读图结果、可用素材',
@@ -1131,28 +1063,13 @@ const NODES=[
    out:'选定成品图与提示词、重生与删除记录',
    fe:'用户操作：看大图、改提示词重生、删除、确认'},
   {id:'N19',tag:'输出',title:'手机推文预览与导出',owner:'用户 · 操作⑤',cls:'output',
-   inp:'文稿（含图位 / 表情位）、成品图、排版主题、提示项',
-   doo:'手机推文预览；切排版主题；复制 / 打包下载 / 发布预览',
-   out:'选定主题、复制内容、下载包、发布预览请求',
-   fe:'用户操作：看预览、换主题、复制、下载、发布预览'},
-  {id:'N20',tag:'工具',title:'公众号发布授权',owner:'公众号连接器',cls:'tool',
-   inp:'发布预览请求、公众号账号',
-   doo:'OAuth 授权；校验草稿箱与素材权限；一次授权长期复用',
-   out:'授权凭证、账号、有效期',
-   fe:'扫码授权（由发布预览触发）'},
-  {id:'N21',tag:'工具',title:'唤起公众号编辑器',owner:'公众号草稿能力',cls:'tool',
-   inp:'授权凭证、文稿、成品图、品牌素材、排版主题、发布时间',
-   doo:'按主题排版；按图位/表情位替换；创建草稿；写入定时参数；唤起编辑器',
-   out:'草稿ID、编辑器链接、跳转状态、定时设置结果',
-   fe:'自动跳转；失败时给草稿链接'},
-  {id:'N22',tag:'人工确认',title:'确认发布',owner:'用户 · 操作⑥',cls:'human',
-   inp:'草稿链接、发布方式、公众号发布状态',
-   doo:'用户确认发布；读取公众号状态自动回填；仅已发布写历史库',
-   out:'发布状态、发布时间、定时信息、回填记录',
-   fe:'只读展示状态；操作：确认发布'}
+   inp:'文稿（含图位 / 表情位）、成品图、排版主题、分发文案、提示项',
+   doo:'手机推文预览；切排版主题；展示并复制分发文案；复制到公众号编辑器 / 打包下载',
+   out:'选定主题、复制内容、下载包（含分发文案）',
+   fe:'用户操作：看预览、换主题、复制分发文案、复制、下载'}
 ];
-/* 每行节点数：5 / 5 / 4 / 4 / 4 */
-const ROW_COUNTS=[5,5,4,4,4];
+/* 每行节点数：5 / 5 / 4 / 4 / 1 */
+const ROW_COUNTS=[5,5,4,4,1];
 (function layout(){
   let i=0;
   ROW_COUNTS.forEach((cnt,r)=>{
@@ -1166,7 +1083,7 @@ const ROW_COUNTS=[5,5,4,4,4];
 /* 起止符（圆圈，非天枢原生节点） */
 const TERMS=[
   {label:'开始',x:180,y:30},
-  {label:'结束',x:1540,y:1485}
+  {label:'结束',x:520,y:1485}
 ];
 const EDGES=[
   /* 开始 → N02 */
@@ -1185,8 +1102,6 @@ const EDGES=[
   {path:[[660,525],[720,525]]},
   {path:[[1000,525],[1060,525]]},
   {path:[[1340,525],[1400,525]]},
-  /* 大纲不满意：N10 → N09 重出 */
-  {path:[[1540,410],[1540,385],[1200,385],[1200,410]],label:'重出大纲',lx:1258,ly:377},
   /* 第 2 行末折返：N10 → N11 */
   {path:[[1540,640],[1540,694],[180,694],[180,730]]},
   /* 第 3 行：N11 → N14 */
@@ -1205,21 +1120,16 @@ const EDGES=[
   {path:[[40,1165],[15,1165],[15,845],[40,845]],label:'不通过 · 回 N11 修正',lx:26,ly:1010,tone:'neg'},
   /* 单图重生：N18 → N17 */
   {path:[[1200,1050],[1200,1025],[860,1025],[860,1050]],label:'改提示词 · 重新生成',lx:900,ly:1017},
-  /* 复制 / 打包下载：N19 → 结束（不创建草稿，绕过授权与编辑器） */
-  {path:[[180,1600],[180,1640],[1540,1640],[1540,1513]],label:'复制 / 打包下载（不创建草稿）',lx:820,ly:1630},
   /* 第 4 行末折返：N18 → N19 */
   {path:[[1200,1280],[1200,1320],[180,1320],[180,1370]]},
-  /* 第 5 行：N19 → N20 → N21 → N22 → 结束 */
-  {path:[[320,1485],[380,1485]],label:'发布预览',lx:326,ly:1473},
-  {path:[[660,1485],[720,1485]]},
-  {path:[[1000,1485],[1060,1485]]},
-  {path:[[1340,1485],[1512,1485]]}
+  /* 第 5 行：N19 → 结束（复制到公众号编辑器 / 打包下载两个出口） */
+  {path:[[320,1485],[492,1485]],label:'复制 / 打包下载',lx:406,ly:1473}
 ];
 const LEGEND=[
   {cls:'agent',label:'智能体'},
-  {cls:'input',label:'用户输入'},{cls:'human',label:'人工确认'},
+  {cls:'input',label:'用户输入'},
   {cls:'kb',label:'知识检索 / 素材库'},
-  {cls:'tool',label:'工具 / 连接器'},{cls:'output',label:'输出'},
+  {cls:'tool',label:'工具 / 迭代'},{cls:'output',label:'输出'},
   {cls:'decision',label:'判断（条件分支）'},{cls:'term',label:'开始/结束'}
 ];
 const $=id=>document.getElementById(id);
@@ -1245,7 +1155,7 @@ function build(){
     if(n.dia){
       el.className='node decision';
       el.innerHTML=`<svg class="dshape" viewBox="0 0 280 230" preserveAspectRatio="none">`
-        +`<polygon points="140,4 276,115 140,226 4,115" fill="#f0e9fc" stroke="#dccaf7" stroke-width="2"/></svg>`
+        +`<polygon points="140,4 276,115 140,226 4,115" fill="#f9e8e1" stroke="#edc4b8" stroke-width="2"/></svg>`
         +`<div class="dtext">`
         +`<div class="num">${n.id} · ${esc(n.tag)}</div>`
         +`<div class="title">${esc(n.title)}</div>`
