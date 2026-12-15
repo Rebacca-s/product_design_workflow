@@ -781,6 +781,15 @@ E. 暂不修改，仅记录问题
 
 ## 评审完成后
 
+### 原型 5 维检查与红队压测（v4.3 新增，模式 A / B 均适用）
+
+1. **原型 5 维检查**（当需求存在原型版本时必查）：
+   - 先运行 `node tools/proto/check.mjs <平台名> --version <Vn>`，直接引用报告中的 C1–C12 结果，重点复核 5 维：**交互闭环、操作路径闭环、状态流转、示例数据（三场景 + 真实感）、无解释文字（及场景最终结果）**。
+   - 结合 `.claude/skills/design-critique/SKILL.md` 对自检产出的页面截图做可用性、信息层级与一致性走查。
+2. **PRD 红队与风险预演**（末尾追加）：
+   - 调用 `.claude/skills/strategy-red-team/SKILL.md` 识别决定成败的关键假设并给出最低成本验证方式。
+   - 调用 `.claude/skills/pre-mortem/SKILL.md` 做上线失败倒推（区分真风险 Tigers / 伪风险 Paper Tigers / 未说出口的隐患 Elephants）。
+
 ### 工作流完成总览
 
 ```markdown

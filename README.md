@@ -200,6 +200,21 @@ Master Agent 会自动识别意图并路由到对应的 Agent 和 Skill。
 | 评审不经过 Review Agent | 检查/审核必须经过 prd-review |
 | 因无 Skill 名就跳过 | 路由自动完成，不依赖用户显式输入 |
 
+## 原型中心与版本化工具链（v4.3 新增）
+
+- **唯一入口**：直接用浏览器双击 `outputs/原型中心.html`（离线可用，无需起服务），支持按平台切换版本、查看组件级差异、高亮本版变更、左右对比、切换三套数据场景（首次使用 / 日常 / 使用一年后）与角色、查看对应需求文档和平台覆盖清单。
+- **常用命令**（详见 `tools/proto/README.md`）：
+  ```bash
+  cd tools/proto && npm install
+  node tools/proto/hub.mjs init-platform 天枢知行平台
+  node tools/proto/hub.mjs new-version 天枢知行平台 "海报助手" --kind 场景需求 --req outputs/海报助手
+  node tools/proto/hub.mjs fork 天枢知行平台 page.worker-list
+  node tools/proto/hub.mjs diff 天枢知行平台 V0 V1
+  node tools/proto/hub.mjs freeze 天枢知行平台 V0
+  node tools/proto/hub.mjs build
+  node tools/proto/check.mjs 天枢知行平台
+  ```
+
 ## 未来可扩展
 
 - 更多 Domain Agent

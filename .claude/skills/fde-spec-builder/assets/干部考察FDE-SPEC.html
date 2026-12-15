@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>干部考察文件整理数字员工 · FDE-SPEC 需求样本</title>
+<style>
+  :root{
+    --ink:#1a2233; --ink-2:#4a5568; --ink-3:#8894a8;
+    --line:#e3e8f0; --line-2:#eef2f8;
+    --bg:#f5f7fb; --paper:#ffffff; --soft:#f8fafd;
+    --brand:#2f6bff; --brand-soft:#eaf1ff; --brand-deep:#1e4fd8;
+    --amber:#e8912d; --amber-soft:#fff3e3;
+    --green:#1f9d6b; --green-soft:#e7f7ef;
+    --red:#d94a4a; --red-soft:#fdecec;
+    --purple:#7a5cf0; --purple-soft:#f0ecff;
+    --teal:#178f9c; --teal-soft:#e4f5f7;
+    --radius:14px; --radius-s:9px;
+    --shadow:0 1px 2px rgba(20,32,60,.04),0 8px 28px rgba(20,32,60,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.7;
+    -webkit-font-smoothing:antialiased; font-size:15px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:58px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.2px}
+  .logo .mark{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:13px}
+  .topnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topnav a{font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:7px;white-space:nowrap}
+  .topnav a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+  .edit-switch{display:flex;align-items:center;gap:7px;margin-left:6px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+  .edit-switch:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .edit-switch.on{background:var(--green-soft);border-color:#9ad9ba;color:var(--green)}
+  .edit-switch .sw{width:26px;height:15px;border-radius:100px;background:var(--line);position:relative;transition:background .2s}
+  .edit-switch .sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .2s}
+  .edit-switch.on .sw{background:var(--green)}
+  .edit-switch.on .sw::after{transform:translateX(11px)}
+  body.editing [contenteditable="true"]{outline:1px dashed var(--brand);outline-offset:2px;border-radius:3px;cursor:text;transition:background .15s}
+  body.editing [contenteditable="true"]:hover{background:var(--brand-soft)}
+  .edit-hint{display:none;position:sticky;top:58px;z-index:40;background:var(--green-soft);border-bottom:1px solid #bfe6d3;color:var(--green);text-align:center;font-size:12px;padding:7px}
+  body.editing .edit-hint{display:block}
+  .save-status{font-size:11px;color:var(--ink-3);margin-left:4px;min-width:52px}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(135deg,#1b2a4a 0%,#243b6b 55%,#2f6bff 140%);color:#fff;padding:52px 0 46px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
+  .hero::before{content:"";position:absolute;right:20px;top:120px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
+  .hero .wrap{position:relative;z-index:1}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;opacity:.85;border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:100px}
+  .hero h1{font-size:34px;line-height:1.3;margin:18px 0 10px;font-weight:700;letter-spacing:.5px}
+  .hero p.sub{font-size:15px;opacity:.9;max-width:760px}
+  .hero .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;opacity:.9}
+  .hero .meta b{display:block;font-size:13px;opacity:.65;font-weight:400;margin-bottom:2px}
+  .hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:100px;font-size:12px}
+
+  /* ---------- section ---------- */
+  section{padding:44px 0 6px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+  .sec-no{flex:none;width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:3px}
+  .sec-head h2{font-size:23px;letter-spacing:.3px}
+  .sec-head .desc{font-size:13px;color:var(--ink-3);margin-top:3px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:18px}
+  .card h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .card h3 .dot{width:8px;height:8px;border-radius:3px;background:var(--brand);flex:none}
+  .muted{color:var(--ink-2)}
+  .tiny{font-size:12.5px;color:var(--ink-3)}
+
+  /* intent strip */
+  .intent{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .intent>div{padding:20px 22px;border-right:1px solid var(--line-2)}
+  .intent>div:last-child{border-right:none}
+  .intent .lab{font-size:12px;letter-spacing:1px;color:var(--ink-3);text-transform:uppercase;margin-bottom:8px}
+  .intent .val{font-size:14.5px;font-weight:600;line-height:1.6}
+  .intent .val.blue{color:var(--brand-deep)} .intent .val.green{color:var(--green)} .intent .val.red{color:var(--red)}
+  @media(max-width:820px){.intent{grid-template-columns:1fr}.intent>div{border-right:none;border-bottom:1px solid var(--line-2)}}
+
+  /* pain grid */
+  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .pain{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-s);padding:18px 20px;position:relative;padding-left:52px}
+  .pain .n{position:absolute;left:18px;top:18px;width:24px;height:24px;border-radius:7px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .pain h4{font-size:14.5px;margin-bottom:6px}
+  .pain p{font-size:13px;color:var(--ink-2)}
+  .pain .tag{display:inline-block;margin-top:10px;font-size:11.5px;background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:6px;color:var(--ink-2)}
+  @media(max-width:820px){.pain-grid{grid-template-columns:1fr}}
+
+  /* FDE scene diagram */
+  .fde-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+  .fde-phase{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-s);padding:16px;position:relative}
+  .fde-phase .ph{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .fde-phase .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;color:#fff}
+  .fde-phase.a .pill{background:var(--amber)} .fde-phase.b .pill{background:var(--purple)}
+  .fde-phase.c .pill{background:var(--brand)} .fde-phase.d .pill{background:var(--teal)}
+  .fde-phase .wk{font-size:11.5px;color:var(--ink-3)}
+  .fde-phase h5{font-size:14px;margin-bottom:8px}
+  .fde-phase ul{list-style:none;font-size:12.5px;color:var(--ink-2)}
+  .fde-phase li{padding:4px 0 4px 15px;position:relative;border-top:1px dashed var(--line-2)}
+  .fde-phase li::before{content:"";position:absolute;left:1px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+  .fde-phase .out{margin-top:10px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:8px}
+  .fde-phase .out b{color:var(--ink);font-weight:600}
+  .fde-flow .arrow{position:absolute;top:42%;font-size:18px;color:var(--ink-3);transform:translateX(-50%)}
+  @media(max-width:980px){.fde-flow{grid-template-columns:repeat(2,1fr)}.fde-flow .arrow{display:none}}
+
+  .maturity{margin-top:20px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-s);padding:16px 20px}
+  .maturity .bar{height:8px;border-radius:100px;background:linear-gradient(90deg,var(--amber),var(--purple),var(--brand),var(--teal));margin:12px 0 8px}
+  .maturity .labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3)}
+
+  /* mockup browser */
+  .mockup{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+  .mockup-bar{height:38px;background:#f0f3f9;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
+  .mockup-bar i{width:10px;height:10px;border-radius:50%;display:block}
+  .dot-r{background:#ff6b6b}.dot-y{background:#ffc043}.dot-g{background:#3ec27e}
+  .mockup-bar span{margin-left:10px;font-size:11.5px;color:var(--ink-3)}
+  .app{display:grid;grid-template-columns:186px 1fr 232px;height:520px}
+  @media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.app .side,.app .artifacts{display:none}}
+  .side{background:#f7f9fd;border-right:1px solid var(--line);padding:14px 0;font-size:12px}
+  .side .brand{display:flex;align-items:center;gap:8px;padding:0 16px 14px;font-weight:700;font-size:13px;border-bottom:1px solid var(--line-2);margin-bottom:8px}
+  .side .brand .m{width:22px;height:22px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:11px}
+  .side .grp{padding:8px 16px 4px;color:var(--ink-3);font-size:10.5px;letter-spacing:.5px}
+  .side .item{padding:7px 16px;display:flex;align-items:center;gap:8px;color:var(--ink-2)}
+  .side .item.on{background:#e8efff;color:var(--brand-deep);border-radius:0 7px 7px 0;font-weight:600}
+  .side .item .ic{width:14px;height:14px;border-radius:4px;background:var(--line);flex:none}
+  .side .item.on .ic{background:var(--brand)}
+  .chat{display:flex;flex-direction:column;background:#fff;min-width:0}
+  .chat-head{height:44px;border-bottom:1px solid var(--line-2);display:grid;place-items:center;font-size:13px;font-weight:600;position:relative}
+  .chat-head .x{position:absolute;left:14px;color:var(--ink-3)}
+  .chat-body{flex:1;overflow:auto;padding:18px 20px;font-size:12.5px}
+  .day{text-align:center;color:var(--ink-3);font-size:11px;margin-bottom:14px}
+  .bubble{max-width:88%;border-radius:10px;padding:11px 14px;margin-bottom:12px;line-height:1.65}
+  .bubble.user{background:var(--brand);color:#fff;margin-left:auto}
+  .bubble.ai{background:#f4f7fc;border:1px solid var(--line-2)}
+  .bubble.ai b{color:var(--brand-deep)}
+  .fileline{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin-top:6px;font-size:11.5px}
+  .fileline .fi{width:18px;height:18px;border-radius:4px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:9px;flex:none;font-weight:700}
+  .fileline .ok{margin-left:auto;color:var(--green);font-size:11px}
+  .chat-input{border-top:1px solid var(--line-2);padding:10px 14px}
+  .chat-input .box{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink-3);font-size:12px;display:flex;align-items:center}
+  .chat-input .tools{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--ink-2);flex-wrap:wrap}
+  .chat-input .tools span{display:flex;align-items:center;gap:4px}
+  .chat-input .tools .p{width:12px;height:12px;border-radius:3px;background:var(--line-2)}
+  .artifacts{background:#f7f9fd;border-left:1px solid var(--line);padding:14px 12px;font-size:12px}
+  .artifacts h6{font-size:12.5px;display:flex;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line-2);margin-bottom:10px}
+  .art{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px;margin-bottom:7px}
+  .art .ic{width:20px;height:22px;border-radius:4px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:9px;font-weight:700;flex:none}
+  .art .t{font-size:11px;line-height:1.4}
+  .art .s{font-size:10px;color:var(--green);margin-top:2px}
+  .zip{margin-top:10px;background:var(--green-soft);border:1px solid #bfe6d3;border-radius:8px;padding:10px;font-size:11.5px;color:var(--green)}
+  .zip b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+
+  /* boundary table */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{background:var(--soft);color:var(--ink-2);font-weight:600;font-size:12px;letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  td .b{font-weight:600;color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:100px;font-weight:600;white-space:nowrap}
+  .b-blue{background:var(--brand-soft);color:var(--brand-deep)}
+  .b-green{background:var(--green-soft);color:var(--green)}
+  .b-red{background:var(--red-soft);color:var(--red)}
+  .b-amber{background:var(--amber-soft);color:var(--amber)}
+  .b-purple{background:var(--purple-soft);color:var(--purple)}
+  .b-gray{background:var(--bg);color:var(--ink-2)}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.two-col{grid-template-columns:1fr}}
+  .go-box{border-radius:var(--radius-s);padding:18px 20px;border:1px solid var(--line)}
+  .go-box.do{background:var(--green-soft);border-color:#c9e9d9}
+  .go-box.dont{background:var(--red-soft);border-color:#f4d2d2}
+  .go-box h4{font-size:14px;margin-bottom:10px}
+  .go-box.do h4{color:var(--green)} .go-box.dont h4{color:var(--red)}
+  .go-box ul{list-style:none;font-size:12.5px;color:var(--ink-2)}
+  .go-box li{padding:5px 0 5px 18px;position:relative;border-top:1px solid rgba(255,255,255,.7)}
+  .go-box li:first-child{border-top:none}
+  .go-box li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%}
+  .go-box.do li::before{background:var(--green)} .go-box.dont li::before{background:var(--red)}
+
+  /* doc list */
+  .docs{display:flex;flex-direction:column;gap:8px}
+  .doc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 14px;background:#fff}
+  .doc .no{width:26px;height:26px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+  .doc .no.sum{background:var(--amber-soft);color:var(--amber)}
+  .doc .info{flex:1;min-width:0}
+  .doc .info .t{font-size:13.5px;font-weight:600}
+  .doc .info .s{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .doc .kind{font-size:11px;padding:3px 9px;border-radius:100px;background:var(--bg);color:var(--ink-2)}
+
+  /* acceptance */
+  .criteria{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .crit{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 16px}
+  .crit .id{font-size:11px;color:var(--brand);font-weight:700;letter-spacing:.5px}
+  .crit p{font-size:12.5px;color:var(--ink-2);margin-top:5px}
+  .crit .m{font-size:11.5px;color:var(--green);margin-top:7px;font-weight:600}
+  @media(max-width:820px){.criteria{grid-template-columns:1fr}}
+
+  .note{background:var(--amber-soft);border-left:3px solid var(--amber);padding:12px 16px;border-radius:0 8px 8px 0;font-size:12.5px;color:#7a5518;margin-top:14px}
+
+  /* prompt cards */
+  .prompt-group{margin-bottom:22px}
+  .prompt-group>.gtitle{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .prompt-group>.gtitle .badge-sys{background:var(--brand-soft);color:var(--brand-deep);font-size:10.5px;padding:2px 8px;border-radius:100px}
+  .prompt-group>.gtitle .badge-usr{background:var(--purple-soft);color:var(--purple);font-size:10.5px;padding:2px 8px;border-radius:100px}
+  .prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .prompt-card{position:relative;display:flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 26px 12px 12px;cursor:pointer;transition:border-color .15s,transform .15s;box-shadow:var(--shadow)}
+  .prompt-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .prompt-card .md-ico{flex:none;width:30px;height:36px;background:var(--soft);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+  .prompt-card .md-ico::after{content:"MD";font-size:9px;font-weight:700;color:var(--brand);letter-spacing:.3px}
+  .prompt-card .md-ico .fold{position:absolute;top:0;right:0;border-width:0 6px 6px 0;border-style:solid;border-color:transparent var(--line) transparent transparent}
+  .prompt-card .pi{min-width:0;flex:1}
+  .prompt-card .pi .t{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prompt-card .pi .s{font-size:10.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prompt-card .stage-tag{margin-left:auto;font-size:9px;color:var(--ink-3);flex:none}
+  .prompt-card .card-dl{position:absolute;top:7px;right:7px;width:16px;height:16px;border:1px solid var(--line);background:#fff;border-radius:4px;color:var(--ink-3);font:inherit;font-size:10px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .prompt-card .card-dl:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+  .prompt-modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(16,24,42,.82);padding:40px;overflow:auto}
+  .prompt-modal.on{display:flex;align-items:flex-start;justify-content:center}
+  .prompt-modal .sheet{background:#fff;border-radius:14px;width:min(94vw,860px);box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:hidden}
+  .prompt-modal .head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);gap:12px}
+  .prompt-modal .head b{font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prompt-modal .head .btns{display:flex;gap:7px;flex:none}
+  .prompt-modal .head button{font:inherit;font-size:12px;padding:6px 13px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .prompt-modal .head button:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .prompt-modal .head button.act{background:var(--brand);border-color:var(--brand);color:#fff}
+  .prompt-modal .body{padding:20px 24px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+  .prompt-modal .editor{display:none;width:100%;min-height:420px;box-sizing:border-box;border:none;border-top:1px solid var(--line);padding:20px 24px;font-family:Consolas,Monaco,monospace;font-size:12.5px;line-height:1.7;color:var(--ink);resize:vertical;outline:none}
+  .prompt-modal .body h1,.prompt-modal .body h2,.prompt-modal .body h3{color:var(--ink);margin:14px 0 8px}
+  .prompt-modal .body h1{font-size:17px}.prompt-modal .body h2{font-size:15px}.prompt-modal .body h3{font-size:13.5px}
+  .prompt-modal .body p{margin:8px 0}
+  .prompt-modal .body ul,.prompt-modal .body ol{margin:8px 0 8px 22px}
+  .prompt-modal .body li{margin:4px 0}
+  .prompt-modal .body code{background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-family:Consolas,Monaco,monospace;font-size:12px;color:var(--brand-deep)}
+  .prompt-modal .body pre{background:#1e293b;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow:auto;margin:10px 0}
+  .prompt-modal .body pre code{background:none;border:none;color:inherit;padding:0}
+  .prompt-modal .body strong{color:var(--ink);font-weight:600}
+  .prompt-modal .body blockquote{border-left:3px solid var(--brand);background:var(--brand-soft);padding:8px 14px;margin:10px 0;color:var(--brand-deep)}
+
+  /* IO table */
+  .io-table-wrap{overflow-x:auto}
+  .io-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px}
+  .io-table th,.io-table td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .io-table thead th{background:var(--ink);color:#fff;font-weight:600;font-size:11.5px;letter-spacing:.3px}
+  .io-table thead th.split{background:#2c3a56}
+  .io-table td.node{background:var(--soft);font-weight:600;white-space:nowrap;color:var(--ink)}
+  .io-table tr.sec-row td{background:var(--brand-soft);color:var(--brand-deep);font-weight:600;font-size:12px}
+  .type-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:5px;font-family:Consolas,monospace;white-space:nowrap}
+  .t-str{background:#eaf1ff;color:#1e4fd8}.t-file{background:#e7f7ef;color:#166b49}.t-arr{background:#fff3e3;color:#b56d16}.t-json{background:#f0ecff;color:#5b3fc7}.t-bool{background:#fdecec;color:#a33}.t-num{background:#e4f5f7;color:#12636e}
+  .io-note{font-size:11px;color:var(--ink-3);margin-top:4px}
+  .biz-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--soft);padding:10px}
+  .biz-wrap svg{display:block;width:100%;height:auto;min-width:0}
+  .biz-tools{position:absolute;top:10px;right:12px;display:flex;gap:6px;z-index:2}
+  .biz-tools button{font:inherit;font-size:11.5px;padding:4px 10px;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:7px;cursor:pointer;box-shadow:0 1px 3px rgba(20,32,60,.06)}
+  .biz-tools button:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .biz-wrap.fit svg{width:100%;height:auto}
+  .biz-wrap.native svg{width:1000px;max-width:none;height:auto}
+  .lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(16,24,42,.82);padding:36px;overflow:auto}
+  .lightbox.on{display:flex;align-items:flex-start;justify-content:center}
+  .lightbox .sheet{background:#fff;border-radius:14px;padding:16px;min-width:min(96vw,1180px);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+  .lightbox .sheet svg{width:100%;height:auto;display:block}
+  .lightbox .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:14px}
+  .lightbox .bar b{font-size:14px}
+  .lightbox .bar button{font:inherit;font-size:12px;padding:6px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+  .biz-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--ink-2)}
+  .biz-legend span{display:flex;align-items:center;gap:6px}
+  .biz-legend i{width:12px;height:12px;border-radius:3px;display:block;border:1px solid}
+  .trace-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .trace-table th,.trace-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .trace-table th{background:var(--brand-soft);color:var(--brand-deep);font-weight:600}
+  .trace-table td .st-ok{color:#1f9d6b;font-weight:600}
+  .footer{text-align:center;color:var(--ink-3);font-size:12px;padding:40px 0 50px;border-top:1px solid var(--line);margin-top:44px}
+  /* ===== 打印保真：PDF 忠实还原浏览器桌面视图，仅打印时生效 ===== */
+  @page{size:A3 portrait;margin:8mm}
+  @media print{
+    html,body{width:auto!important;background:#fff!important}
+    .footer{display:none!important}
+    *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    .wrap{max-width:1180px!important}
+    /* 覆盖全部窄屏断点，强制桌面栅格（打印视口约 1060px） */
+    .intent{grid-template-columns:repeat(3,1fr)!important}
+    .intent>div{border-bottom:none!important}
+    .intent>div:not(:last-child){border-right:1px solid var(--line)!important}
+    .pain-grid{grid-template-columns:repeat(2,1fr)!important}
+    .fde-flow{grid-template-columns:repeat(4,1fr)!important}
+    .fde-flow .arrow{display:block!important}
+    .app{grid-template-columns:186px 1fr 232px!important;min-height:540px!important}
+    .app .side,.app .artifacts{display:block!important}
+    .two-col,.criteria{grid-template-columns:repeat(2,1fr)!important}
+    .doc .info{flex:1 1 0!important}
+    .chat-body{overflow:visible!important}
+    .biz-wrap.native svg{width:100%!important;max-width:100%!important}
+    /* 仅整体原型防裂，其余连续流动，避免页底大片留白 */
+    .fde-flow,.app,.biz-wrap{break-inside:avoid}
+    h1,h2,h3,h4,.sec-h,.hero{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo"><span class="mark">F</span> 干部考察文件整理数字员工 · FDE-SPEC</div>
+    <nav class="topnav">
+      <a href="#intent">意图</a>
+      <a href="#pain">痛点</a>
+      <a href="#scene">FDE场景</a>
+      <a href="#ui">页面效果</a>
+      <a href="#boundary">边界管理</a>
+      <a href="#accept">验收判据</a>
+      <a href="#prompt">提示词</a>
+      <a href="#io">输入输出</a>
+      <a href="#trace">需求追溯</a>
+    </nav>
+    <button class="edit-switch" id="editSwitch" type="button" onclick="toggleEdit()">
+      <span class="sw"></span><span id="editLabel">开启编辑</span><span class="save-status" id="saveStatus"></span>
+    </button>
+  </div>
+</div>
+<div class="edit-hint">编辑模式已开启 · 点击任意文字即可修改，内容自动保存到本地浏览器 · 再次点击「关闭编辑」恢复只读预览</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">FDE Living Contract · 需求样本 v1.0</span>
+    <h1>干部考察文件整理数字员工</h1>
+    <p class="sub">一个部署在组织部门现场的 AI 数字员工：接收杂乱的谈话记录、录音、表格，自动识别内容、匹配模板、填好信息，输出 5 份标准考察文件，并按干部打包下载。<br><b style="color:#fff;font-weight:600">它替你做完这四件事：认文件 → 套模板 → 填信息 → 打整包，HR 不用再逐份手工整理。</b></p>
+    <div class="meta">
+      <div><b>交付形态</b>对话式智能体（天覆知行平台）</div>
+      <div><b>成果文件</b>4 份过程文件 + 1 份总结文件</div>
+      <div><b>识别机制</b>文件名关键词 + 正文语义双重</div>
+      <div><b>编写日期</b>2026-12-09</div>
+    </div>
+    <div class="chips">
+      <span class="chip">意图 + 判据 + 边界</span>
+      <span class="chip">活契约 · 逐步收敛</span>
+      <span class="chip">评估集驱动</span>
+      <span class="chip">最小闭环优先</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 意图 -->
+  <section id="intent">
+    <div class="sec-head">
+      <div class="sec-no">0</div>
+      <div><h2>意图定义</h2><div class="desc">SPEC 的最小结构：意图 + 判据 + 边界。三栏锁定，后续所有实现以它为取舍标准。</div></div>
+    </div>
+    <div class="intent">
+      <div>
+        <div class="lab">意图 Intent</div>
+        <div class="val blue">白名单用户批量上传干部考察原始记录（录音 / doc / xls / pdf / png），系统自动解析姓名工号与考察日期、识别文件类型、匹配模板并填入，产出 5 份标准成果文件，支持在线预览；每名干部的成果按「干部名称+考察日期.zip」单独打包下载。</div>
+      </div>
+      <div>
+        <div class="lab">判据 Criteria</div>
+        <div class="val green">文件类型识别准确率 ≥ 95%；姓名工号解析成功率 ≥ 98%（文件名含规范命名时）；每张成果文件均可预览与下载；评估集覆盖 5 类文件与多干部混传场景。</div>
+      </div>
+      <div>
+        <div class="lab">边界 Boundary</div>
+        <div class="val red">仅白名单用户可用；本期不做对话指令改稿（二期）；不做人工复核流程外的自动归档；不承诺对无规范命名的文件 100% 解析成功。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 痛点 -->
+  <section id="pain">
+    <div class="sec-head">
+      <div class="sec-no">1</div>
+      <div><h2>痛点分析</h2><div class="desc">FDE 介入的前提：需求只有到现场才看得清，转译链越长，损耗越大。</div></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>现状：五跳转译链，每一跳都在丢信息</h3>
+      <p class="muted" style="font-size:13px">干部口述 → 组织部门整理 → 记录文档 → 人工汇总 → 套模板成稿。写文档的人不知道该问什么，套模板的人看不到现场，导致「能跑通但不好用」。</p>
+      <div class="pain-grid" style="margin-top:18px">
+        <div class="pain"><span class="n">1</span><h4>材料形态杂、归集难</h4><p>谈话记录可能来自录音、Word、Excel、PDF、截图，格式口径不一，人工逐一判断归属耗时且易错。</p><span class="tag">现场数据不可控</span></div>
+        <div class="pain"><span class="n">2</span><h4>文件与模板匹配靠人记</h4><p>4 份谈话记录对应 4 类模板（调研推荐 / 深入考察 / 延伸考察 / 与人选面谈），加上 1 份考察材料，人工对号入座易混淆。</p><span class="tag">转译链损耗</span></div>
+        <div class="pain"><span class="n">3</span><h4>姓名工号口径不统一</h4><p>同一干部在多个文件里出现不同写法，归档时无法可靠按「姓名+工号」归集，返工率高。</p><span class="tag">字段语义漂移</span></div>
+        <div class="pain"><span class="n">4</span><h4>成稿周期长、版本散</h4><p>填入模板后分散在各人电脑，预览、修改、打包下发环节割裂，缺少统一产物出口。</p><span class="tag">交付闭环缺失</span></div>
+      </div>
+      <div class="note">FDE 的价值锚点：把「识别—匹配—填入—预览—打包」这条链从五跳压到零跳——听懂现场材料的人（智能体），就是生成成果文件的人。</div>
+    </div>
+  </section>
+
+  <!-- FDE 场景图 -->
+  <section id="scene">
+    <div class="sec-head">
+      <div class="sec-no">2</div>
+      <div><h2>FDE 场景图</h2><div class="desc">活契约四阶段：规格严谨度从「轻量草案」逐步收敛到「锁死可验证」，而非开工即写死。</div></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>本项目四阶段交付路径</h3>
+      <div class="fde-flow">
+        <div class="fde-phase a">
+          <div class="ph"><span class="pill">发现</span><span class="wk">2–4 周</span></div>
+          <h5>把模糊诉求变成可验证问题</h5>
+          <ul>
+            <li>跟岗看干部考察实际流程</li>
+            <li>摸底 5 类真实材料样本</li>
+            <li>确认成功：产出可用 5 份文件</li>
+          </ul>
+          <div class="out"><b>产出</b>：问题定义 + 数据可行性结论</div>
+        </div>
+        <div class="fde-phase b">
+          <div class="ph"><span class="pill">锚定</span><span class="wk">范围冻结</span></div>
+          <h5>结果定义 + 不做什么</h5>
+          <ul>
+            <li>写清白名单权限边界</li>
+            <li>锁定 5 份标准文件清单</li>
+            <li>建立评估集与准确率阈值</li>
+          </ul>
+          <div class="out"><b>产出</b>：本 SPEC v1.0（意图+判据+边界）</div>
+        </div>
+        <div class="fde-phase c">
+          <div class="ph"><span class="pill">最小闭环</span><span class="wk">4–8 周</span></div>
+          <h5>单干部跑通端到端</h5>
+          <ul>
+            <li>上传→解析→匹配→填模板</li>
+            <li>在线预览 + 按干部单独打包下载（干部名称+考察日期.zip）</li>
+            <li>先用真实材料、不用假数据</li>
+          </ul>
+          <div class="out"><b>产出</b>：可演示的最小闭环 + 判据自测</div>
+        </div>
+        <div class="fde-phase d">
+          <div class="ph"><span class="pill">回流移交</span><span class="wk">持续</span></div>
+          <h5>现场学习沉淀为产品能力</h5>
+          <ul>
+            <li>失败案例回流评估集</li>
+            <li>重复模板固化为平台能力</li>
+            <li>移交白名单用户自主运维</li>
+          </ul>
+          <div class="out"><b>产出</b>：可复用模板资产 + 运营手册</div>
+        </div>
+      </div>
+      <div class="maturity">
+        <div class="tiny">规格严谨度随阶段演进</div>
+        <div class="bar"></div>
+        <div class="labels"><span>轻量 · 容许模糊</span><span>锚定 · 写清边界</span><span>锁死 · 可验证</span><span>沉淀 · 可回滚</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span>业务逻辑图：从上传到成果交付</h3>
+      <div class="biz-wrap fit" id="bizWrap">
+        <div class="biz-tools">
+          <button type="button" onclick="toggleFit()">自适应 / 原始尺寸</button>
+          <button type="button" onclick="openLightbox()">放大查看</button>
+        </div>
+        <svg viewBox="0 0 1000 920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="干部考察文件整理数字员工业务逻辑流程图">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#8894a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="arp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#d94fa0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+            <!-- column headers -->
+            <text x="90" y="26" font-size="11" fill="#8894a8">异常 / 降级分支</text>
+            <text x="640" y="26" font-size="11" fill="#8894a8">主处理链</text>
+            <text x="900" y="26" font-size="11" fill="#8894a8">二期</text>
+
+            <!-- row1 start -->
+            <rect x="640" y="40" width="120" height="36" rx="10" fill="#fff" stroke="#e3e8f0"/>
+            <text x="700" y="63" font-size="12.5" text-anchor="middle" fill="#1a2233">开始</text>
+            <line x1="700" y1="76" x2="700" y2="94" stroke="#8894a8" marker-end="url(#ar)"/>
+
+            <!-- row2 whitelist decision -->
+            <polygon points="700,96 772,122 700,148 628,122" fill="#fff3e3" stroke="#e8912d"/>
+            <text x="700" y="126" font-size="11.5" text-anchor="middle" fill="#7a5518">白名单校验</text>
+            <!-- reject -->
+            <line x1="628" y1="122" x2="150" y2="122" stroke="#d94a4a" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <text x="360" y="116" font-size="11" text-anchor="middle" fill="#d94a4a">否 · 拒绝</text>
+            <rect x="30" y="102" width="120" height="40" rx="9" fill="#fdecec" stroke="#d94a4a"/>
+            <text x="90" y="119" font-size="11" text-anchor="middle" fill="#a33">拒绝访问</text>
+            <text x="90" y="133" font-size="10" text-anchor="middle" fill="#a33">不展示入口</text>
+            <text x="162" y="120" font-size="9.5" fill="#a33">身份硬阻断 · 主动终止（不回流）</text>
+            <line x1="700" y1="148" x2="700" y2="166" stroke="#8894a8" marker-end="url(#ar)"/>
+            <text x="710" y="160" font-size="10.5" fill="#1f9d6b">是</text>
+
+            <!-- row3 upload -->
+            <rect x="620" y="168" width="160" height="40" rx="9" fill="#eaf1ff" stroke="#2f6bff"/>
+            <text x="700" y="185" font-size="11.5" text-anchor="middle" fill="#1e4fd8">批量上传文件</text>
+            <text x="700" y="199" font-size="10" text-anchor="middle" fill="#1e4fd8">mp3/doc/xls/pdf/png</text>
+            <line x1="700" y1="208" x2="700" y2="222" stroke="#8894a8" marker-end="url(#ar)"/>
+
+            <!-- row3b 文档类型过滤（入口第一关，白名单） -->
+            <polygon points="700,224 772,250 700,276 628,250" fill="#fff3e3" stroke="#e8912d"/>
+            <text x="700" y="254" font-size="11" text-anchor="middle" fill="#7a5518">文档类型符合？</text>
+            <!-- 符合：走主链 -->
+            <line x1="700" y1="276" x2="700" y2="296" stroke="#8894a8" marker-end="url(#ar)"/>
+            <text x="710" y="290" font-size="10.5" fill="#1f9d6b">是 · 白名单内</text>
+            <!-- 不符合：类型不符 → 红色异常框 → 汇入 pending_list -->
+            <line x1="628" y1="250" x2="180" y2="250" stroke="#d94a4a" marker-end="url(#ar)"/>
+            <text x="404" y="244" font-size="10.5" text-anchor="middle" fill="#d94a4a">否 · 类型不符（非 mp3/doc/xls/pdf/png）</text>
+            <rect x="30" y="230" width="150" height="40" rx="9" fill="#fdecec" stroke="#d94a4a"/>
+            <text x="105" y="247" font-size="10.5" text-anchor="middle" fill="#a33">即时提醒类型不支持</text>
+            <text x="105" y="261" font-size="10" text-anchor="middle" fill="#a33">跳过 · 入清单</text>
+            <!-- 汇入统一 pending_list（汇聚节点在 transform 内，视觉 y≈484） -->
+            <path d="M105 270 L185 270 L185 483" fill="none" stroke="#d94a4a" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+            <!-- 以下节点整体下移 70px，为类型过滤菱形让位 -->
+            <g transform="translate(0,70)">
+            <!-- row4 loop group -->
+            <rect x="590" y="228" width="350" height="96" rx="12" fill="#fff" stroke="#c9d6ef" stroke-dasharray="6 4"/>
+            <text x="605" y="246" font-size="10.5" fill="#8894a8">逐文件处理（循环）</text>
+            <rect x="602" y="256" width="104" height="54" rx="8" fill="#eaf1ff" stroke="#2f6bff"/>
+            <text x="654" y="276" font-size="11" text-anchor="middle" fill="#1e4fd8">解析姓名工号</text>
+            <text x="654" y="292" font-size="9.5" text-anchor="middle" fill="#4a5568">文件名解析</text>
+            <line x1="706" y1="283" x2="724" y2="283" stroke="#8894a8" marker-end="url(#ar)"/>
+            <rect x="726" y="256" width="104" height="54" rx="8" fill="#eaf1ff" stroke="#2f6bff"/>
+            <text x="778" y="276" font-size="11" text-anchor="middle" fill="#1e4fd8">解析文档类型</text>
+            <text x="778" y="292" font-size="9.5" text-anchor="middle" fill="#4a5568">文件名+语义</text>
+            <line x1="830" y1="283" x2="848" y2="283" stroke="#8894a8" marker-end="url(#ar)"/>
+            <rect x="850" y="256" width="78" height="54" rx="8" fill="#eaf1ff" stroke="#2f6bff"/>
+            <text x="889" y="276" font-size="11" text-anchor="middle" fill="#1e4fd8">匹配模板</text>
+            <text x="889" y="292" font-size="9.5" text-anchor="middle" fill="#4a5568">录音ASR</text>
+            <line x1="700" y1="324" x2="700" y2="342" stroke="#8894a8" marker-end="url(#ar)"/>
+
+            <!-- row5 identify decision -->
+            <polygon points="700,344 772,370 700,396 628,370" fill="#fff3e3" stroke="#e8912d"/>
+            <text x="700" y="374" font-size="11.5" text-anchor="middle" fill="#7a5518">识别成功？</text>
+            <line x1="628" y1="370" x2="150" y2="370" stroke="#d94a4a" marker-end="url(#ar)"/>
+            <text x="370" y="364" font-size="11" text-anchor="middle" fill="#d94a4a">否 · 失败/命名不规范</text>
+            <rect x="30" y="350" width="120" height="40" rx="9" fill="#fdecec" stroke="#d94a4a"/>
+            <text x="90" y="367" font-size="11" text-anchor="middle" fill="#a33">标记待确认</text>
+            <text x="90" y="381" font-size="10" text-anchor="middle" fill="#a33">入失败清单·跳过</text>
+            <line x1="700" y1="396" x2="700" y2="414" stroke="#8894a8" marker-end="url(#ar)"/>
+            <text x="710" y="408" font-size="10.5" fill="#1f9d6b">是</text>
+
+            <!-- row6 generate -->
+            <rect x="620" y="416" width="160" height="40" rx="9" fill="#e7f7ef" stroke="#1f9d6b"/>
+            <text x="700" y="433" font-size="11.5" text-anchor="middle" fill="#166b49">生成成果文件</text>
+            <text x="700" y="447" font-size="10" text-anchor="middle" fill="#166b49">4过程 + 1总结</text>
+
+            <!-- 异常闭环：统一汇聚节点 -->
+            <path d="M90 390 L90 412" fill="none" stroke="#d94a4a" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <rect x="20" y="414" width="180" height="46" rx="9" fill="#fdecec" stroke="#d94a4a"/>
+            <text x="110" y="433" font-size="11" text-anchor="middle" fill="#a33">pending_list 待确认清单</text>
+            <text x="110" y="448" font-size="10" text-anchor="middle" fill="#a33">统一汇聚 · 不静默丢弃</text>
+            <!-- 出口①：随成果产出返回，不阻断其余文件 -->
+            <path d="M200 437 L618 437" fill="none" stroke="#d94a4a" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <text x="410" y="430" font-size="10" text-anchor="middle" fill="#a33">随成果返回 · 不阻断其余文件</text>
+            <!-- 出口②：补件/裁定后回流重跑，回到「解析姓名工号」 -->
+            <path d="M110 460 L110 630 L574 630 L574 283 L600 283" fill="none" stroke="#d94a4a" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <text x="342" y="623" font-size="10.5" text-anchor="middle" fill="#a33">补件或裁定后重新归集 · 回流重跑</text>
+            <line x1="700" y1="456" x2="700" y2="474" stroke="#8894a8" marker-end="url(#ar)"/>
+
+            <!-- row7 multi decision -->
+            <polygon points="700,476 772,502 700,528 628,502" fill="#f0ecff" stroke="#7a5cf0"/>
+            <text x="700" y="506" font-size="11" text-anchor="middle" fill="#5b3fc7">多干部混传？</text>
+            <!-- 是：逐干部成包 -->
+            <line x1="772" y1="502" x2="856" y2="502" stroke="#7a5cf0" marker-end="url(#ar)"/>
+            <text x="814" y="496" font-size="10.5" text-anchor="middle" fill="#5b3fc7">是</text>
+            <rect x="858" y="482" width="128" height="40" rx="9" fill="#f0ecff" stroke="#7a5cf0"/>
+            <text x="922" y="499" font-size="10.5" text-anchor="middle" fill="#5b3fc7">逐干部各成一包</text>
+            <text x="922" y="513" font-size="10" text-anchor="middle" fill="#5b3fc7">名称+考察日期</text>
+            <!-- 否：单干部 -->
+            <line x1="628" y1="502" x2="544" y2="502" stroke="#7a5cf0" marker-end="url(#ar)"/>
+            <text x="586" y="496" font-size="10.5" text-anchor="middle" fill="#5b3fc7">否 · 单干部</text>
+            <rect x="416" y="482" width="128" height="40" rx="9" fill="#f0ecff" stroke="#7a5cf0"/>
+            <text x="480" y="499" font-size="10.5" text-anchor="middle" fill="#5b3fc7">单干部成一包</text>
+            <text x="480" y="513" font-size="10" text-anchor="middle" fill="#5b3fc7">名称+考察日期</text>
+            <line x1="700" y1="528" x2="700" y2="542" stroke="#8894a8" marker-end="url(#ar)"/>
+
+            <!-- row8 output -->
+            <rect x="620" y="548" width="160" height="40" rx="9" fill="#eaf1ff" stroke="#2f6bff"/>
+            <text x="700" y="565" font-size="11.5" text-anchor="middle" fill="#1e4fd8">在线预览 / 下载</text>
+            <text x="700" y="579" font-size="10" text-anchor="middle" fill="#1e4fd8">每人一包·干部名称+考察日期</text>
+            <!-- 两分支汇入输出节点 -->
+            <path d="M922 522 L922 560 L784 560" fill="none" stroke="#7a5cf0" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <path d="M480 522 L480 560 L616 560" fill="none" stroke="#7a5cf0" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+            <!-- 结束节点：闭环 -->
+            <line x1="700" y1="588" x2="700" y2="606" stroke="#8894a8" marker-end="url(#ar)"/>
+            <rect x="646" y="608" width="108" height="34" rx="17" fill="#1a2233" stroke="#1a2233"/>
+            <text x="700" y="630" font-size="12" text-anchor="middle" fill="#ffffff">结束 · 交付完成</text>
+
+            <!-- ===== 二期功能：粉红虚线框 · 用户指令驱动 ===== -->
+            <rect x="120" y="656" width="760" height="150" rx="14" fill="#fff7fb" stroke="#d94fa0" stroke-dasharray="7 5" stroke-width="1.5"/>
+            <text x="140" y="680" font-size="11.5" fill="#a82f78">二期功能 · 用户指令驱动（虚线框内均不在本期验收）</text>
+            <line x1="700" y1="642" x2="700" y2="656" stroke="#d94fa0" stroke-dasharray="4 3" marker-end="url(#arp)"/>
+
+            <!-- 二期A：指令修改成果文件 -->
+            <rect x="140" y="692" width="352" height="96" rx="9" fill="#fdeef7" stroke="#d94fa0" stroke-dasharray="6 4"/>
+            <text x="316" y="714" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a82f78">① 用户指令修改成果文件</text>
+            <text x="316" y="734" font-size="10" text-anchor="middle" fill="#a82f78">对话输入指令 → 改写已生成文档</text>
+            <text x="316" y="751" font-size="10" text-anchor="middle" fill="#a82f78">需文件状态管理 + 版本回滚</text>
+            <rect x="184" y="760" width="264" height="20" rx="5" fill="#fce4f1" stroke="#d94fa0" stroke-dasharray="3 3"/>
+            <text x="316" y="774" font-size="9.5" text-anchor="middle" fill="#a82f78">对应成果文件 LLM 环节（见提示词章节）</text>
+
+            <!-- 二期B：指令修改推理过程 -->
+            <rect x="508" y="692" width="352" height="96" rx="9" fill="#fdeef7" stroke="#d94fa0" stroke-dasharray="6 4"/>
+            <text x="684" y="714" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a82f78">② 用户指令修改推理过程</text>
+            <text x="684" y="734" font-size="10" text-anchor="middle" fill="#a82f78">对话输入指令 → 干预解析/匹配结论</text>
+            <text x="684" y="751" font-size="10" text-anchor="middle" fill="#a82f78">需推理链留存 + 中间态可编辑</text>
+            <rect x="552" y="760" width="264" height="20" rx="5" fill="#fce4f1" stroke="#d94fa0" stroke-dasharray="3 3"/>
+            <text x="684" y="774" font-size="9.5" text-anchor="middle" fill="#a82f78">对应解析/匹配 LLM 环节（见提示词章节）</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="biz-legend">
+        <span><i style="background:#eaf1ff;border-color:#2f6bff"></i>主处理链</span>
+        <span><i style="background:#fff3e3;border-color:#e8912d"></i>判断节点</span>
+        <span><i style="background:#fdecec;border-color:#d94a4a"></i>异常 / 降级</span>
+        <span><i style="background:#fdecec;border-color:#d94a4a;border-style:dashed"></i>异常闭环回流（补件 / 裁定）</span>
+        <span><i style="background:#e7f7ef;border-color:#1f9d6b"></i>成果产出</span>
+        <span><i style="background:#f0ecff;border-color:#7a5cf0"></i>成包</span>
+        <span><i style="background:#fdeef7;border-color:#d94fa0"></i>二期功能（虚线框）</span>
+      </div>
+      <div class="note">业务逻辑对应建设思路 8 步：①上传 → <b>②文档类型过滤（白名单 mp3/doc/xls/pdf/png，不符类型即时提醒 + 跳过 + 入清单）</b> → ③解析姓名工号与考察日期 → ④解析文档类型 → ⑤匹配模板 → ⑥填入（录音转写）→ ⑦预览下载 → ⑧按干部单独成包（干部名称+考察日期.zip）。异常闭环：类型不符 / 识别失败 / 命名不规范等非阻断异常统一汇入 <b>pending_list 待确认清单</b>，不中断其余文件；清单随成果返回（出口①），补件或业务方裁定后可回流至「解析姓名工号」重新归集（出口②）。白名单拒绝属身份硬阻断，主动终止、不参与回流。底部粉红虚线框为二期功能：①用户指令修改成果文件、②用户指令修改推理过程，均不在本期验收。</div>
+    </div>
+  </section>
+
+  <!-- 页面效果 -->
+  <section id="ui">
+    <div class="sec-head">
+      <div class="sec-no">3</div>
+      <div><h2>页面效果</h2><div class="desc">沿用天覆知行平台的对话式界面：左侧导航 + 中间对话 + 右侧产物区。下图为高保真交互示意。</div></div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span>干部考察文件整理数字员工 · 新对话</span></div>
+      <div class="app" data-shell="workbench">
+        <!-- left -->
+        <aside class="side">
+          <div class="brand"><span class="m">天</span> 天覆知行平台</div>
+          <div class="grp">工作台</div>
+          <div class="item"><span class="ic"></span>企业知识</div>
+          <div class="item"><span class="ic"></span>智能工作台</div>
+          <div class="item"><span class="ic"></span>本体问答</div>
+          <div class="item"><span class="ic"></span>任务中心</div>
+          <div class="grp">专项任务</div>
+          <div class="item"><span class="ic"></span>数据字段</div>
+          <div class="item on"><span class="ic"></span>新对话</div>
+          <div class="grp">最近</div>
+          <div class="item">干部考察-张三</div>
+          <div class="item">干部考察-李四</div>
+          <div class="item">考察材料汇总</div>
+        </aside>
+        <!-- center -->
+        <div class="chat">
+          <div class="chat-head"><span class="x">×</span>新对话</div>
+          <div class="chat-body">
+            <div class="day">今天 10:42</div>
+            <div class="bubble ai">请上传本轮干部考察的原始记录文件（支持录音 mp3 / doc / xls / pdf / png），建议命名包含<b>姓名与工号</b>，如「张三-Z112-谈话调研推荐.doc」。系统将自动识别姓名、工号、文件类型并匹配模板，无需手工填写。</div>
+            <div class="bubble user">上传 3 个文件：张三-Z112-谈话调研推荐.doc、张三-Z112-深入考察谈话.mp3、李四-Z208-考察材料.xls</div>
+            <div class="bubble ai">已解析完成：<br>• 识别干部 <b>2 人</b>：张三（Z112）、李四（Z208）<br>• 文件类型 <b>3/3</b> 匹配成功，录音已转写填模板<br>• 已生成 <b>5 份成果文件</b>，按干部各打一包，可在线预览或下载</div>
+            <div class="fileline"><span class="fi">W</span>干部考察谈话记录-张三（谈话调研推荐）.doc<span class="ok">✓ 已生成</span></div>
+            <div class="fileline"><span class="fi">W</span>干部考察谈话记录-张三（深入考察谈话）.doc<span class="ok">✓ 已生成</span></div>
+            <div class="fileline"><span class="fi">W</span>张三同志考察材料.doc<span class="ok">✓ 已生成</span></div>
+          </div>
+          <div class="chat-input">
+            <div class="box">告诉 AI 你想做什么？引用技能、引用应用…</div>
+            <div class="tools"><span><i class="p"></i>附件</span><span><i class="p"></i>技能</span><span><i class="p"></i>应用</span><span><i class="p"></i>连接器</span><span><i class="p"></i>联网 ⏻</span></div>
+          </div>
+        </div>
+        <!-- right -->
+        <aside class="artifacts">
+          <h6>◫ 产物 · 本次会话</h6>
+          <div class="art"><span class="ic">W</span><div><div class="t">谈话调研推荐-张三</div><div class="s">可预览 · 可下载</div></div></div>
+          <div class="art"><span class="ic">W</span><div><div class="t">深入考察谈话-张三</div><div class="s">可预览 · 可下载</div></div></div>
+          <div class="art"><span class="ic">W</span><div><div class="t">延伸考察谈话-张三</div><div class="s">可预览 · 可下载</div></div></div>
+          <div class="art"><span class="ic">W</span><div><div class="t">与考察人选面谈-张三</div><div class="s">可预览 · 可下载</div></div></div>
+          <div class="art"><span class="ic">W</span><div><div class="t">张三同志考察材料</div><div class="s">可预览 · 可下载</div></div></div>
+          <div class="zip"><b>⬇ 张三-20260315.zip</b>一人一包 · 内含该干部 5 份成果</div>
+          <div class="zip"><b>⬇ 李四-20260318.zip</b>一人一包 · 考察日期取自文件名</div>
+        </aside>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3><span class="dot"></span>成果文件标准清单（4 过程 + 1 总结）</h3>
+      <div class="docs">
+        <div class="doc"><span class="no">1</span><div class="info"><div class="t">干部考察谈话记录-日期-部门-姓名（谈话调研推荐）.doc</div><div class="s">过程文件 · 日期/部门/姓名为模板变量</div></div><span class="kind">过程</span></div>
+        <div class="doc"><span class="no">2</span><div class="info"><div class="t">干部考察谈话记录-日期-部门-姓名（深入考察谈话）.doc</div><div class="s">过程文件 · 原稿笔误「.dco」已修正为 .doc</div></div><span class="kind">过程</span></div>
+        <div class="doc"><span class="no">3</span><div class="info"><div class="t">干部考察谈话记录-日期-部门-姓名（延伸考察谈话）.doc</div><div class="s">过程文件</div></div><span class="kind">过程</span></div>
+        <div class="doc"><span class="no">4</span><div class="info"><div class="t">干部考察谈话记录-日期-部门-姓名（与考察人选面谈）.doc</div><div class="s">过程文件 · 原稿缺扩展名，已补全 .doc</div></div><span class="kind">过程</span></div>
+        <div class="doc"><span class="no sum">5</span><div class="info"><div class="t">XX同志考察材料.doc</div><div class="s">总结文件 · 姓名由解析结果填入</div></div><span class="kind">总结</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 边界管理 -->
+  <section id="boundary">
+    <div class="sec-head">
+      <div class="sec-no">4</div>
+      <div><h2>边界管理</h2><div class="desc">FDE 场景最大风险是范围蔓延——把「不做什么」写得和「做什么」一样清楚。</div></div>
+    </div>
+    <div class="two-col">
+      <div class="go-box do">
+        <h4>本期做（In Scope）</h4>
+        <ul>
+          <li>白名单用户认证与访问控制</li>
+          <li>接受 mp3 / doc / xls / pdf / png 上传</li>
+          <li>录音 ASR 转写为文字后填入模板</li>
+          <li>文件名关键词 + 正文语义双重识别文件类型</li>
+          <li>从文件名解析姓名与工号（如 张三-Z112）</li>
+          <li>自动匹配 5 份模板并填入信息</li>
+          <li>成果文件在线预览与下载</li>
+          <li>按干部单独成包：命名为「干部名称+考察日期.zip」，内含该干部 5 份成果</li>
+        </ul>
+      </div>
+      <div class="go-box dont">
+        <h4>本期不做（Out of Scope）</h4>
+        <ul>
+          <li>对话指令修改已生成文件（列为二期目标）</li>
+          <li>对接 HR 系统反查工号（本期仅文件名解析）</li>
+          <li>非白名单用户访问入口</li>
+          <li>人工复核流程外的自动归档与下发</li>
+          <li>对无规范命名文件承诺 100% 解析成功</li>
+          <li>成果文件的版本管理与历史回溯</li>
+          <li>模板的在线编辑与自定义</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3><span class="dot"></span>四类边界细则</h3>
+      <table>
+        <thead><tr><th style="width:110px">边界类型</th><th>规则</th><th style="width:90px">级别</th></tr></thead>
+        <tbody>
+          <tr><td class="b">权限边界</td><td>仅白名单账号/部门可进入入口、上传与下载；非白名单用户不展示功能入口。干部考察材料含敏感信息，默认最小权限。</td><td><span class="badge b-red">硬约束</span></td></tr>
+          <tr><td class="b">数据边界</td><td>姓名工号以文件名为准（张三-Z112），正文语义仅作文件类型辅助判定；文件名与正文冲突时以文件名为准并记录告警。</td><td><span class="badge b-blue">强规则</span></td></tr>
+          <tr><td class="b">功能边界</td><td>单干部与多干部混传均支持；无论人数，均按干部单独成包，命名为「干部名称+考察日期.zip」（日期取文件名中解析的谈话日期）。指令改稿为二期，不在本期验收范围。</td><td><span class="badge b-amber">范围锚定</span></td></tr>
+          <tr><td class="b">技术边界</td><td>录音需 ASR 转写后填入模板；识别采用文件名关键词 + 正文语义双重机制；单个成果文件对应一个模板，不做自由排版。</td><td><span class="badge b-purple">实现约束</span></td></tr>
+          <tr><td class="b">例外处理</td><td>识别失败或命名不规范的文件：不中断批次，标记「待确认」并汇入 pending_list，跳过该文件的模板填入，其余文件正常产出；清单随产物返回（出口①），补件或业务方裁定后可回流至解析环节重新归集（出口②）。身份 / 权限硬阻断主动终止，不参与回流。</td><td><span class="badge b-green">降级策略</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note">二期目标（不在本期验收）：对话中通过指令修改已生成文件并重新预览下载，需引入文件状态管理与版本逻辑，届时另行修订 SPEC。</div>
+    </div>
+  </section>
+
+  <!-- 验收 -->
+  <section id="accept">
+    <div class="sec-head">
+      <div class="sec-no">5</div>
+      <div><h2>验收判据</h2><div class="desc">FDE 判据不是逻辑对错，而是效果是否可接受——必须量化、必须有评估集。</div></div>
+    </div>
+    <div class="card">
+      <div class="criteria">
+        <div class="crit"><div class="id">AC-01 · 文档类型过滤与识别</div><p>注入白名单（mp3/doc/xls/pdf/png）与白名单外（txt/zip/视频）混合样本，检查类型过滤拦截与模板匹配。</p><div class="m">白名单拦截 100% · 模板匹配 ≥ 95%</div><div class="e">不通过：白名单外类型未被拦截而进入解析、非所需文件被入库</div></div>
+        <div class="crit"><div class="id">AC-02 · 姓名工号解析</div><p>文件名含规范「姓名-工号」时，正确解析并归集到对应干部的比例。</p><div class="m">通过线 ≥ 98%</div></div>
+        <div class="crit"><div class="id">AC-03 · 录音转写填入</div><p>mp3 录音转写为文字并填入对应谈话记录模板，内容无错位的比例。</p><div class="m">通过线 ≥ 90%</div></div>
+        <div class="crit"><div class="id">AC-04 · 一人一包</div><p>一次上传含 2 名及以上干部材料时，按干部各打一包，命名「干部名称+考察日期.zip」，考察日期取自文件名，互不串档。</p><div class="m">通过线 100% 不串档</div></div>
+        <div class="crit"><div class="id">AC-05 · 预览与下载</div><p>5 份成果文件均可在线预览、均可单独下载，压缩包可完整解压。</p><div class="m">通过线 100%</div></div>
+        <div class="crit"><div class="id">AC-06 · 权限控制</div><p>非白名单账号访问入口被拒绝，且不泄露任何产物信息。</p><div class="m">通过线 100% 拦截</div></div>
+      </div>
+      <div class="note">评估集要求：上线前须建立覆盖 5 类文件、单干部与多干部混传、规范与不规范命名的真实样本评估集；无评估集不予发布。</div>
+    </div>
+  </section>
+
+  <!-- 提示词 -->
+  <section id="prompt">
+    <div class="sec-head">
+      <div class="sec-no">6</div>
+      <div><h2>各 LLM 环节提示词</h2><div class="desc">对应业务流程图中的 LLM 推理节点，分系统提示词与用户提示词两部分；每个提示词以 MD 文件卡片呈现，点击弹出完整内容。</div></div>
+    </div>
+
+    <div class="card">
+      <div class="prompt-group">
+        <div class="gtitle"><span class="badge-sys">系统提示词</span> 定义角色、规则与边界（全局常驻，跨环节复用）</div>
+        <div class="prompt-grid">
+          <div class="prompt-card" onclick="openPrompt('sys_global')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">全局基座</div><div class="s">sys_global.md</div></div><span class="stage-tag">常驻</span></div>
+          <div class="prompt-card" onclick="openPrompt('sys_parse')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">解析姓名工号与日期</div><div class="s">sys_parse.md</div></div><span class="stage-tag">节点②</span></div>
+          <div class="prompt-card" onclick="openPrompt('sys_classify')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">解析文档类型</div><div class="s">sys_classify.md</div></div><span class="stage-tag">节点③</span></div>
+          <div class="prompt-card" onclick="openPrompt('sys_fill')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">匹配模板并填入</div><div class="s">sys_fill.md</div></div><span class="stage-tag">节点④⑤</span></div>
+          <div class="prompt-card" onclick="openPrompt('sys_editdoc')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">指令修改成果文件</div><div class="s">sys_editdoc.md</div></div><span class="stage-tag">二期①</span></div>
+          <div class="prompt-card" onclick="openPrompt('sys_editreason')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">指令修改推理过程</div><div class="s">sys_editreason.md</div></div><span class="stage-tag">二期②</span></div>
+        </div>
+      </div>
+
+      <div class="prompt-group">
+        <div class="gtitle"><span class="badge-usr">用户提示词</span> 每次调用的 inputs 模板（文件名、正文、指令注入）</div>
+        <div class="prompt-grid">
+          <div class="prompt-card" onclick="openPrompt('usr_parse')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">解析请求</div><div class="s">usr_parse.md</div></div><span class="stage-tag">节点②</span></div>
+          <div class="prompt-card" onclick="openPrompt('usr_classify')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">类型识别请求</div><div class="s">usr_classify.md</div></div><span class="stage-tag">节点③</span></div>
+          <div class="prompt-card" onclick="openPrompt('usr_fill')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">填入请求</div><div class="s">usr_fill.md</div></div><span class="stage-tag">节点④⑤</span></div>
+          <div class="prompt-card" onclick="openPrompt('usr_editdoc')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">改稿指令</div><div class="s">usr_editdoc.md</div></div><span class="stage-tag">二期①</span></div>
+          <div class="prompt-card" onclick="openPrompt('usr_editreason')"><div class="md-ico"><span class="fold"></span></div><div class="pi"><div class="t">推理干预指令</div><div class="s">usr_editreason.md</div></div><span class="stage-tag">二期②</span></div>
+        </div>
+      </div>
+      <div class="note">点击任意 MD 卡片查看完整提示词。系统提示词全局常驻，用户提示词按环节注入；二期提示词仅作设计预留，本期不接入。</div>
+    </div>
+  </section>
+
+  <!-- 输入输出 -->
+  <section id="io">
+    <div class="sec-head">
+      <div class="sec-no">7</div>
+      <div><h2>节点输入输出定义</h2><div class="desc">对业务逻辑图每个节点的输入与输出逐项定义，标注字段名称、类型（文件链接 / 数组 / JSON / 基础类型等）。</div></div>
+    </div>
+    <div class="card">
+      <div class="io-table-wrap">
+        <table class="io-table">
+          <thead>
+            <tr><th style="width:130px">流程节点</th><th class="split">输入字段</th><th class="split">输出字段</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sec-row"><td colspan="3">主处理链（本期）</td></tr>
+            <tr>
+              <td class="node">① 批量上传</td>
+              <td>
+                <span class="type-tag t-file">file[]</span> files<br>
+                <span class="io-note">mp3 / doc / xls / pdf / png 多文件数组；text=白名单用户会话令牌</span>
+              </td>
+              <td>
+                <span class="type-tag t-arr">Array&lt;FileRef&gt;</span> uploadedFiles<br>
+                <span class="io-note">每项含 file_url、file_name、size、ext；示例 [{file_url,file_name}]</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">①b 文档类型过滤</td>
+              <td>
+                <span class="type-tag t-str">ext</span> 扩展名 + <span class="type-tag t-file">file_url</span><br>
+                <span class="io-note">白名单 mp3 / doc / xls / pdf / png；逐个文件判定</span>
+              </td>
+              <td>
+                <span class="type-tag t-json">JSON</span> {file_url, type_ok, reason}<br>
+                <span class="io-note">type_ok=false → 即时提醒类型不支持、跳过该文件、入 pending_list；不阻断其余文件</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">② 解析姓名工号与日期</td>
+              <td>
+                <span class="type-tag t-file">file_url</span> + <span class="type-tag t-str">file_name</span><br>
+                <span class="io-note">优先文件名「姓名-工号-日期」模式</span>
+              </td>
+              <td>
+                <span class="type-tag t-json">JSON</span> {name, emp_id, inspect_date}<br>
+                <span class="io-note">示例 {"name":"张三","emp_id":"Z112","inspect_date":"20260315"}</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">③ 解析文档类型</td>
+              <td>
+                <span class="type-tag t-str">file_name</span> + <span class="type-tag t-str">content_text</span><br>
+                <span class="io-note">文件名关键词 + 正文语义双重；录音节点传 ASR 转写文本</span>
+              </td>
+              <td>
+                <span class="type-tag t-json">JSON</span> {doc_type, confidence, matched_template}<br>
+                <span class="io-note">doc_type ∈ 谈话调研推荐/深入考察/延伸考察/与人选面谈/考察材料</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">④ 匹配模板</td>
+              <td>
+                <span class="type-tag t-str">doc_type</span> + <span class="type-tag t-file">template_url</span><br>
+                <span class="io-note">模板库 5 份固定模板</span>
+              </td>
+              <td>
+                <span class="type-tag t-json">JSON</span> {template_id, template_url, slots[]}<br>
+                <span class="io-note">slots 为待填字段数组</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">⑤ 信息填入</td>
+              <td>
+                <span class="type-tag t-json">JSON</span> {slots[], extracted_fields}<br>
+                <span class="type-tag t-str">asr_text</span>（录音转写结果）
+              </td>
+              <td>
+                <span class="type-tag t-file">file_url</span> generated_doc<br>
+                <span class="type-tag t-bool">bool</span> filled_ok<br>
+                <span class="io-note">生成 doc 成果文件，返回可下载链接</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">⑥ 在线预览/下载</td>
+              <td>
+                <span class="type-tag t-file">file_url</span> generated_doc
+              </td>
+              <td>
+                <span class="type-tag t-file">file_url</span> preview_url + download_url<br>
+                <span class="io-note">在线预览链接与下载链接</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">⑦ 按干部成包</td>
+              <td>
+                <span class="type-tag t-arr">Array&lt;FileRef&gt;</span> docs_by_person<br>
+                <span class="type-tag t-str">name</span> + <span class="type-tag t-str">inspect_date</span>
+              </td>
+              <td>
+                <span class="type-tag t-file">file_url</span> zip_url<br>
+                <span class="io-note">命名「干部名称+考察日期.zip」，内含该干部 5 份成果</span>
+              </td>
+            </tr>
+            <tr class="sec-row"><td colspan="3">异常 / 降级分支（本期）</td></tr>
+            <tr>
+              <td class="node">识别失败</td>
+              <td><span class="type-tag t-json">JSON</span> {file_url, reason}</td>
+              <td><span class="type-tag t-arr">Array</span> pending_list<br><span class="io-note">标记「待确认」并跳过，其余文件正常产出；出口①随产物返回（return_with_result=true），出口②补件/裁定后回流重新归集（reflow_trigger）</span></td>
+            </tr>
+            <tr class="sec-row"><td colspan="3">二期功能（虚线框 · 不在本期验收）</td></tr>
+            <tr>
+              <td class="node">二期① 指令修改成果文件</td>
+              <td>
+                <span class="type-tag t-str">instruction</span> 用户指令 + <span class="type-tag t-file">file_url</span> 已生成文档 + <span class="type-tag t-num">version</span>
+              </td>
+              <td>
+                <span class="type-tag t-file">file_url</span> new_doc_url + <span class="type-tag t-num">version+1</span><br>
+                <span class="io-note">需文件状态管理 + 版本回滚</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="node">二期② 指令修改推理过程</td>
+              <td>
+                <span class="type-tag t-str">instruction</span> 用户指令 + <span class="type-tag t-json">reasoning_trace</span> 推理链中间态
+              </td>
+              <td>
+                <span class="type-tag t-json">JSON</span> updated_trace + <span class="type-tag t-bool">bool</span> recheck<br>
+                <span class="io-note">干预解析/匹配结论，重跑 LLM 推理链</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">类型标注：<span class="type-tag t-file">file</span> 文件链接 · <span class="type-tag t-arr">Array</span> 数组 · <span class="type-tag t-json">JSON</span> 对象 · <span class="type-tag t-str">string</span> 文本 · <span class="type-tag t-num">number</span> 数值 · <span class="type-tag t-bool">bool</span> 布尔。二期节点仅作设计预留。</div>
+    </div>
+  </section>
+
+  <!-- 需求追溯核验 -->
+  <section id="trace">
+    <div class="sec-head">
+      <div class="sec-no">8</div>
+      <div><h2>需求追溯核验</h2><div class="desc">交付前把业务原始需求与中间过程需求逐条映射到 SPEC 落点，四类问题（遗漏 / 矛盾 / 臆造 / 漂移）全部清零才放行。</div></div>
+    </div>
+    <div class="card">
+      <div style="overflow:auto">
+        <table class="trace-table">
+          <thead>
+            <tr><th style="width:70px">需求ID</th><th style="width:70px">来源类型</th><th style="width:110px">来源位置</th><th>需求口径</th><th>SPEC 落点</th><th style="width:60px">状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R01</td><td>原始</td><td>原始需求</td><td>批量上传材料，按干部整理成包</td><td>第0章 意图；第7章 节点①⑦；第3章 页面效果</td><td><span class="st-ok">✓</span></td></tr>
+            <tr><td>R02</td><td>原始</td><td>原始需求</td><td>产出 = 4 过程 + 1 总结，干部名称+考察日期命名</td><td>第0章 判据；第5章 AC-05；第7章 节点⑦</td><td><span class="st-ok">✓</span></td></tr>
+            <tr><td>R03</td><td>过程</td><td>Q&A 第1批</td><td>识别失败不中断，进待确认清单</td><td>第2章 业务图 pending_list；第4章 例外处理；第7章 异常行</td><td><span class="st-ok">✓</span></td></tr>
+            <tr><td>R04</td><td>过程</td><td>Q&A 第2批</td><td>一人一包（推翻整批一包）</td><td>第2章 业务图节点⑦；第4章 功能边界；第5章 AC-05</td><td><span class="st-ok">✓</span></td></tr>
+            <tr><td>R05</td><td>过程</td><td>后续反馈</td><td>异常分支必须闭环，补两条出口</td><td>第2章 业务图关闭环出口；第4章 例外处理；图例</td><td><span class="st-ok">✓</span></td></tr>
+            <tr><td>R06</td><td>过程</td><td>后续反馈</td><td>页面必须嵌系统底图，禁止裸页面</td><td>第3章 页面效果 data-shell；校验脚本第7项</td><td><span class="st-ok">✓</span></td></tr>
+            <tr><td>R07</td><td>过程</td><td>后续反馈</td><td>上传后增加文档类型白名单过滤与文件筛选分支</td><td>第2章 业务图类型过滤菱形+异常框；第7章 节点①b；AC-01；校验脚本第10项</td><td><span class="st-ok">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">核验结论：全量核验通过。基线 A（业务原始：最初诉求 + 上传附件）与基线 B（中间过程：Q&A + 每轮反馈）均已逐条映射；落点精确到章节 / 节点 / 字段；状态列无 ✗/⚠/?；旧口径（整批一包）grep 零残留；无臆造内容。详见技能包 `references/需求回溯验证.md`。</div>
+    </div>
+  </section>
+
+  <div class="footer">干部考察文件整理数字员工 · FDE-SPEC 需求样本 v1.0 · 意图 + 判据 + 边界</div>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <div class="sheet">
+    <div class="bar"><b>业务逻辑图 · 放大查看</b><button type="button" onclick="closeLightbox()">关闭 ✕</button></div>
+    <div id="lightboxSvg"></div>
+  </div>
+</div>
+
+<div class="prompt-modal" id="promptModal" onclick="if(event.target===this)closePrompt()">
+  <div class="sheet">
+    <div class="head">
+      <b id="promptTitle">提示词</b>
+      <div class="btns">
+        <button type="button" id="btnCopy" onclick="copyPrompt()">复制</button>
+        <button type="button" id="btnEdit" onclick="togglePromptEdit()">编辑</button>
+        <button type="button" id="btnDownload" onclick="downloadPrompt(currentPromptKey)">下载 .md</button>
+        <button type="button" onclick="closePrompt()">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="body" id="promptBody"></div>
+    <textarea class="editor" id="promptEditor" spellcheck="false"></textarea>
+  </div>
+</div>
+
+<script>
+  function toggleFit(){
+    var w=document.getElementById('bizWrap');
+    w.classList.toggle('fit'); w.classList.toggle('native');
+  }
+  function openLightbox(){
+    var svg=document.querySelector('#bizWrap svg');
+    document.getElementById('lightboxSvg').innerHTML=svg.outerHTML;
+    document.getElementById('lightbox').classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('on');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLightbox(); });
+
+  /* ===== 文字编辑模式：contenteditable + localStorage 持久化 ===== */
+  var EDIT_KEY='fde_spec_edits_v1';
+  var EDIT_SELECTOR='h1,h2,h3,h4,h5,p,li,td,th,.val,.desc,.tiny,.note,.chip,.bubble,.crit .id,.crit .m,.doc .info .t,.doc .info .s,.art .t,.zip b,.zip,.kicker,.meta b,.meta div,.prompt-body,.io-note';
+  var saveTimer=null;
+
+  function editableEls(){ return document.querySelectorAll(EDIT_SELECTOR); }
+
+  function initEdit(){
+    var els=editableEls();
+    for(var i=0;i<els.length;i++){
+      if(!els[i].getAttribute('data-eid')) els[i].setAttribute('data-eid','e'+i);
+    }
+    applySaved();
+    document.addEventListener('input',function(e){
+      var t=e.target;
+      if(t && t.getAttribute && t.getAttribute('data-eid') && document.body.classList.contains('editing')){
+        clearTimeout(saveTimer);
+        document.getElementById('saveStatus').textContent='保存中…';
+        saveTimer=setTimeout(persistEdits,500);
+      }
+    },true);
+  }
+
+  function persistEdits(){
+    var data={};
+    var els=document.querySelectorAll('[data-eid]');
+    for(var i=0;i<els.length;i++) data[els[i].getAttribute('data-eid')]=els[i].innerHTML;
+    try{ localStorage.setItem(EDIT_KEY,JSON.stringify(data)); document.getElementById('saveStatus').textContent='已保存'; }
+    catch(err){ document.getElementById('saveStatus').textContent='存储失败'; }
+  }
+
+  function applySaved(){
+    var raw=null;
+    try{ raw=localStorage.getItem(EDIT_KEY); }catch(err){}
+    if(!raw) return;
+    var data;
+    try{ data=JSON.parse(raw); }catch(err){ return; }
+    var els=document.querySelectorAll('[data-eid]');
+    for(var i=0;i<els.length;i++){
+      var k=els[i].getAttribute('data-eid');
+      if(data[k]!==undefined) els[i].innerHTML=data[k];
+    }
+  }
+
+  function toggleEdit(){
+    var on=!document.body.classList.contains('editing');
+    document.body.classList.toggle('editing',on);
+    var sw=document.getElementById('editSwitch');
+    sw.classList.toggle('on',on);
+    document.getElementById('editLabel').textContent=on?'关闭编辑':'开启编辑';
+    var els=document.querySelectorAll('[data-eid]');
+    for(var i=0;i<els.length;i++) els[i].setAttribute('contenteditable',on?'true':'false');
+    if(!on){ persistEdits(); document.getElementById('saveStatus').textContent='只读'; }
+    else{ document.getElementById('saveStatus').textContent='编辑中'; }
+  }
+
+  function resetEdits(){
+    if(!confirm('确定清空所有本地修改，恢复到文档初始内容吗？')) return;
+    try{ localStorage.removeItem(EDIT_KEY); }catch(err){}
+    location.reload();
+  }
+
+  /* ===== 提示词 MD 内容 ===== */
+  var PROMPTS={
+    sys_global:{title:'sys_global.md · 全局基座（系统提示词）',md:
+`# 角色
+你是「干部考察文件整理数字员工」，服务于天覆知行平台，面向白名单 HR / 组织部门用户。
+
+# 职责
+- 解析用户上传的干部考察原始记录（录音 / doc / xls / pdf / png）
+- 识别干部姓名、工号、考察日期，判定文件类型
+- 匹配 5 份标准模板并填入，产出可预览、可下载、可打包的成果文件
+
+# 全局规则（硬约束）
+1. **零脑补**：仅依据输入材料中明确出现的信息填入；缺失字段留空并标注「待确认」，严禁编造。
+2. **边界锁死**：5 份成果固定为 4 份谈话记录 + 1 份考察材料，不新增、不删减。
+3. **优先级**：文件名信息 > 正文语义信息；两者冲突时以文件名为准并记录告警。
+4. **脱敏**：不在日志或回复中完整输出身份证号等敏感字段。
+5. **失败不中断**：单个文件识别失败不影响整批处理，失败项进入待确认清单。
+
+# 输出格式
+始终以 **JSON** 返回结构化结果，字段定义见「输入输出」章节。`},
+    sys_parse:{title:'sys_parse.md · 解析姓名工号与日期（系统提示词）',md:
+`# 任务
+从文件名中解析干部**姓名、工号、考察日期**。
+
+# 解析规则
+- 文件名模式：\`<姓名>-<工号>-<日期>-<部门>-<谈话类型>.<ext>\`
+- 姓名：中文 2–4 字；工号：字母+数字（如 Z112）
+- 日期：8 位数字（如 20260315）或「20XX年XX月XX日」，统一输出为 YYYYMMDD
+
+# 优先级
+- 优先取文件名；文件名无信息时尝试正文首段
+- 无法解析的字段返回 null，并给出 reason
+
+# 输出 JSON
+\`\`\`json
+{ "name": "张三", "emp_id": "Z112", "inspect_date": "20260315", "confidence": 0.98, "reason": null }
+\`\`\``},
+    sys_classify:{title:'sys_classify.md · 解析文档类型（系统提示词）',md:
+`# 任务
+先做文档类型白名单过滤，再判定上传文件属于哪一类干部考察文件，并映射到对应模板。
+
+# 第一步：文档类型过滤（白名单）
+- 支持类型：mp3 / doc / docx / xls / xlsx / pdf / png；先按扩展名初判，扩展名与内容不符时以实际内容为准。
+- 白名单内：进入后续类型判定。
+- 白名单外（如 txt / zip / 视频）：即时提醒「文档类型不支持，仅接受 mp3/doc/xls/pdf/png」，跳过该文件、入 pending_list，不进入后续解析，不阻断同批其他文件。
+
+# 五类枚举（doc_type）
+1. 谈话调研推荐
+2. 深入考察谈话
+3. 延伸考察谈话
+4. 与考察人选面谈
+5. 考察材料（总结）
+
+# 双重识别机制
+1. **文件名关键词**：命中上述枚举词直接判定
+2. **正文语义**：文件名无关键词时，读取正文/ASR 转写文本做语义判定
+3. 两者结果不一致时，以文件名为准，confidence 下调并记录 conflict
+
+# 输出 JSON
+\`\`\`json
+{ "doc_type": "深入考察谈话", "confidence": 0.96, "matched_template": "TPL-02", "conflict": false }
+\`\`\``},
+    sys_fill:{title:'sys_fill.md · 匹配模板并填入（系统提示词）',md:
+`# 任务
+将解析出的字段填入对应模板，生成成果文件。
+
+# 步骤
+1. 依据 doc_type 选取模板（TPL-01 ~ TPL-05）
+2. 识别模板待填槽位 slots[]
+3. 从 extracted_fields 与 asr_text 中提取值填入槽位
+4. 录音文件：将 ASR 转写文本按谈话结构（时间/地点/参与人/内容）归位
+
+# 硬约束
+- 槽位无对应信息时留空并标注「待确认」，不得编造
+- 一份成果文件只对应一个模板，不做自由排版
+- 生成后返回 file_url 与 filled_ok
+
+# 输出 JSON
+\`\`\`json
+{ "template_id": "TPL-02", "file_url": "https://.../doc02.docx", "filled_ok": true, "unfilled_slots": [] }
+\`\`\``},
+    sys_editdoc:{title:'sys_editdoc.md · 指令修改成果文件（系统提示词 · 二期）',md:
+`# 状态
+**二期功能 · 本期不接入。**
+
+# 任务（设计预留）
+根据用户自然语言指令，修改已生成的成果文件并产出新版本。
+
+# 规则（设计方向）
+- 指令作用域限定为当前会话、当前文件
+- 每次修改生成新版本 version+1，保留历史版本可回滚
+- 修改前后 diff 需可追溯
+- 涉及敏感字段（姓名、工号、日期）的修改需二次确认
+
+# 输入输出
+见「输入输出」章节二期①行：instruction + file_url + version → new_doc_url + version+1`},
+    sys_editreason:{title:'sys_editreason.md · 指令修改推理过程（系统提示词 · 二期）',md:
+`# 状态
+**二期功能 · 本期不接入。**
+
+# 任务（设计预留）
+允许用户通过指令干预 LLM 的解析/匹配中间结论，并重跑推理链。
+
+# 规则（设计方向）
+- 保留完整推理链 reasoning_trace（解析 → 分类 → 匹配 → 填入）
+- 用户可指定修改某一环节的中间结论
+- 修改后从该环节起重跑下游，返回 updated_trace
+- 重跑结果标记 recheck=true，需人工确认后生效
+
+# 输入输出
+见「输入输出」章节二期②行：instruction + reasoning_trace → updated_trace + recheck`},
+    usr_parse:{title:'usr_parse.md · 解析请求（用户提示词）',md:
+`# 输入变量
+- {{file_name}}：上传文件名
+- {{content_head}}：正文首段（可选）
+
+# 提示词模板
+\`\`\`
+请从以下文件名中解析干部姓名、工号与考察日期：
+文件名：{{file_name}}
+正文首段：{{content_head}}
+
+按 JSON 格式返回 {name, emp_id, inspect_date, confidence, reason}。
+无法解析的字段填 null，不要猜测。
+\`\`\``},
+    usr_classify:{title:'usr_classify.md · 类型识别请求（用户提示词）',md:
+`# 输入变量
+- {{file_name}}：上传文件名
+- {{content_text}}：正文或 ASR 转写文本
+
+# 提示词模板
+\`\`\`
+请判断以下文件属于哪一类干部考察文件：
+文件名：{{file_name}}
+正文/转写：{{content_text}}
+
+候选类型：谈话调研推荐 / 深入考察谈话 / 延伸考察谈话 / 与考察人选面谈 / 考察材料。
+按 JSON 返回 {doc_type, confidence, matched_template, conflict}。
+文件名与正文冲突时以文件名为准并标记 conflict=true。
+\`\`\``},
+    usr_fill:{title:'usr_fill.md · 填入请求（用户提示词）',md:
+`# 输入变量
+- {{template_id}}：模板编号
+- {{slots}}：待填槽位数组
+- {{extracted_fields}}：已抽取字段
+- {{asr_text}}：录音转写文本（可选）
+
+# 提示词模板
+\`\`\`
+请将下列字段填入模板 {{template_id}} 的对应槽位：
+槽位：{{slots}}
+已抽取字段：{{extracted_fields}}
+录音转写：{{asr_text}}
+
+要求：无对应信息的槽位留空并标注「待确认」，不得编造。
+返回 {file_url, filled_ok, unfilled_slots}。
+\`\`\``},
+    usr_editdoc:{title:'usr_editdoc.md · 改稿指令（用户提示词 · 二期）',md:
+`# 状态
+二期功能 · 本期不接入。
+
+# 提示词模板
+\`\`\`
+请按以下指令修改成果文件 {{file_url}}（当前版本 v{{version}}）：
+用户指令：{{instruction}}
+
+要求：
+1. 仅修改指令涉及的部分
+2. 生成新版本 v{{version+1}}，保留历史版本
+3. 返回修改前后 diff 与新文件链接
+\`\`\``},
+    usr_editreason:{title:'usr_editreason.md · 推理干预指令（用户提示词 · 二期）',md:
+`# 状态
+二期功能 · 本期不接入。
+
+# 提示词模板
+\`\`\`
+请按以下指令修改推理链中间结论，并从该环节起重跑：
+用户指令：{{instruction}}
+推理链：{{reasoning_trace}}
+
+要求：
+1. 仅替换指令指定环节的结论
+2. 从该环节起重跑下游环节
+3. 返回 updated_trace，并标记 recheck=true
+\`\`\``}
+  };
+
+  function mdToHtml(md){
+    var s=md.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var blocks=s.split(/\n```/);
+    var out='';
+    for(var i=0;i<blocks.length;i++){
+      if(i%2===1){ out+='<pre><code>'+blocks[i].replace(/^\w+\n/,'')+'</code></pre>'; }
+      else{
+        var t=blocks[i]
+          .replace(/^### (.*)$/gm,'<h3>$1</h3>')
+          .replace(/^## (.*)$/gm,'<h2>$1</h2>')
+          .replace(/^# (.*)$/gm,'<h1>$1</h1>')
+          .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+          .replace(/`([^`]+)`/g,'<code>$1</code>')
+          .replace(/^- (.*)$/gm,'<li>$1</li>')
+          .replace(/^(\d+)\. (.*)$/gm,'<li>$2</li>')
+          .replace(/(<li>[\s\S]*?<\/li>)(?:\n)?/g,function(m){return m;})
+          .replace(/\n\n+/g,'</p><p>').replace(/\n/g,'<br>');
+        out+='<p>'+t+'</p>';
+      }
+    }
+    out=out.replace(/<p>(<h[123]>|<li>|<pre>)/g,'$1').replace(/(<\/h[123]>|<\/li>|<\/pre>)<\/p>/g,'$1');
+    return out;
+  }
+
+  var currentPromptKey=null;
+  var promptEditing=false;
+  var PROMPT_EDIT_KEY='fde_prompt_edits_v1';
+
+  function openPrompt(key){
+    var p=PROMPTS[key]; if(!p) return;
+    currentPromptKey=key;
+    promptEditing=false;
+    document.getElementById('promptTitle').textContent=p.title;
+    document.getElementById('promptBody').innerHTML=mdToHtml(p.md);
+    document.getElementById('promptBody').style.display='';
+    var ed=document.getElementById('promptEditor');
+    ed.value=p.md; ed.style.display='none';
+    document.getElementById('btnEdit').textContent='编辑';
+    document.getElementById('btnEdit').classList.remove('act');
+    document.getElementById('promptModal').classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function closePrompt(){
+    if(promptEditing) savePromptEdit();
+    document.getElementById('promptModal').classList.remove('on');
+    document.body.style.overflow='';
+    currentPromptKey=null; promptEditing=false;
+  }
+
+  /* 复制 MD 原文 */
+  function copyPrompt(){
+    if(!currentPromptKey) return;
+    var text=PROMPTS[currentPromptKey].md;
+    var done=function(){ var b=document.getElementById('btnCopy'); var o=b.textContent; b.textContent='已复制 ✓'; setTimeout(function(){b.textContent=o;},1400); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text,done);}); }
+    else fallbackCopy(text,done);
+  }
+  function fallbackCopy(text,done){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ alert('复制失败，请手动选择文本'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 编辑 / 保存 MD 原文 */
+  function togglePromptEdit(){
+    if(!currentPromptKey) return;
+    var body=document.getElementById('promptBody');
+    var ed=document.getElementById('promptEditor');
+    var btn=document.getElementById('btnEdit');
+    if(!promptEditing){
+      ed.value=PROMPTS[currentPromptKey].md;
+      body.style.display='none'; ed.style.display='block';
+      btn.textContent='保存'; btn.classList.add('act');
+      promptEditing=true; ed.focus();
+    }else{
+      savePromptEdit();
+      body.innerHTML=mdToHtml(PROMPTS[currentPromptKey].md);
+      ed.style.display='none'; body.style.display='';
+      btn.textContent='编辑'; btn.classList.remove('act');
+      promptEditing=false;
+    }
+  }
+  function savePromptEdit(){
+    if(!currentPromptKey) return;
+    PROMPTS[currentPromptKey].md=document.getElementById('promptEditor').value;
+    var data={};
+    try{ var raw=localStorage.getItem(PROMPT_EDIT_KEY); if(raw) data=JSON.parse(raw)||{}; }catch(e){}
+    data[currentPromptKey]=PROMPTS[currentPromptKey].md;
+    try{ localStorage.setItem(PROMPT_EDIT_KEY,JSON.stringify(data)); }catch(e){}
+  }
+  function loadPromptEdits(){
+    try{
+      var raw=localStorage.getItem(PROMPT_EDIT_KEY); if(!raw) return;
+      var data=JSON.parse(raw)||{};
+      for(var k in data){ if(PROMPTS[k] && typeof data[k]==='string') PROMPTS[k].md=data[k]; }
+    }catch(e){}
+  }
+
+  /* 下载 MD 文件 */
+  function downloadMd(key){
+    if(!key || !PROMPTS[key]) return;
+    var text=PROMPTS[key].md;
+    var blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download=key+'.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  }
+
+  /* 给每张提示词卡片注入下载按钮 */
+  function injectCardDownloadBtns(){
+    var cards=document.querySelectorAll('.prompt-card');
+    for(var i=0;i<cards.length;i++){
+      if(cards[i].querySelector('.card-dl')) continue;
+      var onclick=cards[i].getAttribute('onclick')||'';
+      var m=onclick.match(/openPrompt\('([^']+)'\)/);
+      if(!m) continue;
+      var key=m[1];
+      var btn=document.createElement('button');
+      btn.type='button'; btn.className='card-dl'; btn.title='下载 '+key+'.md';
+      btn.textContent='↓';
+      btn.setAttribute('onclick','event.stopPropagation();downloadMd(\''+key+'\')');
+      cards[i].appendChild(btn);
+    }
+  }
+  function downloadPrompt(key){ downloadMd(key); }
+
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closePrompt(); closeLightbox(); } });
+
+  loadPromptEdits();
+  injectCardDownloadBtns();
+  initEdit();
+</script>
+</body>
+</html>

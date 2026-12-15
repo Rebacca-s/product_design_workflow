@@ -56,8 +56,8 @@ Skill（工作流执行）
 
 | Agent | 可以调用的 Skill | 不能做的事 |
 |-------|-----------------|-----------|
-| Product Agent | product-start, context-maintain | 不能改前端代码，不能评审（那是 Review Agent 的事） |
-| Review Agent | prd-review | 不能直接改写需求（除非被授权），不能改代码 |
+| Product Agent | product-start, tianshu-doc, prototype-studio, grilling, identify-assumptions-existing, identify-assumptions-new, dummy-dataset, ux-copy, test-scenarios | 不能改真实生产前端代码，不能代替 Review Agent 做独立评审 |
+| Review Agent | prd-review, design-critique, strategy-red-team, pre-mortem | 不能直接改写需求（除非被授权），不能改代码 |
 | Frontend Agent | frontend-implement | 不能重新定义需求，不能自行做产品决策 |
 | General Agent | general-assist | 不能修改项目文件 |
 
@@ -188,3 +188,4 @@ Frontend Agent（实现）
 | 日期 | 版本 | 变更内容 |
 |------|------|----------|
 | 2026-07-23 | v1.0 | 初始版本 |
+| 2026-12-14 | v1.1 | 登记 `prototype-studio` 及全链路引入 Skill |

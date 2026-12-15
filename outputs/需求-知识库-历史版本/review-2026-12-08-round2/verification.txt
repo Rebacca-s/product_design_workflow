@@ -1,5 +1,0 @@
-2026-12-08
-Passed current check.cjs: slice draft-only insertion and tags, required content, unchanged active version/index, modification counts and cancel, stale version/permission rejection, pending candidate add and recheck; dedicated connector modal with selected remote file, no direct sync, permission filtering retained, tabs/recent records absent; custom field delete then save, builtin protection; source compilation.
-Passed prior import behavior, integrity engine, eight-tab configuration scroll/focus/display checks. Scroll-test source extraction stops before unrelated manual-slice module.
-Passed paired HTML structural balance, unique requirement IDs and valid anchors, F21/F23/F24 XML and declared node/edge counts; endpoint references for F23/F24 valid. Legacy F21 records path geometry rather than endpoint IDs.
-No real-browser visual validation this pass. Before HTML snapshots retained for rollback.

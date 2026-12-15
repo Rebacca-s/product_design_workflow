@@ -19,7 +19,9 @@
 | 能力 ID | 能力名称 | Domain Agent | 默认 Skill | 适用场景 | 涉及文件变更 |
 |---------|----------|-------------|-----------|----------|-------------|
 | `product-design` | 产品需求设计 | Product Agent | product-start | 新需求、需求修改、页面调整、规则设计、PRD 生成 | 是（outputs/） |
-| `prd-review` | PRD 评审 | Review Agent | prd-review | 检查需求合理性、完整性、逻辑性、一致性、可研发性 | 否（只读评审） |
+| `tianshu-design` | 天枢场景设计 | Product Agent | tianshu-doc | 天枢平台智能体/流程/技能/知识库场景设计与 HTML PRD | 是（outputs/） |
+| `prototype-versioning` | 组件化原型与版本 | Product Agent | prototype-studio | 原型先行、平台基线、现状补录、组件拆装、版本差异、自检 | 是（outputs/_原型中心/） |
+| `prd-review` | PRD 评审与红队 | Review Agent | prd-review | 检查需求与原型质量（18维+原型5维）、设计走查、红队与风险预演 | 否（只读评审） |
 | `frontend-implement` | 前端实现 | Frontend Agent | frontend-implement | 页面开发、组件修改、前端代码实现 | 是（local_projects/） |
 | `context-maintain` | 产品上下文维护 | Product Agent | context-maintain | 更新角色、页面、字段、业务规则 | 是（context/） |
 | `architecture-review` | 架构分析 | Architecture Agent | architecture-review | 系统架构、模块划分、技术边界 | 否（分析输出） |
@@ -45,8 +47,18 @@
 | Skill ID | Skill 名称 | 所属 Agent | 定义文件 | 状态 |
 |----------|-----------|-----------|----------|------|
 | `product-start` | 产品需求设计 | Product Agent | `.claude/skills/product-start/SKILL.md` | ✅ 已启用 |
-| `prd-review` | PRD 评审 | Review Agent | `.claude/skills/prd-review/SKILL.md` | ✅ 已启用 |
+| `tianshu-doc` | 天枢场景设计 | Product Agent | `.claude/skills/tianshu-doc/SKILL.md` | ✅ 已启用 |
+| `prototype-studio` | 组件化原型与版本 | Product Agent | `.claude/skills/prototype-studio/SKILL.md` | ✅ 已启用 |
+| `prd-review` | PRD 评审与红队 | Review Agent | `.claude/skills/prd-review/SKILL.md` | ✅ 已启用 |
 | `frontend-implement` | 前端实现 | Frontend Agent | `.claude/skills/frontend-implement/SKILL.md` | ✅ 已启用 |
+| `grilling` | 决策树需求澄清 | Product Agent | `.claude/skills/grilling/SKILL.md` | ✅ 已启用（开源引入） |
+| `identify-assumptions-existing/new` | 风险假设排查 | Product Agent | `.claude/skills/identify-assumptions-*/SKILL.md` | ✅ 已启用（开源引入） |
+| `dummy-dataset` | 真实感示例数据 | Product Agent | `.claude/skills/dummy-dataset/SKILL.md` | ✅ 已启用（开源引入） |
+| `ux-copy` | 界面文案打磨 | Product Agent | `.claude/skills/ux-copy/SKILL.md` | ✅ 已启用（开源引入） |
+| `test-scenarios` | 测试场景与操作路径 | Product Agent | `.claude/skills/test-scenarios/SKILL.md` | ✅ 已启用（开源引入） |
+| `design-critique` | 原型设计走查 | Review Agent | `.claude/skills/design-critique/SKILL.md` | ✅ 已启用（开源引入） |
+| `strategy-red-team` | PRD 红队压测 | Review Agent | `.claude/skills/strategy-red-team/SKILL.md` | ✅ 已启用（开源引入） |
+| `pre-mortem` | 上线风险预演 | Review Agent | `.claude/skills/pre-mortem/SKILL.md` | ✅ 已启用（开源引入） |
 | `context-maintain` | 产品上下文维护 | Product Agent | — | 🚧 预留 |
 | `architecture-review` | 架构分析 | Architecture Agent | — | 🚧 预留 |
 | `general-assist` | 通用问答 | General Agent | — | 🚧 预留 |
@@ -114,3 +126,4 @@
 | 日期 | 版本 | 变更内容 |
 |------|------|----------|
 | 2026-07-23 | v1.0 | 初始版本，定义 6 个能力、6 个 Agent、6 个 Skill |
+| 2026-12-14 | v1.1 | 新增 `tianshu-doc`、`prototype-studio` 及 9 个全链路开源 Skill 登记 |

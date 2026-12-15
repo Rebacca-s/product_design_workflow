@@ -1,4 +1,4 @@
-# CLAUDE.md — 产品设计工作流（v4.2）
+# CLAUDE.md — 产品设计工作流（v4.3）
 
 ## ⚠️ 每次回复必须输出以下两段（第一段在开头，第二段在结尾）
 
@@ -22,7 +22,8 @@ Agent：[实际调用的Agent] | Skill：[实际调用的Skill] | CLI：[实际C
 |---|---|---|
 | 页面/字段/按钮/规则/状态/流程/交互/PRD/需求/设计/功能 | Product Agent | product-start |
 | 天枢/智能体/流程应用/技能/工具/连接器/知识库/不知道用什么架构/应用还是技能 | Product Agent | tianshu-doc |
-| 检查/审核/有没有问题/是否完整/逻辑/冲突 | Review Agent | prd-review |
+| 原型/界面/原型中心/版本切换/版本差异/组件拆装/现状补录/场景结果/示例数据 | Product Agent | prototype-studio |
+| 检查/审核/有没有问题/是否完整/逻辑/冲突/红队/风险预演/上线失败 | Review Agent | prd-review |
 | 优化方案/评审页面/找漏洞/排查流程 | Review Agent | prd-review(模式B) |
 | 写页面/改前端/改代码/实现/开发/修复页面 | Frontend Agent | frontend-implement |
 | 其他（概念解释/简单讨论） | General Agent | 无 |
@@ -78,12 +79,18 @@ Skill                 ← 工作流执行：product-start / prd-review / fronten
 13. **非 AI 需求不得强行生成 AI 专属章节。** 不在 PRD 中写"不适用"占位。
 14. **必须先规划再生成。** 每次必须先生成 `00_交付物与章节规划.md`，明确本次启用哪些交付物和章节。
 15. **多需求输入时，先归组再生成。** 当一次输入多个需求，先识别需求项，按相关度归组为需求包，再按需求包生成交付物。不逐个生成 PRD，也不全部塞进一个 PRD。需求包之间相互独立，可独立开发、独立验收。
-16. **版本文件夹只是分类容器。** 不生成版本总览文档，不生成版本级 PRD 主文档。
-17. **product-start 只负责产品设计，不修改前端代码。** 它可以读取 `context/products/` 和 `local_projects/frontend/` 理解现状，但代码修改由 Frontend Agent → frontend-implement 负责。
+16. **需求文档文件夹不带版本号。** 单需求与多需求包均按需求名称平级存放于 `outputs/<需求名称>/`；版本号（`V0/V1/V2…`）仅用于原型中心。
+17. **product-start 只负责产品设计，不修改真实生产前端代码。** 它可以读取 `context/products/` 和 `local_projects/frontend/` 理解现状，并通过 `prototype-studio` 产出组件化原型，但生产前端代码修改由 Frontend Agent → frontend-implement 负责。
 18. **product-start 和 frontend-implement 是两个独立 Skill。** 产品需求设计和前端代码实现必须拆开，不能混在一个 Skill 里。
 19. **每个阶段必须输出阶段状态卡。** 执行任何 Skill 时，每个阶段开始前、阶段切换时、完成后都必须输出阶段状态卡，让用户随时知道当前进展。具体格式见 `rules/阶段状态提示规则.md`。
 20. **每次回复必须透明告知工具调用。** 每次对话中必须告知用户当前使用了哪些插件/Skill/CLI/MCP，并在回复结尾进行汇总。具体格式见 `rules/工具调用透明规则.md`。
 21. **所有流程图统一使用 mermaid 语法绘制。** 无论 PRD、专项文档、原型说明还是评审报告，凡涉及流程图、状态流转图、时序图，一律用 mermaid 代码块输出，不使用其他绘图方式。
+22. **原型先行与平台基线（R1–R2）。** 凡涉及界面的需求/场景需求必须先产出组件化原型并通过 `tools/proto/check.mjs` 自检；原型必须建立在所属平台最新版本之上，无设计稿的菜单在平台外壳中置灰不可点，由原型中心外壳展示「平台覆盖」清单。
+23. **组件化版本拆装（R3–R4）。** 禁止整份复制 HTML 作为新版本；所有平台与版本共享 `outputs/原型中心.html` 唯一入口。改动按「插槽插入 → `extends` 继承覆盖 → 新增组件」从小到大选用；被后续版本依赖的版本须 `freeze` 锁哈希。
+24. **交互、路径、状态闭环与真实感数据（R5–R8）。** 可点击元素不得无反应；`paths` 须走通任务闭环；`states` 须有可触发流转并同步刷新列表与计数；必须提供 `empty / normal / longterm`（≥180天、分页量级、历史与失效记录）三套真实中文数据，禁用张三/测试1/xxx 等假数据。
+25. **原型界面零解释文字（R9）。** 产品原型页面内严禁出现「原型/演示/示意/模拟/仅展示/本次不实现/不在本专项/敬请期待/说明：/注：」等文字；演示控制全部放在原型中心外壳，规则说明写入 PRD。
+26. **场景需求必须展示最终结果（R10）。** 场景需求原型必须包含 `finalResult` 最终结果页，呈现真实完整的产出物（文案/海报/结构化报告/带引用问答）及后续操作，不得仅提示「生成成功」。
+27. **全链路工具自动触发。** 需求澄清用 `grilling`、风险假设用 `identify-assumptions-*`、数据用 `dummy-dataset`、文案用 `ux-copy`、路径/验收用 `test-scenarios`、原型走查用 `design-critique`、评审红队用 `strategy-red-team` + `pre-mortem`；复杂多智能体可参考已装 `agent-architect` / `agent-workflow-designer`，方向探索可参考已装 `spec-forge`。
 
 ## 四层架构与 Agent 体系
 
@@ -113,8 +120,10 @@ Skill                 ← 工作流执行：product-start / prd-review / fronten
 |-------|----------|----------|
 | product-start | `.claude/skills/product-start/SKILL.md` | 自动（产品需求相关） |
 | tianshu-doc | `.claude/skills/tianshu-doc/SKILL.md` | 自动（天枢平台场景设计）/ 显式 `/tianshu-doc` |
-| prd-review | `.claude/skills/prd-review/SKILL.md` | 自动（评审检查相关） |
+| prototype-studio | `.claude/skills/prototype-studio/SKILL.md` | 自动（原型/版本/差异/现状补录/场景结果） |
+| prd-review | `.claude/skills/prd-review/SKILL.md` | 自动（评审检查/红队/风险预演） |
 | frontend-implement | `.claude/skills/frontend-implement/SKILL.md` | 自动（前端实现相关） |
+| 全链路开源工具（9 个） | `.claude/skills/{grilling,identify-assumptions-*,dummy-dataset,ux-copy,test-scenarios,design-critique,strategy-red-team,pre-mortem}/` | 挂接在以上主工作流的固定步骤中自动触发 |
 
 ### 默认执行顺序
 
@@ -131,21 +140,19 @@ Product Agent
     ↓
 需求抽象（案例与规则分离，提取通用产品能力）
     ↓
-影响范围扫描（六维度：业务对象/角色/数据/流程/页面/系统能力，P0/P1/P2分级）
+影响范围扫描（六维度：业务对象/角色/数据/流程/页面/系统能力，P0/P1/P2分级）+ 风险假设（identify-assumptions）
     ↓
-关键需求澄清（基于扫描结果，必须确认 vs 按假设继续，最多两轮）
+关键需求澄清（grilling 决策树前沿，必须确认 vs 按假设继续，最多两轮）
     ↓
-需求类型识别
+需求类型识别 → 交付物与章节规划（含交付物 P 原型）
     ↓
-交付物与章节规划
+原型先行（prototype-studio：组件拆装 → 三套数据/路径/状态 → proto check 通过）
     ↓
-需求分析
+需求分析 → 生成或修改 PRD / 天枢 HTML 文档（页面引用原型，验收对齐 test-scenarios）
     ↓
-生成或修改 PRD（含需求文档生成规则）
+刷新原型中心（hub.mjs build）+ 相关交付物同步
     ↓
-相关交付物同步
-    ↓
-Review Agent 评审（18 维度：基础 12 + 业务逻辑核验 6）
+Review Agent 评审（18 维 + 原型 5 维 + design-critique + strategy-red-team / pre-mortem）
     ↓
 输出结果
 ```
@@ -264,6 +271,7 @@ Master Agent 路由 → Review Agent → 判断评审模式
 | `rules/需求澄清与信息分类规则.md` | 需求信息分类、案例分离、需求抽象、AI自主判断、澄清分级、轮次限制、业务核验、运营防污染 |
 | `rules/产品业务逻辑评审规则.md` | 角色权责、数据归属、流程闭环、状态流转、页面归属、案例污染检查 |
 | `rules/前端页面规划与实现规则.md` | 任务识别、页面计划、流程映射、Mock隔离、多状态模拟、交互闭环、样式继承、原功能保护、需求同步、回归检查 |
+| `rules/原型版本与质量规则.md` | 原型先行、平台基线、现状补录、组件化版本拆装、交互/路径/状态闭环、真实感示例数据、无解释文字、场景最终结果（R1–R10） |
 
 ## 知识沉淀规则
 
