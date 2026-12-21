@@ -3,17 +3,18 @@
 const AF74_PAGES=['agent-app','flow-app','ai-chat'];
 const AF74_STORAGE_KEY='tianshu-app-factory-pages-v3';
 const AF74_RERANK_MODELS=['qwen3.7-text-rerank','qwen3-rerank','bge-reranker-v2-m3'];
-const AF74_CAPABILITIES=[['base','基础检索'],['wiki','Wiki检索'],['graphLocal','GraphRAG Local'],['graphGlobal','GraphRAG Global']];
+const AF74_CAPABILITIES=[['base','基础检索'],['wiki','Wiki检索'],['graph','GraphRAG检索']];
 
 function af74DefaultJoint(){
- return {kbRouting:false,dispatchMode:'smart',capabilities:['base','wiki','graphLocal','graphGlobal'],multiRerank:true,rerankModel:'qwen3.7-text-rerank',threshold:0.2,topK:8};
+ return {kbRouting:false,dispatchMode:'smart',capabilities:['base','wiki','graph'],multiRerank:true,rerankModel:'qwen3.7-text-rerank',threshold:0.2,topK:8};
 }
 function af74NormalizeJoint(raw={}){
  const j={...af74DefaultJoint(),...(raw||{})};
  if(j.dispatchMode==='parallel')j.dispatchMode='fixed';
  if(!['smart','fixed'].includes(j.dispatchMode))j.dispatchMode='smart';
  const valid=new Set(AF74_CAPABILITIES.map(([k])=>k));
- const list=Array.isArray(j.capabilities)?[...new Set(j.capabilities.filter(k=>valid.has(k)))]:[];
+ const mapped=Array.isArray(j.capabilities)?j.capabilities.map(k=>(k==='graphLocal'||k==='graphGlobal')?'graph':k):[];
+ const list=[...new Set(mapped.filter(k=>valid.has(k)))];
  j.capabilities=list.length?list:AF74_CAPABILITIES.map(([k])=>k);
  return j;
 }
@@ -117,12 +118,13 @@ function af74QueryKbs(question,kbEntries,joint=af74DefaultJoint(),options={}){
    S.currentKb=k.id;
    if(typeof retrievalPreviewV13==='function'){
     const baseCfg=kbConfig(k.id);
+    const useGraph=dispatch==='smart'?(baseCfg.graph&&(wantLocal||wantGlobal)):(baseCfg.graph&&caps.has('graph'));
     const effCfg=cfg13Normalize({
      ...baseCfg,
-     documentRecall:baseCfg.documentRecall&&caps.has('base'),
-     wiki:baseCfg.wiki&&caps.has('wiki'),
-     graph:dispatch==='smart'?(baseCfg.graph&&caps.has('graphLocal')&&wantLocal):(baseCfg.graph&&caps.has('graphLocal')),
-     global:dispatch==='smart'?(baseCfg.global&&caps.has('graphGlobal')&&wantGlobal):(baseCfg.global&&caps.has('graphGlobal'))
+     documentRecall:dispatch==='smart'?baseCfg.documentRecall:(baseCfg.documentRecall&&caps.has('base')),
+     wiki:dispatch==='smart'?baseCfg.wiki:(baseCfg.wiki&&caps.has('wiki')),
+     graph:useGraph,
+     global:useGraph
     });
     const res=retrievalPreviewV13(question,{config:effCfg});
     for(const h of (res?.hits||[])){
@@ -194,22 +196,42 @@ function af74RunAgentChat(forcedQ=''){
  if(stream)stream.scrollTop=stream.scrollHeight;
 }
 
-function af74JointHtml(rawJoint,activeCount,scope){
+function af74JointHtml(rawJoint,activeCount,scope,inModal=false){
  const joint=af74NormalizeJoint(rawJoint);
  const multi=activeCount>=2;
  const dis=!multi?' disabled':'';
  const isFixed=joint.dispatchMode==='fixed';
  const caps=new Set(joint.capabilities);
- return '<div class="af-joint-card">'
+ return '<div class="af-joint-card'+(inModal?' is-modal':'')+'">'
   +'<div class="af-panel-title" style="margin-bottom:10px"><h2>多库联合检索</h2><span class="af-chip '+(multi?'green':'')+'">'+(multi?'多库生效 · '+activeCount+' 个库':'单库沿用本库策略')+'</span></div>'
   +'<div class="af-joint-grid">'
    +'<div class="af-joint-item af-joint-wide"><label>检索调度方式</label><select data-af74-joint="'+scope+':dispatchMode"><option value="smart"'+(isFixed?'':' selected')+'>智能检索</option><option value="fixed"'+(isFixed?' selected':'')+'>固定检索</option></select></div>'
-   +'<div class="af-joint-item af-joint-wide af-cap-block"><div class="af-cap-row"><label>'+(isFixed?'检索方式':'允许调用的能力')+'</label><div class="af-cap-list">'+AF74_CAPABILITIES.map(([key,label])=>'<label class="af-cap-opt"><input type="checkbox" data-af74-cap="'+scope+':'+key+'"'+(caps.has(key)?' checked':'')+'><span>'+E(label)+'</span></label>').join('')+'</div></div><small class="af-cap-hint">'+(isFixed?'固定执行所选的可用检索方式，多种方式并行执行。':'根据用户问题自动选择已勾选且实际可用的检索能力。')+'</small></div>'
+   +(isFixed?'<div class="af-joint-item af-joint-wide af-cap-block"><div class="af-cap-row"><label>检索方式</label><div class="af-cap-list">'+AF74_CAPABILITIES.map(([key,label])=>'<label class="af-cap-opt"><input type="checkbox" data-af74-cap="'+scope+':'+key+'"'+(caps.has(key)?' checked':'')+'><span>'+E(label)+'</span></label>').join('')+'</div></div><small class="af-cap-hint">固定执行所选的可用检索方式，多种方式并行执行。</small></div>':'')
    +'<div class="af-joint-item"><label>多库统一重排</label>'+af74Switch('多库统一重排',!!joint.multiRerank,'data-af74-joint="'+scope+':multiRerank"'+dis)+'</div>'
    +'<div class="af-joint-item"><label>统一重排模型</label><select data-af74-joint="'+scope+':rerankModel"'+((!multi||!joint.multiRerank)?' disabled':'')+'>'+AF74_RERANK_MODELS.map(m=>'<option value="'+m+'"'+(joint.rerankModel===m?' selected':'')+'>'+m+'</option>').join('')+'</select></div>'
    +'<div class="af-joint-item"><label>最终相关性阈值</label><input type="number" min="0.01" max="1" step="0.01" data-af74-joint="'+scope+':threshold" value="'+E(joint.threshold)+'"'+dis+'></div>'
    +'<div class="af-joint-item"><label>最终 TopK</label><input type="number" min="1" max="20" step="1" data-af74-joint="'+scope+':topK" value="'+E(joint.topK)+'"'+dis+'></div>'
   +'</div></div>';
+}
+
+function af74AgentJointBar(rawJoint,activeCount){
+ const joint=af74NormalizeJoint(rawJoint);
+ const multi=activeCount>=2;
+ const summary=(joint.dispatchMode==='fixed'?'固定检索':'智能检索')+' · '+(multi?(joint.multiRerank?'统一重排（'+joint.rerankModel+'）':'关闭统一重排')+' · 阈值 '+joint.threshold+' · TopK '+joint.topK:'单库沿用本库策略');
+ return '<div class="af-joint-entry">'
+  +'<div class="af-joint-entry-main">'
+   +'<div class="af-joint-entry-title"><strong>多库联合检索</strong><span class="af-chip '+(multi?'green':'')+'">'+(multi?'多库生效 · '+activeCount+' 个库':'单库沿用本库策略')+'</span></div>'
+   +'<div class="af-joint-entry-summary">'+E(summary)+'</div>'
+  +'</div>'
+  +'<button type="button" class="af-gear-btn" data-action="af74-agent-joint-open" title="多库联合检索设置" aria-label="多库联合检索设置">'+af74Icon('settings','⚙')+'</button>'
+ +'</div>';
+}
+
+function af74RenderAgentJointDialog(){
+ const d=AF74_UI.agentJointDraft;if(!d)return;
+ const activeCount=AF74_STATE.agent.links.filter(l=>l.enabled&&af74FindKb(l.id)?.serviceStatus!=='disabled').length;
+ openModal('多库联合检索设置','<div class="af-node-form">'+af74JointHtml(d,activeCount,'agentDraft',true)+'</div>',btn('取消','modal-close')+btn('保存','af74-agent-joint-save','','primary','check'),true);
+ document.querySelector('#overlay .modal')?.classList.add('af-node-modal');
 }
 
 function af74InstallNav(){
@@ -241,7 +263,7 @@ function af74Open(page){
  closeModal();
  UI.page=page;
  AF74_UI.collapsed=false;
- history.replaceState(null,'','#'+page);
+ try{history.replaceState(null,'','#'+page);}catch{location.hash=page;}
  render();
 }
 
@@ -252,14 +274,13 @@ function af74Agent(){
  const nav=[['模','基础与模型','#2587ff'],['指','角色与指令','#0298ae'],['知','知识库','#009d70'],['技','技能','#7c40ef'],['具','工具','#5850e7'],['变','应用变量','#f46a12'],['忆','记忆与安全','#e52a89'],['接','开放接入','#079c91']];
  const quickPrompts=['合同验收和付款审核有哪些要求？','安全白皮书对权限隔离有什么要求？','任务跟踪与版本管理规范'];
  const middle=activeSec==='知识库'
-  ?'<div class="af-panel-title"><h2>关联知识库</h2>'+btn('添加知识库','af74-add-kb','','primary small','plus')+'</div>'
+  ?'<div class="af-panel-title"><h2>关联知识库</h2><div class="af-title-tools"><button type="button" class="af-gear-btn" data-action="af74-agent-joint-open" title="多库联合检索设置" aria-label="多库联合检索设置">'+af74Icon('settings','⚙')+'</button>'+btn('添加知识库','af74-add-kb','','primary small','plus')+'</div></div>'
    +(a.links.length
     ?'<table class="af-kb-table"><thead><tr><th>知识库</th><th>访问模式</th><th>优先级</th><th>启用</th><th>操作</th></tr></thead><tbody>'+a.links.map(k=>{
      const real=af74FindKb(k.id),disabledKb=real?.serviceStatus==='disabled';
      return '<tr><td><span class="af-kb-name" title="'+E(af74Name(k.id))+'">'+E(af74Name(k.id))+(disabledKb?' <span class="status red">已停用</span>':'')+'</span></td><td>'+E(k.mode==='read'?'可读取':'可检索')+'</td><td>'+k.priority+'</td><td>'+af74Switch('启用 '+af74Name(k.id),k.enabled&&!disabledKb,'data-af74-link="'+E(k.id)+'"'+(disabledKb?' disabled':''))+'</td><td><div class="af-table-actions"><button class="af-link" data-action="af74-link-config" data-id="'+E(k.id)+'">配置</button><button class="af-link danger" data-action="af74-link-remove" data-id="'+E(k.id)+'">移除</button></div></td></tr>';
     }).join('')+'</tbody></table>'
     :'<div class="empty"><h3>暂未关联知识库</h3></div>')
-   +af74JointHtml(a.joint,activeCount,'agent')
   :'<div class="af-panel-title"><h2>'+E(activeSec)+'</h2>'+btn('返回知识库','af74-section','知识库','soft small')+'</div><div class="notice">「'+E(activeSec)+'」沿用平台默认配置。</div>';
 
  const streamHtml=AF74_UI.chatMessages.length
@@ -274,7 +295,7 @@ function af74Details(){
  if(f.removed)return '<div class="af-empty-details"><p>请选择节点</p>'+btn('＋ 添加知识检索节点','af74-node-restore','','primary small')+'</div>';
  const capLabels=AF74_CAPABILITIES.filter(([k])=>j.capabilities.includes(k)).map(([,l])=>l).join('、');
  const outputs=[['分段内容','content','string'],['来源标题','title','string'],['来源文档','docName','string'],['相关度分数','score','number'],['内置元数据','metadata','object']];
- return '<div class="af-details-head"><strong><span style="color:#079d91;font-size:21px">▣</span><span>'+E(f.nodeName)+'<small>知识检索</small></span></strong><div><button class="af-link" data-action="af74-node-config" aria-label="编辑知识检索">'+af74Icon('edit','↗')+'</button><button class="af-link" data-action="af74-details-hide" aria-label="关闭节点详情">×</button></div></div><div class="af-details-scroll"><section class="af-details-section"><h3>基础信息</h3><div class="af-info-row"><span>节点名称</span><div>'+E(f.nodeName)+'</div></div><div class="af-info-row"><span>查询变量</span><div><code>'+E(f.queryVar||'{{start.query}}')+'</code></div></div><div class="af-info-row"><span>节点状态</span><div><span class="af-state">'+(f.enabled?'已启用':'已停用')+'</span></div></div></section><section class="af-details-section"><h3>关联知识库 <span style="color:#f15d63">*</span></h3><div class="af-info-row"><span>知识库</span><div class="af-selected">'+(f.kbs.length?f.kbs.map(id=>'<span>'+E(af74Name(id))+'</span>').join(''):'<span class="muted">未选择</span>')+'</div></div></section><section class="af-details-section"><h3>多库联合检索</h3><div class="af-info-row"><span>检索调度方式</span><div>'+(j.dispatchMode==='fixed'?'固定检索':'智能检索')+'</div></div><div class="af-info-row"><span>'+(j.dispatchMode==='fixed'?'检索方式':'允许调用的能力')+'</span><div>'+E(capLabels)+'</div></div><div class="af-info-row"><span>多库重排</span><div>'+(multi?(j.multiRerank?E(j.rerankModel):'关闭'):'沿用单库')+'</div></div><div class="af-info-row"><span>最终输出</span><div>'+(multi?'阈值 '+j.threshold+' · TopK '+j.topK:'沿用单库')+'</div></div></section><section class="af-details-section"><h3>输出变量</h3><div class="af-output"><strong>📥 召回的分段</strong><code>result</code><small>Array&lt;Object&gt;</small></div><div class="af-output-properties">result 对象属性</div>'+outputs.map(([label,key,type])=>'<div class="af-output"><span>'+label+'</span><code>'+key+'</code><small>'+type+'</small></div>').join('')+'<div class="af-output"><strong>召回的文件</strong><code>files</code><small>Array&lt;Object&gt;</small></div></section></div>';
+ return '<div class="af-details-head"><strong><span style="color:#079d91;font-size:21px">▣</span><span>'+E(f.nodeName)+'<small>知识检索</small></span></strong><div><button class="af-link" data-action="af74-node-config" aria-label="编辑知识检索">'+af74Icon('edit','↗')+'</button><button class="af-link" data-action="af74-details-hide" aria-label="关闭节点详情">×</button></div></div><div class="af-details-scroll"><section class="af-details-section"><h3>基础信息</h3><div class="af-info-row"><span>节点名称</span><div>'+E(f.nodeName)+'</div></div><div class="af-info-row"><span>查询变量</span><div><code>'+E(f.queryVar||'{{start.query}}')+'</code></div></div><div class="af-info-row"><span>节点状态</span><div><span class="af-state">'+(f.enabled?'已启用':'已停用')+'</span></div></div></section><section class="af-details-section"><h3>关联知识库 <span style="color:#f15d63">*</span></h3><div class="af-info-row"><span>知识库</span><div class="af-selected">'+(f.kbs.length?f.kbs.map(id=>'<span>'+E(af74Name(id))+'</span>').join(''):'<span class="muted">未选择</span>')+'</div></div></section><section class="af-details-section"><h3>多库联合检索</h3><div class="af-info-row"><span>检索调度方式</span><div>'+(j.dispatchMode==='fixed'?'固定检索':'智能检索')+'</div></div>'+(j.dispatchMode==='fixed'?'<div class="af-info-row"><span>检索方式</span><div>'+E(capLabels)+'</div></div>':'')+'<div class="af-info-row"><span>多库重排</span><div>'+(multi?(j.multiRerank?E(j.rerankModel):'关闭'):'沿用单库')+'</div></div><div class="af-info-row"><span>最终输出</span><div>'+(multi?'阈值 '+j.threshold+' · TopK '+j.topK:'沿用单库')+'</div></div></section><section class="af-details-section"><h3>输出变量</h3><div class="af-output"><strong>📥 召回的分段</strong><code>result</code><small>Array&lt;Object&gt;</small></div><div class="af-output-properties">result 对象属性</div>'+outputs.map(([label,key,type])=>'<div class="af-output"><span>'+label+'</span><code>'+key+'</code><small>'+type+'</small></div>').join('')+'<div class="af-output"><strong>召回的文件</strong><code>files</code><small>Array&lt;Object&gt;</small></div></section></div>';
 }
 
 function af74Flow(){
@@ -300,7 +321,7 @@ function af74MultiSummary(){
 function af74RenderNodeDialog(){
  const d=AF74_UI.draft;if(!d)return;
  const sources=af74Sources(true);
- const body='<div class="af-node-form"><h3>基础信息</h3><div class="af-form-row"><label for="af74NodeName">节点名称</label><input id="af74NodeName" maxlength="50" value="'+E(d.nodeName)+'"></div><div class="af-form-row"><label for="af74QueryVar">上游查询变量</label><select id="af74QueryVar">'+['{{start.query}}','{{start.user_question}}','{{intent.rewritten_query}}'].map(v=>'<option value="'+v+'"'+(d.queryVar===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div><div class="af-form-row"><label for="af74Show">在前台展示该节点</label>'+af74Switch('在前台展示该节点',d.show,'id="af74Show"')+'</div><div class="af-form-row"><label for="af74Enabled">启用该节点</label>'+af74Switch('启用该节点',d.enabled,'id="af74Enabled"')+'</div><div class="af-form-divider"></div><h3>关联知识库 <span style="color:#ee5366">*</span></h3><div class="af-form-row"><label>知识库</label><div><details class="af-multiselect"><summary id="af74MultiSummary">'+af74MultiSummary()+'</summary><div class="af-options">'+(sources.length?sources.map(k=>'<label><input type="checkbox" data-af74-node-kb="'+E(k.id)+'"'+(d.kbs.includes(k.id)?' checked':'')+'>'+E(k.name)+'</label>').join(''):'<div class="tiny muted" style="padding:8px">暂无已启用知识库</div>')+'</div></details></div></div><div class="af-form-divider"></div>'+af74JointHtml(d.joint,d.kbs.length,'flowDraft')+'<div class="af-form-error" id="af74NodeError"></div></div>';
+ const body='<div class="af-node-form"><h3>基础信息</h3><div class="af-form-row"><label for="af74NodeName">节点名称</label><input id="af74NodeName" maxlength="50" value="'+E(d.nodeName)+'"></div><div class="af-form-row"><label for="af74QueryVar">上游查询变量</label><select id="af74QueryVar">'+['{{start.query}}','{{start.user_question}}','{{intent.rewritten_query}}'].map(v=>'<option value="'+v+'"'+(d.queryVar===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div><div class="af-form-row"><label for="af74Show">在前台展示该节点</label>'+af74Switch('在前台展示该节点',d.show,'id="af74Show"')+'</div><div class="af-form-row"><label for="af74Enabled">启用该节点</label>'+af74Switch('启用该节点',d.enabled,'id="af74Enabled"')+'</div><div class="af-form-divider"></div><h3>关联知识库 <span style="color:#ee5366">*</span></h3><div class="af-form-row"><label>知识库</label><div><details class="af-multiselect"><summary id="af74MultiSummary">'+af74MultiSummary()+'</summary><div class="af-options">'+(sources.length?sources.map(k=>'<label><input type="checkbox" data-af74-node-kb="'+E(k.id)+'"'+(d.kbs.includes(k.id)?' checked':'')+'>'+E(k.name)+'</label>').join(''):'<div class="tiny muted" style="padding:8px">暂无已启用知识库</div>')+'</div></details></div></div><div class="af-form-divider"></div>'+af74JointHtml(d.joint,d.kbs.length,'flowDraft',true)+'<div class="af-form-error" id="af74NodeError"></div></div>';
  openModal('编辑节点 · 知识检索',body,btn('取消','modal-close')+btn('保存','af74-node-save','','primary','check'),true);
  document.querySelector('#overlay .modal')?.classList.add('af-node-modal');
 }
@@ -398,6 +419,11 @@ window.addEventListener('click',event=>{
   }
  }
  else if(a==='af74-add-kb')af74AddDialog();
+ else if(a==='af74-agent-joint-open'){AF74_UI.agentJointDraft=JSON.parse(JSON.stringify(af74NormalizeJoint(AF74_STATE.agent.joint)));af74RenderAgentJointDialog();}
+ else if(a==='af74-agent-joint-save'){
+  if(AF74_UI.agentJointDraft){AF74_STATE.agent.joint=af74NormalizeJoint(AF74_UI.agentJointDraft);AF74_UI.agentJointDraft=null;}
+  closeModal();af74Save(false);render();
+ }
  else if(a==='af74-add-save'){
   for(const kbid of AF74_UI.pick){
    if(!AF74_STATE.agent.links.some(k=>k.id===kbid))AF74_STATE.agent.links.push({id:kbid,mode:'search',priority:AF74_STATE.agent.links.length+1,enabled:true});
@@ -470,7 +496,7 @@ window.addEventListener('input',event=>{
  if(el?.id==='af74DebugInput'){AF74_UI.chatInput=el.value;return;}
  if(el?.hasAttribute?.('data-af74-joint')){
   const [scope,key]=el.dataset.af74Joint.split(':');
-  const target=scope==='flowDraft'?AF74_UI.draft?.joint:AF74_STATE.agent.joint;
+  const target=scope==='flowDraft'?AF74_UI.draft?.joint:scope==='agentDraft'?AF74_UI.agentJointDraft:AF74_STATE.agent.joint;
   if(!target)return;
   if(el.type==='number')target[key]=Number(el.value);
  }
@@ -486,7 +512,7 @@ window.addEventListener('change',async event=>{
  const el=event.target;
  if(el.hasAttribute?.('data-af74-cap')){
   const [scope,cap]=el.dataset.af74Cap.split(':');
-  const target=scope==='flowDraft'?AF74_UI.draft?.joint:AF74_STATE.agent.joint;
+  const target=scope==='flowDraft'?AF74_UI.draft?.joint:scope==='agentDraft'?AF74_UI.agentJointDraft:AF74_STATE.agent.joint;
   if(!target)return;
   const set=new Set(af74NormalizeJoint(target).capabilities);
   if(el.checked)set.add(cap);
@@ -497,16 +523,18 @@ window.addEventListener('change',async event=>{
   target.capabilities=AF74_CAPABILITIES.map(([k])=>k).filter(k=>set.has(k));
   event.stopImmediatePropagation();
   if(scope==='flowDraft'){af74CaptureNode();af74RenderNodeDialog();}
+  else if(scope==='agentDraft')af74RenderAgentJointDialog();
   else render();
   return;
  }
  if(el.hasAttribute?.('data-af74-joint')){
   const [scope,key]=el.dataset.af74Joint.split(':');
-  const target=scope==='flowDraft'?AF74_UI.draft?.joint:AF74_STATE.agent.joint;
+  const target=scope==='flowDraft'?AF74_UI.draft?.joint:scope==='agentDraft'?AF74_UI.agentJointDraft:AF74_STATE.agent.joint;
   if(!target)return;
   target[key]=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;
   event.stopImmediatePropagation();
   if(scope==='flowDraft'){af74CaptureNode();af74RenderNodeDialog();}
+  else if(scope==='agentDraft')af74RenderAgentJointDialog();
   else render();
   return;
  }

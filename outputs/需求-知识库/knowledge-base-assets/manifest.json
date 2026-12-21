@@ -11,8 +11,8 @@
         },
         {
           "path": "knowledge-base-assets/prototype/graph.js",
-          "bytes": 31506,
-          "sha256": "a0c7f5e8b4e7c0053206dc6f557a5b8d467357821a361a5d0d9da11a93c6e96d"
+          "bytes": 31497,
+          "sha256": "b51742bec8f25bb0c1e4d0113322d2f2550695a20548ce6a443ffab550ada1bd"
         },
         {
           "path": "knowledge-base-assets/prototype/data/lesson-document.js",
@@ -31,8 +31,8 @@
         },
         {
           "path": "knowledge-base-assets/prototype/app.js",
-          "bytes": 1251253,
-          "sha256": "0ee383eb35bc85e4142550b9f3e3e9724a7da5a195a044ebb0048cbc868ddf56"
+          "bytes": 1248849,
+          "sha256": "c54adb0d9961acb1edbd002e4b3bc5a5cf19a55d72c62a154616c55938a8034c"
         },
         {
           "path": "knowledge-base-assets/prototype/builtin-metadata.js",
@@ -41,23 +41,23 @@
         },
         {
           "path": "knowledge-base-assets/prototype/app-factory.js",
-          "bytes": 43490,
-          "sha256": "efcffa04828b3609df54afa9b29d19cafc826c9215c856b3ae6825d2bc71d800"
+          "bytes": 48753,
+          "sha256": "6f651206990181d004554415593ee65ef57fd1fabfdbf783cd737db1f6b74a88"
         },
         {
           "path": "knowledge-base-assets/prototype/app-factory.css",
-          "bytes": 16796,
-          "sha256": "197b6aeaaae91c7ece83c0cef69fe8ddcb978410572bf83b05e9b4ed6889b629"
+          "bytes": 17727,
+          "sha256": "d45d2b57d7eae1122c2300c28c28380cd5042008c123a60772818d3e4ae94c7e"
         }
       ]
     },
     "knowledge-base-requirements-v46.html": {
-      "htmlBytes": 53458,
+      "htmlBytes": 52919,
       "resources": [
         {
           "path": "knowledge-base-assets/requirements/styles.css",
-          "bytes": 17522,
-          "sha256": "5d60cad520d4a4b1add2d65a154986b36eea236581caafc065ae792173b6cbe6"
+          "bytes": 18096,
+          "sha256": "917a068b3385b288534371521a67e159900956300e5f09626fb72712c7678f40"
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F01.js",
@@ -81,13 +81,13 @@
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F05.js",
-          "bytes": 10444,
-          "sha256": "54f0c18f1c24dbc754ea560d77185e3a234e5639131808267fb9a48e418ed5dc"
+          "bytes": 10423,
+          "sha256": "f7a24f1fd9f8632a2eca38b29d3ed573eaf2974c0ec665e83fbec2baea1be964"
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F06.js",
-          "bytes": 8075,
-          "sha256": "9245acbadc8d4ee0b85f28d0fc0a7c52e5b8083e8af1fd4dc0c52ecfc7ab272d"
+          "bytes": 8068,
+          "sha256": "c61384cb0d9142652780a0f1ba837b46b435ccbe495f4ec3f1be25e9fd6929bf"
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F07.js",
@@ -101,18 +101,18 @@
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F09.js",
-          "bytes": 9238,
-          "sha256": "42e40c8603abfbe4b0e7d4fb2650424be32c2d37902d566f3121bd1988445725"
+          "bytes": 9210,
+          "sha256": "70c4b0558080fc762d17c3cb1bfb622aaa087c918e92e2e856812dd440898efe"
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F10.js",
-          "bytes": 7829,
-          "sha256": "c6c76e146f19994d0ef080b9b8f4c67e7d75325c4c814e486b9ec2704c264391"
+          "bytes": 7846,
+          "sha256": "94417fcbca9d1a51b66e8d307897dd9ab604ac989c248f93e16dbc508c1469e7"
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F11.js",
-          "bytes": 9392,
-          "sha256": "efb73f66e857d2740bfd73f0925b9262ec52d44376cf5ef4e14d34f082032c99"
+          "bytes": 9410,
+          "sha256": "b39cf26c3afd0d1c80b971f8da0d5b94088525a5cf8c49747f437c338c17da2a"
         },
         {
           "path": "knowledge-base-assets/requirements/flows/F12.js",
