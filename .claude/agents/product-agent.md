@@ -91,6 +91,10 @@ tools: Read, Grep, Glob, Write, Edit
 
 触发：`/tianshu-doc` 或天枢平台场景设计意图。当用户提出天枢场景需求且表达「不知道该用什么架构/应用还是技能」时，优先走本 Skill 而非通用 product-start。
 
+### prototype-studio（组件化版本原型，v4.3 新增）
+
+负责所有涉及界面的需求/场景需求/现状补录的原型先行与版本化构建（`rules/原型版本与质量规则.md`）。基于所属平台最新原型版本做组件拆装（插槽 / 继承 / 新组件），配套三套数据场景（`dummy-dataset`）、干净文案（`ux-copy` + R9 无解释文字）、可执行操作路径（`test-scenarios`），并通过 `tools/proto/check.mjs`（C1–C12）自检后刷新 `outputs/原型中心.html`。
+
 ### context-maintain（预留）
 
 产品上下文维护工作流，用于更新 `context/products/` 下的业务文档。

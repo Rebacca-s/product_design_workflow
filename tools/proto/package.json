@@ -1,0 +1,11 @@
+{
+  "name": "product-design-proto-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Component-based versioned prototype hub & automated quality checker for product_design_workflow",
+  "dependencies": {
+    "marked": "^15.0.0",
+    "playwright-core": "^1.50.0"
+  }
+}

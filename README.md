@@ -1,4 +1,29 @@
-# 产品设计工作流 — AI 产品设计总导演（v4.1 增强版）
+# 产品设计工作流（v5.0：默认 3 入口 + `req-flow`）
+
+## 日常只需记住 3 个入口（平时直接说人话即可）
+
+| 入口 | 什么时候用 | 产出 |
+|---|---|---|
+| **`req-flow`**（做需求） | 新建需求、改功能、头脑风暴、澄清、做原型、写 spec | `01_需求简报.md`（含业务流程图）+ `02_原型.html` / `原型查看.html` + `03_spec.md`（锁定 GitHub Spec Kit 结构）+ `04_质检报告.md` + `README_给研发.md` |
+| **`prd-review`**（查问题） | 检查/评审现有方案、找漏洞、红队 | 评审报告（不擅自改文件） |
+| **`frontend-implement`**（写代码） | 按已确认的原型和 spec 改真实前端代码 | 前端代码修改 |
+
+> 其余子工具（`brainstorming`、`spec-forge/idea`、`grilling`、`process-doc`、`strategy-red-team`、检查脚本）全部内置在 `req-flow` 内部自动调用。历史 `outputs/` 目录不迁移。
+
+### `req-flow` 工具命令（位于 `tools/proto/reqflow/`，共用 `tools/proto/node_modules`）
+
+```bash
+node tools/proto/reqflow/new.mjs "<需求名>"                 # 新建或续跑（重名默认拒覆写；--backup-reset 先备份再重建）
+node tools/proto/reqflow/proto-check.mjs "outputs/<需求名>/02_原型.html"
+node tools/proto/reqflow/spec-check.mjs "outputs/<需求名>"
+node tools/proto/reqflow/verify.mjs                         # 运行正反 fixtures 与 file:// spike 自测
+```
+
+原型模式边界见 [ADR-001](docs/decisions/0001-reqflow-single-file-prototype.md)。需挂到原型中心做多版本演进时，明说「挂到原型中心 / 用旧流程」。
+
+---
+
+## 旧版说明（v4.1 / v4.3，保留备查）
 
 从模糊需求到研发交付物的完整产品设计工作流引擎。
 
@@ -199,6 +224,21 @@ Master Agent 会自动识别意图并路由到对应的 Agent 和 Skill。
 | 跳过 Agent 直接改代码 | 前端修改必须经过 Frontend Agent |
 | 评审不经过 Review Agent | 检查/审核必须经过 prd-review |
 | 因无 Skill 名就跳过 | 路由自动完成，不依赖用户显式输入 |
+
+## 原型中心与版本化工具链（v4.3 新增）
+
+- **唯一入口**：直接用浏览器双击 `outputs/原型中心.html`（离线可用，无需起服务），支持按平台切换版本、查看组件级差异、高亮本版变更、左右对比、切换三套数据场景（首次使用 / 日常 / 使用一年后）与角色、查看对应需求文档和平台覆盖清单。
+- **常用命令**（详见 `tools/proto/README.md`）：
+  ```bash
+  cd tools/proto && npm install
+  node tools/proto/hub.mjs init-platform 天枢知行平台
+  node tools/proto/hub.mjs new-version 天枢知行平台 "海报助手" --kind 场景需求 --req outputs/海报助手
+  node tools/proto/hub.mjs fork 天枢知行平台 page.worker-list
+  node tools/proto/hub.mjs diff 天枢知行平台 V0 V1
+  node tools/proto/hub.mjs freeze 天枢知行平台 V0
+  node tools/proto/hub.mjs build
+  node tools/proto/check.mjs 天枢知行平台
+  ```
 
 ## 未来可扩展
 

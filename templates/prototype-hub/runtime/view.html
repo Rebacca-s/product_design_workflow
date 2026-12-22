@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原型视图</title>
+  <style id="proto-hl-css">
+    body.proto-hl [data-proto-changed="true"] {
+      outline: 2px dashed #f59e0b !important;
+      outline-offset: 2px;
+      position: relative;
+    }
+  </style>
+  <style id="platform-css"></style>
+</head>
+<body>
+  <div id="proto-root"></div>
+  <div id="modal" class="overlay hide"></div>
+  <div id="toast" class="toast hide"></div>
+  <script src="data-kit.js"></script>
+  <script src="runtime.js"></script>
+  <script src="../_index.js"></script>
+  <script>
+    (async function boot() {
+      const params = new URLSearchParams(location.search);
+      const platformName = params.get('p') || '';
+      const versionId = params.get('v') || 'V0';
+      let scenario = params.get('data') || 'normal';
+      let role = params.get('role') || '';
+      let highlight = params.get('hl') === '1';
+
+      const index = window.__PROTO_INDEX__;
+      if (!index || !index.platforms || !index.platforms[platformName]) {
+        document.getElementById('proto-root').textContent = '未找到平台：' + platformName;
+        return;
+      }
+      const pInfo = index.platforms[platformName];
+      const baseDir = '../' + encodeURIComponent(platformName);
+
+      // 1. Load platform definition
+      await Proto.loadScript(`${baseDir}/platform.js`);
+      const platform = Proto.getPlatform();
+      if (!role && platform.roles && platform.roles.length) role = platform.roles[0].id;
+
+      // Inject platform CSS
+      if (platform.css) {
+        document.getElementById('platform-css').textContent = platform.css;
+      }
+      document.title = `${platform.title || platformName} · ${versionId}`;
+
+      // 2. Load all version manifests for this platform
+      for (const v of pInfo.versions) {
+        await Proto.loadScript(`${baseDir}/versions/${encodeURIComponent(v.id)}.js`);
+      }
+
+      // 3. Resolve effective version
+      const eff = Proto.resolveVersion(versionId);
+
+      // 4. Load required data modules
+      const loadedScripts = new Set();
+      async function ensureScript(url) {
+        if (loadedScripts.has(url)) return;
+        loadedScripts.add(url);
+        await Proto.loadScript(url);
+      }
+
+      for (const [dataId, ver] of Object.entries(eff.data)) {
+        await ensureScript(`${baseDir}/data/${encodeURIComponent(dataId)}/${ver}.js`);
+      }
+
+      // 5. Load required components + recursively load any `extends` base components
+      async function ensureComponent(compId, ver) {
+        const url = `${baseDir}/components/${encodeURIComponent(compId)}/${ver}.js`;
+        await ensureScript(url);
+        const def = Proto.getComponent(compId, ver);
+        if (def && def.extends) {
+          await ensureComponent(def.extends[0], def.extends[1]);
+        }
+      }
+
+      for (const [compId, ver] of Object.entries(eff.use)) {
+        await ensureComponent(compId, ver);
+      }
+      for (const slotItems of Object.values(eff.slots)) {
+        for (const it of slotItems) {
+          await ensureComponent(it.comp, it.ver);
+        }
+      }
+
+      // 6. State storage isolated by platform + version + scenario
+      const stores = new Map();
+      function storageKey(dataId) {
+        return `proto_v1::${platformName}::${versionId}::${scenario}::${dataId}`;
+      }
+      function loadDataStore(dataId) {
+        if (stores.has(dataId)) return stores.get(dataId);
+        const ver = eff.data[dataId];
+        if (!ver) return null;
+        const def = Proto.getData(dataId, ver);
+        if (!def) return null;
+        let state = null;
+        try {
+          const raw = localStorage.getItem(storageKey(dataId));
+          if (raw) state = JSON.parse(raw);
+        } catch (e) {}
+        if (!state) {
+          state = def.build ? def.build(scenario, Proto.dataKit.createKit(`${platformName}:${versionId}:${dataId}:${scenario}`)) : {};
+        }
+        const wrapper = {
+          def,
+          state,
+          save() {
+            try { localStorage.setItem(storageKey(dataId), JSON.stringify(wrapper.state)); } catch (e) {}
+          },
+          reset() {
+            try { localStorage.removeItem(storageKey(dataId)); } catch (e) {}
+            wrapper.state = def.build ? def.build(scenario, Proto.dataKit.createKit(`${platformName}:${versionId}:${dataId}:${scenario}`)) : {};
+            wrapper.save();
+          },
+        };
+        stores.set(dataId, wrapper);
+        if (def.entity && def.inspect) {
+          Proto.registerEntity(def.entity, () => def.inspect(wrapper.state));
+        }
+        return wrapper;
+      }
+
+      // Pre-init all data stores so stats() works immediately
+      for (const dataId of Object.keys(eff.data)) {
+        loadDataStore(dataId);
+      }
+
+      // 7. Routing & Rendering
+      function parseRoute() {
+        const h = location.hash || '';
+        const cleaned = h.replace(/^#/, '');
+        if (cleaned) return cleaned;
+        if (eff.routes.length) return eff.routes[0].path;
+        return platform.defaultRoute || '/home';
+      }
+
+      let currentRoute = parseRoute();
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hide');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hide'), 2600);
+      }
+
+      function showModal(html, wide = false) {
+        const overlay = document.getElementById('modal');
+        overlay.innerHTML = `<div class="modal ${wide ? 'large' : ''}">${html}</div>`;
+        overlay.classList.remove('hide');
+      }
+
+      function closeModal() {
+        const overlay = document.getElementById('modal');
+        overlay.classList.add('hide');
+        overlay.innerHTML = '';
+      }
+
+      document.getElementById('modal').addEventListener('click', (e) => {
+        if (e.target.id === 'modal') closeModal();
+      });
+
+      function navigate(route) {
+        if (!route) return;
+        currentRoute = route;
+        if (location.hash !== '#' + route) {
+          history.replaceState(null, '', '#' + route);
+        }
+        render();
+        notifyParent('proto:route', { route: currentRoute });
+      }
+
+      function renderSlot(slotKey, extraCtx = {}) {
+        const items = eff.slots[slotKey] || [];
+        if (!items.length) return '';
+        return items.map((it) => {
+          const comp = Proto.resolveComponent(it.comp, it.ver);
+          const changed = eff.changedComponents.has(it.comp) ? ' data-proto-changed="true"' : '';
+          const html = comp.render ? comp.render(Object.assign(makeCtx(), extraCtx)) : '';
+          return `<span class="proto-slot-item" data-comp="${it.comp}@${it.ver}"${changed}>${html}</span>`;
+        }).join('');
+      }
+
+      function mountSlots(container, extraCtx = {}) {
+        container.querySelectorAll('[data-slot-key]').forEach((el) => {
+          const key = el.getAttribute('data-slot-key');
+          const items = eff.slots[key] || [];
+          for (const it of items) {
+            const comp = Proto.resolveComponent(it.comp, it.ver);
+            if (comp.mount) comp.mount(el, Object.assign(makeCtx(), extraCtx));
+          }
+        });
+      }
+
+      function makeCtx() {
+        return {
+          platform,
+          platformName,
+          versionId,
+          effective: eff,
+          scenario,
+          role,
+          route: currentRoute,
+          navigate,
+          render,
+          toast,
+          showModal,
+          closeModal,
+          getStore: loadDataStore,
+          getComp: (id) => {
+            const v = eff.use[id];
+            return v ? Proto.resolveComponent(id, v) : null;
+          },
+          renderSlot,
+          mountSlots,
+          isChanged: (compId) => eff.changedComponents.has(compId),
+          E: Proto.escapeHtml,
+          clone: Proto.clone,
+        };
+      }
+
+      function render() {
+        document.body.classList.toggle('proto-hl', highlight);
+        const rootEl = document.getElementById('proto-root');
+        const ctx = makeCtx();
+        const routeDef = eff.routes.find((r) => r.path === currentRoute) || eff.routes[0] || null;
+        const shellId = (routeDef && routeDef.shell) || platform.defaultShell || Object.keys(eff.use).find((k) => k.startsWith('shell.'));
+        const shellVer = shellId ? eff.use[shellId] : null;
+        const shellComp = shellVer ? Proto.resolveComponent(shellId, shellVer) : null;
+
+        if (!shellComp) {
+          rootEl.innerHTML = '<div style="padding:32px">未配置平台外壳</div>';
+          return;
+        }
+
+        const pageComp = routeDef && eff.use[routeDef.comp]
+          ? Proto.resolveComponent(routeDef.comp, eff.use[routeDef.comp])
+          : null;
+
+        shellComp.render(rootEl, ctx, pageComp, routeDef);
+        mountSlots(rootEl);
+      }
+
+      function notifyParent(type, payload = {}) {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(Object.assign({ type, platform: platformName, version: versionId }, payload), '*');
+        }
+      }
+
+      window.addEventListener('message', (e) => {
+        const msg = e.data || {};
+        if (!msg || typeof msg.type !== 'string') return;
+        if (msg.type === 'proto:navigate') {
+          navigate(msg.route);
+        } else if (msg.type === 'proto:scenario') {
+          scenario = msg.scenario || 'normal';
+          stores.clear();
+          for (const dataId of Object.keys(eff.data)) loadDataStore(dataId);
+          closeModal();
+          render();
+        } else if (msg.type === 'proto:role') {
+          role = msg.role || role;
+          render();
+        } else if (msg.type === 'proto:highlight') {
+          highlight = Boolean(msg.enabled);
+          document.body.classList.toggle('proto-hl', highlight);
+        } else if (msg.type === 'proto:reset') {
+          for (const w of stores.values()) w.reset();
+          closeModal();
+          render();
+          toast('数据已重置');
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const next = parseRoute();
+        if (next !== currentRoute) {
+          currentRoute = next;
+          render();
+          notifyParent('proto:route', { route: currentRoute });
+        }
+      });
+
+      render();
+
+      window.__PROTO__ = {
+        ready: true,
+        platform: platformName,
+        version: versionId,
+        get scenario() { return scenario; },
+        get role() { return role; },
+        get route() { return currentRoute; },
+        effective: eff,
+        navigate,
+        setScenario(s) {
+          scenario = s;
+          stores.clear();
+          for (const dataId of Object.keys(eff.data)) loadDataStore(dataId);
+          closeModal();
+          render();
+        },
+        setRole(r) {
+          role = r;
+          render();
+        },
+        setHighlight(flag) {
+          highlight = Boolean(flag);
+          document.body.classList.toggle('proto-hl', highlight);
+        },
+        reset() {
+          for (const w of stores.values()) w.reset();
+          closeModal();
+          render();
+        },
+        stats: () => Proto.getStats(),
+        get: (entity, id) => Proto.getEntityItem(entity, id),
+      };
+
+      notifyParent('proto:ready', {
+        route: currentRoute,
+        routes: eff.routes,
+        roles: platform.roles || [],
+      });
+    })().catch((err) => {
+      console.error(err);
+      document.getElementById('proto-root').innerHTML =
+        `<pre style="padding:20px;color:#b91c1c;white-space:pre-wrap">${err.stack || err.message}</pre>`;
+    });
+  </script>
+</body>
+</html>

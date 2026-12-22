@@ -1,0 +1,224 @@
+{
+  "spec_name": "客户资源开发助手 · FDE-SPEC",
+  "version": "1.1",
+  "pages": [
+    {
+      "page_id": "page_a_strategy_workbench",
+      "page_title": "页面 A · 拓客需求发起、个人风鸟密钥鉴权与检索策略确认工作台",
+      "page_type": "form",
+      "source": "created",
+      "route_path": "B_新建填报与对话确认页",
+      "shell": {
+        "type": "workbench",
+        "source_template": "assets/主页面通用模板.html",
+        "data_shell": "workbench",
+        "topbar": {
+          "title": "客户资源开发助手 · 深圳企服渠道与制造业直客拓客",
+          "actions": ["个人风鸟日额度 32/50 剩余", "关闭", "更多"]
+        },
+        "sidebar": {
+          "brand": "天枢知行平台",
+          "nav_groups": ["工作台（企业知识 / 智能工作台 / 任务中心）", "专项应用（客户资源开发助手 / 销售作战助手）"],
+          "recent": ["深圳财税渠道代理商拓客-1215", "东莞精密制造直客实控人锁号-1214", "指定企业深度背调-宏锐精密"]
+        },
+        "artifacts": {
+          "title": "产物 · 本次会话",
+          "cards": [
+            "补充防撞排重表_华南12月.xlsx（格式白名单已核验）",
+            "检索策略单_QD2026121501.json（个人Key已鉴权）"
+          ]
+        }
+      },
+      "layout": {
+        "columns": 3,
+        "adaptive_height": true,
+        "regions": [
+          {
+            "id": "sidebar",
+            "position": "left",
+            "width": "186px",
+            "elements": ["平台品牌栏", "工作台导航分组", "最近拓客会话列表"]
+          },
+          {
+            "id": "main",
+            "position": "center",
+            "width": "1fr",
+            "elements": [
+              "会话标题顶栏与当前用户风鸟免费额度实时状态条",
+              "用户输入诉求与可选上传排重/待查企业表格回执（含上传附件格式白名单 xlsx/xls/csv 校验结果）",
+              "检索策略确认卡（顶置必填「我的风鸟 API Key」掩码输入框与鉴权余量校验、场景 S01/S02/S03、地区、行业词、初筛上限、双知识库绑定、前置自动深度研究开关）",
+              "底部对话与表格附件输入栏"
+            ]
+          },
+          {
+            "id": "artifacts",
+            "position": "right",
+            "width": "232px",
+            "elements": ["产物标题栏", "已通过格式白名单校验的表格附件卡", "策略与额度预算快照卡"]
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "我的风鸟 API Key（个人账号每日免费50次）",
+          "key": "user_riskbird_api_key",
+          "type": "secret_string",
+          "required": true,
+          "widget": "password-input-with-verify",
+          "placeholder": "粘贴风鸟个人中心 riskbird.com/center/apiKey 密钥（仅直传风鸟接口，严禁进大模型）"
+        },
+        {
+          "name": "拓客场景模式",
+          "key": "scene_mode",
+          "type": "enum",
+          "required": true,
+          "widget": "segmented-radio",
+          "options": ["S01 渠道代理商发现", "S02 企业家直客发现", "S03 指定企业研究"]
+        },
+        {
+          "name": "目标城市与区县",
+          "key": "target_region",
+          "type": "string",
+          "required": true,
+          "widget": "input"
+        },
+        {
+          "name": "目标行业或拟推国财产品",
+          "key": "industry_or_product",
+          "type": "string",
+          "required": true,
+          "widget": "input-with-kb-suggest",
+          "kb_source": "国财产品与目标客群知识库（含企业产品介绍、直客/渠道画像、合作模式简介、标杆案例摘要）"
+        },
+        {
+          "name": "本次风鸟初筛企业上限",
+          "key": "riskbird_batch_limit",
+          "type": "number",
+          "required": true,
+          "widget": "number-slider",
+          "constraint": "1~25，基于当前用户个人风鸟 Key 当日剩余免费次数动态锁定上限"
+        },
+        {
+          "name": "防撞排重知识库",
+          "key": "dedup_kb_id",
+          "type": "string",
+          "required": true,
+          "widget": "readonly-badge",
+          "default": "防撞排重客户底表库（最新有效版 · 按18位信用代码+企业全称字面100%精确排重）"
+        },
+        {
+          "name": "可选补充排重或待查企业表格（上传附件格式白名单）",
+          "key": "upload_files",
+          "type": "file",
+          "required": false,
+          "widget": "file-upload",
+          "whitelist": ["xlsx", "xls", "csv"]
+        },
+        {
+          "name": "二要素匹配企业自动深度研究",
+          "key": "auto_deep_research",
+          "type": "bool",
+          "required": true,
+          "widget": "switch",
+          "default": true,
+          "desc": "前置开启后，凡易选宝姓名+11位个人手机号二要素匹配一致的目标企业，自动触发联网深度研究并聚合写入单文件《企业销售情报档案.html》，中途免二次确认"
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": "上传附件",
+          "action": "执行上传附件格式白名单（xlsx/xls/csv）过滤与表头相关性校验，非白名单格式即时提醒并入 pending_list（不阻断主链）",
+          "state": "uploaded→type_checked"
+        },
+        {
+          "trigger": "填入或更换个人风鸟 API Key",
+          "action": "调用风鸟工具节点执行轻量鉴权与当日剩余额度查询（401提示重填，429提示换Key或直传现成工商表），密钥不进大模型 Prompt",
+          "state": "key_input→key_verified"
+        },
+        {
+          "trigger": "切换前置自动深挖开关",
+          "action": "锁定二要素匹配成功后是否自动直通生成单文件汇总情报档案 HTML",
+          "state": "auto_on↔manual_pick"
+        },
+        {
+          "trigger": "点击确认策略并启动核验",
+          "action": "透传个人风鸟 Key 依次执行风鸟初筛、字面精确防撞、唯一实控人跨企同实控穿透扩号、11位手机号与同批重号代账号清洗、易选宝二要素短路锁号与单文件情报 HTML 聚合渲染",
+          "state": "strategy_confirmed→running→done"
+        }
+      ],
+      "style_tokens": {"primary": "#2f6bff", "amber": "#e8912d", "green": "#1f9d6b", "red": "#d94a4a", "purple": "#7a5cf0", "radius": "14px", "font": "PingFang SC"}
+    },
+    {
+      "page_id": "page_b_result_workbench",
+      "page_title": "页面 B · 一级《客户资源清单》与单文件二级《企业销售情报档案》交付结果页",
+      "page_type": "interactive",
+      "source": "created",
+      "route_path": "B_处理成果结果页",
+      "shell": {
+        "type": "workbench",
+        "source_template": "assets/主页面通用模板.html",
+        "data_shell": "workbench",
+        "topbar": {
+          "title": "客户资源开发助手 · 核验与深度研究成果（批次 QD-20261215-01）",
+          "actions": ["导出一级清单 Excel", "打开/下载单文件汇总情报档案 HTML"]
+        },
+        "sidebar": {
+          "brand": "天枢知行平台",
+          "nav_groups": ["工作台", "专项应用"],
+          "recent": ["深圳财税渠道代理商拓客-1215（已完成）", "东莞精密制造直客实控人锁号-1214"]
+        },
+        "artifacts": {
+          "title": "产物 · 本次会话（3 份核心交付物）",
+          "cards": [
+            "一级_客户资源清单_QD2026121501.xlsx（12家净候选总表）",
+            "二级_企业销售情报档案_QD2026121501.html（单HTML含7位实控人·侧栏按姓名切换）",
+            "pending_list_待确认与未锁号清单_QD2026121501.xlsx（5项闭环清单）"
+          ]
+        }
+      },
+      "layout": {
+        "columns": 3,
+        "adaptive_height": true,
+        "regions": [
+          {"id": "sidebar", "position": "left", "width": "186px", "elements": ["平台品牌栏", "工作台导航", "历史批次记录"]},
+          {
+            "id": "main",
+            "position": "center",
+            "width": "1fr",
+            "elements": [
+              "批次漏斗汇总指标条（初筛与排重净候选数 / 跨企提取合规11位手机号数 / 易选宝二要素锁号并入汇总HTML数 / pending_list 待确认数）",
+              "一级《客户资源清单》交互表格（含手动复选框补跑深度研究按钮、唯一实控人姓名、已核验11位实名手机号、跨企穿透来源企业、A/B/C匹配分）",
+              "单文件二级《企业销售情报档案.html》内嵌预览区（左侧实控人姓名切换侧边栏 + 右侧6大模块情报详情视图）",
+              "标准交付产物清单（3 张卡片均支持点击弹出 1:1 终态真实预览浮层并下载独立样例文件）"
+            ]
+          },
+          {"id": "artifacts", "position": "right", "width": "232px", "elements": ["一级Excel总表卡", "二级单文件汇总情报HTML卡", "pending_list闭环清单卡", "整批打包下载按钮"]}
+        ]
+      },
+      "fields": [],
+      "interactions": [
+        {
+          "trigger": "在单文件情报档案 HTML 左侧边栏点击任意实际控制人姓名",
+          "action": "右侧主视图零刷新即时切换展示该实控人及对应目标企业的 6 大模块完整情报档案",
+          "state": "controller_a↔controller_b"
+        },
+        {
+          "trigger": "点击标准交付产物清单任意一项（一级 Excel / 二级单文件 HTML / pending_list 清单）",
+          "action": "弹出 1:1 真实终态预览器（支持 Sheet 切换、左侧实控人姓名实时切换、表格/JSON 视图切换及独立样例文件下载）",
+          "state": "spec_card→deliverable_modal_open"
+        },
+        {
+          "trigger": "勾选一级清单任意未深挖企业并点击补跑深度研究",
+          "action": "针对补选企业触发联网深度研究，并将新生成的企业档案追加合并回同批次同一个汇总《企业销售情报档案.html》文件中",
+          "state": "unmatched_picked→merged_html_updated"
+        },
+        {
+          "trigger": "点击待确认清单回流重跑",
+          "action": "重传合规 xlsx/xls/csv 排重表、更换有效个人风鸟 Key 或补充线索后回流至上游节点重新归集核验",
+          "state": "pending→reflow→done"
+        }
+      ],
+      "style_tokens": {"primary": "#2f6bff", "amber": "#e8912d", "green": "#1f9d6b", "red": "#d94a4a", "purple": "#7a5cf0", "radius": "14px", "font": "PingFang SC"}
+    }
+  ]
+}

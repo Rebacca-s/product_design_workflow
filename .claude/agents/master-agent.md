@@ -53,7 +53,9 @@ tools: Read, Grep, Glob
 | 能力 | Domain Agent | 默认 Skill |
 |------|-------------|-----------|
 | 产品需求设计 | Product Agent | product-start |
-| PRD 评审 | Review Agent | prd-review |
+| 天枢场景设计 | Product Agent | tianshu-doc |
+| 组件化原型与版本 | Product Agent | prototype-studio |
+| PRD 评审与红队 | Review Agent | prd-review |
 | 前端实现 | Frontend Agent | frontend-implement |
 | 产品上下文维护 | Product Agent | context-maintain |
 | 架构分析 | Architecture Agent | architecture-review |
@@ -73,12 +75,14 @@ tools: Read, Grep, Glob
 - "这个列表需要什么字段"、"这个功能怎么设计"
 - "这段需求帮我改一下"、"前面设计的逻辑有问题"
 - "按我说的修改后完整发我"
+- 涉及原型、界面、原型中心、版本切换、版本差异、组件拆装、现状补录、场景结果、示例数据 → Product Agent → `prototype-studio`
 
 以下表达应自动路由到 **Review Agent**：
 
 - "帮我看看有没有问题"、"逻辑合理吗"、"有没有漏洞"
 - "检查一下"、"审核一下"、"是否完整"、"有没有遗漏"
 - "研发能不能直接做"、"测试能不能写用例"、"这里会不会冲突"
+- "红队"、"挑战假设"、"风险预演"、"上线失败倒推" → Review Agent → `prd-review`（含 `strategy-red-team` / `pre-mortem` / `design-critique`）
 
 以下表达应自动路由到 **Frontend Agent**：
 

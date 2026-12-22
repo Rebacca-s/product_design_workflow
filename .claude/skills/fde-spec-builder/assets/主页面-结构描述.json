@@ -1,0 +1,132 @@
+{
+  "page_type": "common",
+  "source": "reference_image",
+  "shell": {
+    "type": "workbench",
+    "source_template": "assets/主页面通用模板.html",
+    "data_shell": "workbench",
+    "topbar": {"title": "{{会话标题}}", "actions": ["关闭", "更多"]},
+    "sidebar": {
+      "brand": "{{平台名称}}",
+      "nav_groups": ["工作台", "专项任务", "最近会话"],
+      "items_source": "regions_detail.sidebar"
+    },
+    "artifacts": {
+      "title": "产物",
+      "cards_source": "regions_detail.artifacts.cards"
+    },
+    "rule": "骨架固定、领域内容可替换；所有页面原型必须带此底图，禁止裸表单卡片"
+  },
+  "page_name": "对话式智能工作台主页面（天覆知行平台）",
+  "description": "通用三栏对话工作台：左侧全局导航 + 中间对话工作区 + 右侧产物区。领域内容（应用名、会话名、文件、产物）全部参数化，新页面替换数据即可复用。",
+
+  "layout": {
+    "columns": 3,
+    "regions": [
+      {
+        "id": "sidebar",
+        "position": "left",
+        "width": "200px",
+        "elements": ["平台Logo", "主导航组", "专项任务组", "最近会话列表", "底部用户信息"]
+      },
+      {
+        "id": "main",
+        "position": "center",
+        "width": "flex(1)",
+        "elements": ["会话标题栏", "消息流区", "底部输入区"]
+      },
+      {
+        "id": "artifacts",
+        "position": "right",
+        "width": "220px",
+        "elements": ["产物区标题", "产物卡片列表"]
+      }
+    ]
+  },
+
+  "regions_detail": {
+    "sidebar": {
+      "logo": {"text": "{{平台名称}}", "subtext": "{{平台英文}}", "icon": "logo"},
+      "nav_groups": [
+        {"title": "工作台", "items": ["企业知识", "智能工作台", "本体问答", "任务中心"]},
+        {"title": "专项任务", "items": ["报告项目"]}
+      ],
+      "recent_group": {"title": "最近", "items": ["新对话", "{{会话列表...}}"]},
+      "footer": {"avatar": true, "user": "{{用户名}}", "badge": 2}
+    },
+    "main": {
+      "header": {"close": true, "title": "{{会话标题}}", "actions": ["最小化", "更多"]},
+      "message_flow": [
+        {"type": "user_action", "text": "{{用户触发的操作，如选择数字员工}}", "style": "blue-pill"},
+        {"type": "expand_hint", "text": "展开思考过程与推理链", "style": "link"},
+        {"type": "task_card", "title": "{{任务名}}", "subtitle": "{{状态描述}}", "status": "已完成", "style": "purple-gradient"},
+        {"type": "file_card", "name": "{{文件名.xlsx}}", "meta": "xlsx 3.0 MB", "action": "下载"},
+        {"type": "msg_meta", "time": "{{时间}}", "actions": ["复制", "重新生成"]}
+      ],
+      "input_area": {
+        "placeholder": "告诉[{{助手名}}]什么？/ 引用技能，@引用应用",
+        "tools": ["附件", "技能", "应用", "连接器", "联网"],
+        "send_button": true,
+        "disclaimer": "生成内容仅供参考，请核实。"
+      }
+    },
+    "artifacts": {
+      "title": "产物",
+      "count": 8,
+      "cards": [
+        {"icon": "file", "name": "{{产物名}}", "meta": "文档 第1版 · {{时间}}"}
+      ]
+    }
+  },
+
+  "fields": [],
+
+  "interactions": [
+    {"trigger": "点击左侧导航项", "action": "切换工作台视图", "state": "active-highlight"},
+    {"trigger": "点击最近会话", "action": "加载该会话消息流", "state": "active-highlight"},
+    {"trigger": "展开思考过程与推理链", "action": "展开/收起推理详情", "state": "collapsed→expanded"},
+    {"trigger": "点击文件卡片下载", "action": "下载文件", "state": "idle→downloading"},
+    {"trigger": "点击复制链接", "action": "复制会话链接", "state": "idle→copied"},
+    {"trigger": "点击重新生成", "action": "重新执行任务", "state": "idle→loading→done"},
+    {"trigger": "输入区选择技能/应用", "action": "引用对应能力", "state": "selected"},
+    {"trigger": "发送消息", "action": "提交任务并追加消息", "state": "idle→loading→done"}
+  ],
+
+  "style_tokens": {
+    "primary": "#2563eb",
+    "primary_hover": "#1d4ed8",
+    "bg_page": "#f5f7fb",
+    "bg_sidebar": "#ffffff",
+    "bg_main": "#fafbfe",
+    "bg_card": "#ffffff",
+    "border": "#e5e9f2",
+    "text_primary": "#1f2937",
+    "text_secondary": "#6b7280",
+    "purple_gradient": "linear-gradient(100deg,#eef2ff,#f5f0ff)",
+    "success": "#16a34a",
+    "radius": "10px",
+    "font": "PingFang SC, Microsoft YaHei, sans-serif",
+    "sidebar_width": "200px",
+    "artifacts_width": "220px",
+    "header_height": "46px"
+  },
+
+  "placeholders": {
+    "{{平台名称}}": "天覆知行平台",
+    "{{平台英文}}": "TIANFU XINGZHI PLATFORM",
+    "{{会话标题}}": "周报数字员工-动态编辑2026121214700490",
+    "{{助手名}}": "知衍",
+    "{{用户名}}": "用户",
+    "{{任务名}}": "周报数字员工-动态编辑",
+    "{{状态描述}}": "完成处理 站内通知",
+    "{{文件名}}": "法规部近期重要工作清单_20261201_20261201153308.xlsx",
+    "{{产物名}}": "法规部近期重要工作清单",
+    "{{时间}}": "2026-12-05 21:47:00"
+  },
+
+  "reuse_guide": {
+    "路径A_复用": "复制 assets/主页面通用模板.html，替换 style_tokens 与 placeholders，消息流与产物列表按新场景增删卡片",
+    "领域可替换项": ["平台名称", "会话标题", "任务名", "文件名", "产物名", "时间", "导航项", "工具项"],
+    "骨架固定项": ["三栏布局比例", "侧栏分组结构", "消息流卡片类型", "输入区工具位", "产物区位置"]
+  }
+}
