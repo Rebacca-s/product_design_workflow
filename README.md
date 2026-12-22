@@ -1,4 +1,29 @@
-# 产品设计工作流 — AI 产品设计总导演（v4.1 增强版）
+# 产品设计工作流（v5.0：默认 3 入口 + `req-flow`）
+
+## 日常只需记住 3 个入口（平时直接说人话即可）
+
+| 入口 | 什么时候用 | 产出 |
+|---|---|---|
+| **`req-flow`**（做需求） | 新建需求、改功能、头脑风暴、澄清、做原型、写 spec | `01_需求简报.md`（含业务流程图）+ `02_原型.html` / `原型查看.html` + `03_spec.md`（锁定 GitHub Spec Kit 结构）+ `04_质检报告.md` + `README_给研发.md` |
+| **`prd-review`**（查问题） | 检查/评审现有方案、找漏洞、红队 | 评审报告（不擅自改文件） |
+| **`frontend-implement`**（写代码） | 按已确认的原型和 spec 改真实前端代码 | 前端代码修改 |
+
+> 其余子工具（`brainstorming`、`spec-forge/idea`、`grilling`、`process-doc`、`strategy-red-team`、检查脚本）全部内置在 `req-flow` 内部自动调用。历史 `outputs/` 目录不迁移。
+
+### `req-flow` 工具命令（位于 `tools/proto/reqflow/`，共用 `tools/proto/node_modules`）
+
+```bash
+node tools/proto/reqflow/new.mjs "<需求名>"                 # 新建或续跑（重名默认拒覆写；--backup-reset 先备份再重建）
+node tools/proto/reqflow/proto-check.mjs "outputs/<需求名>/02_原型.html"
+node tools/proto/reqflow/spec-check.mjs "outputs/<需求名>"
+node tools/proto/reqflow/verify.mjs                         # 运行正反 fixtures 与 file:// spike 自测
+```
+
+原型模式边界见 [ADR-001](docs/decisions/0001-reqflow-single-file-prototype.md)。需挂到原型中心做多版本演进时，明说「挂到原型中心 / 用旧流程」。
+
+---
+
+## 旧版说明（v4.1 / v4.3，保留备查）
 
 从模糊需求到研发交付物的完整产品设计工作流引擎。
 

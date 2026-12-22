@@ -61,7 +61,7 @@ PRINT_CSS = """
   @page{size:A3 portrait;margin:8mm}
   @media print{
     html,body{width:auto!important;background:#fff!important}
-    .footer{display:none!important}
+    .footer,.deliv-modal,.prompt-modal,.lightbox{display:none!important}
     *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     .wrap{max-width:1180px!important}
     /* 锁定桌面栅格：Letter 纸宽会触发响应式断点，导致三栏折成单栏 */

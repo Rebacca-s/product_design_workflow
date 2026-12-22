@@ -18,6 +18,7 @@
 12. 字段取值三要素（禁止「N 项字段取值路径」空泛表述，取数字段逐项写清系统 / 页面 / 列）
 13. 系统取数图（多业务系统场景须有 id="datasource" 章节、字段映射表与内嵌页面截图）
 14. 原址 PDF 交付（同目录同名 .pdf 存在、%PDF 头合法、页数 > 0）
+15. 标准交付产物终态预览（标准交付产物清单每项可点击弹出 1:1 终态预览浮层并支持样例下载；多主体汇总 HTML 支持侧栏切换）
 """
 import sys
 import re
@@ -307,6 +308,36 @@ def validate(path):
         if size == 0:
             errors.append('同名 PDF 为空文件: ' + pdf_path)
         print(f'  OK  PDF 体积: {size} 字节 @ {pdf_path}')
+
+    # 15. 标准交付产物 1:1 终态预览检查（禁止只列文件名点不开的静态死卡片）
+    print('\n--- 标准交付产物终态预览检查 ---')
+    if not ui_match or 'class="docs"' not in ui_match.group(1):
+        print('  SKIP  未检出标准交付产物清单（class="docs"）')
+    else:
+        ui_sec = ui_match.group(1)
+        doc_open_tags = re.findall(r'<div\s+class="doc(?:\s+[^"]*)?"[^>]*>', ui_sec)
+        clickable_docs = [t for t in doc_open_tags if 'onclick=' in t]
+        all_docs_clickable = len(doc_open_tags) > 0 and len(clickable_docs) == len(doc_open_tags)
+        has_deliv_modal = any(k in html for k in ['class="deliv-modal', 'id="delivModal"', 'openDeliverable('])
+        has_deliv_dl = ('new Blob' in html) and any(k in html for k in [
+            'downloadCurrentDeliverable', 'downloadDeliverable', 'triggerBlobDownload',
+        ])
+        deliv_checks = {
+            f'交付物卡片全部可点击 ({len(clickable_docs)}/{len(doc_open_tags)})': all_docs_clickable,
+            '1:1 终态预览浮层（.deliv-modal）': has_deliv_modal,
+            '前端 Blob 独立样例文件下载': has_deliv_dl,
+        }
+        # 若声明了多主体单 HTML 侧栏切换交付物，进一步检查侧边栏切换实现
+        if ('侧栏' in ui_sec or '侧边' in ui_sec) and '切换' in ui_sec:
+            has_sidebar_switch = any(k in html for k in [
+                'selectDossier(', 'switchDossier(', 'switchEntity(', 'dos-shell',
+            ])
+            deliv_checks['多主体单HTML侧栏切换交互'] = has_sidebar_switch
+
+        for name, ok in deliv_checks.items():
+            print(f'  {"OK" if ok else "MISSING"}  交付物终态预览: {name}')
+            if not ok:
+                errors.append(f'标准交付产物终态预览缺失: {name}（清单每项须可点击弹出 1:1 终态预览并支持独立样例下载）')
 
     # 结论
     print('\n' + '=' * 40)

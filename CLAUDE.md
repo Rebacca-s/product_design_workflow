@@ -1,4 +1,4 @@
-# CLAUDE.md — 产品设计工作流（v4.3）
+# CLAUDE.md — 产品设计工作流（v5.0：默认 3 入口 `req-flow`）
 
 ## ⚠️ 每次回复必须输出以下两段（第一段在开头，第二段在结尾）
 
@@ -6,7 +6,7 @@
 
 ```markdown
 ## 本次任务路由
-任务类型：[产品需求设计/PRD评审/前端实现/已有方案评审/通用问答] | Agent：[Product/Review/Frontend/General] | Skill：[product-start/prd-review/frontend-implement/无]
+任务类型：[产品需求设计/PRD评审/前端实现/已有方案评审/通用问答] | Agent：[Product/Review/Frontend/General] | Skill：[req-flow/prd-review/frontend-implement/无]
 ```
 
 ### 回复结尾 → 调用汇总
@@ -16,17 +16,21 @@
 Agent：[实际调用的Agent] | Skill：[实际调用的Skill] | CLI：[实际CLI命令/无] | MCP：[实际MCP/无]
 ```
 
-### 自动路由表
+### 自动路由表（对外只暴露 3 个主入口，其余内部自动调用）
 
-| 用户输入关键词 | → Agent | → Skill |
+| 用户输入意图 / 关键词 | → Agent | → 主入口 / 内部挂载 |
 |---|---|---|
-| 页面/字段/按钮/规则/状态/流程/交互/PRD/需求/设计/功能 | Product Agent | product-start |
-| 天枢/智能体/流程应用/技能/工具/连接器/知识库/不知道用什么架构/应用还是技能 | Product Agent | tianshu-doc |
-| 原型/界面/原型中心/版本切换/版本差异/组件拆装/现状补录/场景结果/示例数据 | Product Agent | prototype-studio |
-| 检查/审核/有没有问题/是否完整/逻辑/冲突/红队/风险预演/上线失败 | Review Agent | prd-review |
-| 优化方案/评审页面/找漏洞/排查流程 | Review Agent | prd-review(模式B) |
-| 写页面/改前端/改代码/实现/开发/修复页面 | Frontend Agent | frontend-implement |
-| 其他（概念解释/简单讨论） | General Agent | 无 |
+| 新建需求、改功能、页面/字段/按钮/规则/状态/流程/交互/PRD/需求/设计/头脑风暴/澄清/原型/spec | Product Agent | **`req-flow`**（内部自动串联 `brainstorming` → `idea` 防伪检查 → `grilling` 决策树 → `process-doc` 流程总览 → 原型 → Spec Kit `spec.md` → 脚本检查 + 1 轮红队） |
+| 天枢/智能体/流程应用/技能/工具/连接器/知识库/不知道用什么架构/应用还是技能 | Product Agent | **`req-flow`**（内部自动挂载 `tianshu-doc` 三层推导） |
+| 明确说「挂到原型中心 / 做平台多版本 / freeze / diff」 | Product Agent | **`req-flow`**（`mode: "hub"`，内部挂载 `prototype-studio` + `tools/proto/hub.mjs`） |
+| 检查/审核/有没有问题/是否完整/逻辑/冲突/红队/风险预演/优化方案/评审页面/找漏洞 | Review Agent | **`prd-review`**（只读评审，不擅自改文件） |
+| 写页面/改前端/改代码/实现/开发/修复页面 | Frontend Agent | **`frontend-implement`**（上游未确认则退回 `req-flow`） |
+| 混合请求（如「检查需求并改前端」） | 按顺序串联 | `prd-review` →（如需修改）`req-flow` → `frontend-implement` |
+| 明确说「用旧流程」 | 保留的旧 Skill | `product-start` / `prototype-studio` |
+| 其他（概念解释/简单讨论） | General Agent | 无（直接回答，不生成目录） |
+
+> 子工具名（`brainstorming`、`grilling`、`process-doc`、`strategy-red-team`、`proto-check.mjs`、`spec-check.mjs` 等）一律由 AI 内部自动调用，**不得要求用户记忆或手敲**。
+> 原型架构边界见 [ADR-001](docs/decisions/0001-reqflow-single-file-prototype.md)。
 
 ### 绝对禁止
 
